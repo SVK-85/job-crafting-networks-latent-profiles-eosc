@@ -19,15 +19,15 @@
 #############        Registration DOI: 10.17605/OSF.IO/B4HWR       #############
 ################################################################################
 # GitHub: https://github.com/SVK-85/job-crafting-networks-latent-profiles-eosc #
-# Study workflow: [https://www.flexyflow.org](https://www.flexyflow.org)       #
-# START means executing the whole saved file, including the driver definition.
-# Positron: use Source R File. In RStudio, use Source.
-# R console: source("LauncheR.R")
-# Terminal: Rscript LauncheR.R (use --check to validate without execution)
-# Automation: python3 supervise.py [run options] verifies full completion.
-# For an R-session check, set this option before sourcing the file:
-# For example, use options("job-crafting-eosc.launcher.args" = "--check").
-jc_eosc_launcher_main <- local({
+# Study workflow: https://www.flexyflow.org                                    #
+# START means executing the whole saved file, including the driver definition. #
+# Positron: use Source R File. In RStudio, use Source.                         #
+# R console: source("LauncheR.R")                                              #
+# Terminal: Rscript LauncheR.R (use --check to validate without execution)     #
+# Automation: python3 supervise.py [run options] verifies full completion.     #
+# For an R-session check, set this option before sourcing the file:            #
+# For example, use options("job-crafting-eosc.launcher.args" = "--check").     # 
+jc_eosc_launcher_main <- local({                                               #
   #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
   ## 1. Configure the launcher
   #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
