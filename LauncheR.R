@@ -20,660 +20,218 @@
 ################################################################################
 # GitHub: https://github.com/SVK-85/job-crafting-networks-latent-profiles-eosc #
 # Study workflow: [https://www.flexyflow.org](https://www.flexyflow.org)       #
-# START loads the driver from the saved launcher and passes it the file path   #
-#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-## 0. START | Run the launcher
-#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-# Save this file before execution.
-# Positron: use Source R File to run the saved launcher.
-# RStudio: click Source to execute the complete script.
-# Both IDEs: select the entire START block and run the selection.
-# R console: source("LauncheR_START.R")
-# Terminal: Rscript LauncheR_START.R
-#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-(function() {
-  # 0.1 Set an explicit launcher path or leave it empty for discovery
-  launcher_path <- ""
-  # 0.2 Search source paths in call frames, starting with the newest frame
-  source_paths <- unlist(
-    lapply(rev(sys.frames()), function(frame) {
-      candidate <- frame$ofile
-      if (
-        !is.character(candidate) ||
-          length(candidate) != 1L ||
-          is.na(candidate) ||
-          !nzchar(candidate)
-      ) {
-        return(character(0))
-      }
-      candidate <- path.expand(candidate)
-      if (file.exists(candidate) && !dir.exists(candidate)) {
-        return(candidate)
-      }
-      # 0.3 Retry the path relative to the source frame's original directory
-      previous_directory <- frame$owd
-      if (
-        is.character(previous_directory) &&
-          length(previous_directory) == 1L &&
-          !is.na(previous_directory) &&
-          nzchar(previous_directory)
-      ) {
-        candidate <- file.path(previous_directory, candidate)
-        if (file.exists(candidate) && !dir.exists(candidate)) return(candidate)
-      }
-      character(0)
-    }),
-    use.names = FALSE
-  )
-  # 0.4 Decode spaces in the Rscript --file argument
-  script_flags <- grep("^--file=", commandArgs(FALSE), value = TRUE)
-  script_paths <- if (length(script_flags)) {
-    gsub("~+~", " ", sub("^--file=", "", script_flags[[1L]]), fixed = TRUE)
-  } else {
-    character(0)
+# START means executing the whole saved file, including the driver definition.
+# Positron: use Source R File. In RStudio, use Source.
+# R console: source("LauncheR.R")
+# Terminal: Rscript LauncheR.R (use --check to validate without execution)
+# Automation: python3 supervise.py [run options] verifies full completion.
+# For an R-session check, set this option before sourcing the file:
+# For example, use options("job-crafting-eosc.launcher.args" = "--check").
+jc_eosc_launcher_main <- local({
+  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+  ## 1. Configure the launcher
+  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+  parse_config <- function(args) {
+    # 1.1 Accept known flags and at most one value per named option
+    if (!is.character(args) || anyNA(args)) {
+      stop("Launcher arguments must be nonmissing strings.", call. = FALSE)
+    }
+    flags <- c("--help", "--list", "--check", "--pause", "--github")
+    options <- c("--through", "--repo", "--ref")
+    keys <- sub("=.*$", "", args)
+    valued <- keys %in% options & grepl("=.+$", args)
+    if (any(!(args %in% flags | valued)) || anyDuplicated(keys[valued])) {
+      stop("Invalid arguments. Use --help for usage.", call. = FALSE)
+    }
+    value <- function(key, default) {
+      at <- match(key, keys)
+      if (is.na(at)) default else substring(args[[at]], nchar(key) + 2L)
+    }
+    # 1.2 Select one mode and validate the requested step range
+    modes <- intersect(c("--help", "--list", "--check"), args)
+    if (length(modes) > 1L) {
+      stop("Use only one of --help, --list, or --check.", call. = FALSE)
+    }
+    mode <- if (length(modes)) substring(modes, 3L) else "run"
+    last <- value("--through", "15")
+    if (!grepl("^[0-9]{1,2}$", last) || as.integer(last) > 15L) {
+      stop("--through must be between 00 and 15.", call. = FALSE)
+    }
+    last <- as.integer(last)
+    # 1.3 Require an explicit remote source before accepting a GitHub ref
+    github <- "--github" %in% args || "--repo" %in% keys
+    if (!github && "--ref" %in% keys) {
+      stop("--ref requires --github or --repo.", call. = FALSE)
+    }
+    repo <- value("--repo", "SVK-85/job-crafting-networks-latent-profiles-eosc")
+    repo <- sub("/$", "", repo)
+    repo <- sub("\\.git$", "", repo)
+    repo <- sub("^https://github\\.com/", "", repo)
+    ref <- value("--ref", "main")
+    valid_repo <- grepl("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$", repo)
+    if (!valid_repo || grepl("(^|/)\\.{1,2}(/|$)", repo)) {
+      stop("--repo requires OWNER/REPOSITORY or its GitHub URL.", call. = FALSE)
+    }
+    valid_ref <- grepl("^[A-Za-z0-9][A-Za-z0-9._/-]*$", ref)
+    if (!valid_ref || grepl("(^|/)\\.\\.(/|$)", ref)) {
+      stop("Invalid GitHub branch, tag or commit.", call. = FALSE)
+    }
+    list(
+      mode = mode,
+      pause = "--pause" %in% args,
+      github = github,
+      repository = repo,
+      ref = ref,
+      last = last,
+      required = sprintf("%02d_Step.R", 0:last)
+    )
   }
-  # 0.5 Prefer the explicit file, then source-frame files, then the Rscript file
-  candidates <- c(launcher_path, source_paths, script_paths)
-  candidates <- path.expand(candidates[nzchar(candidates)])
-  candidates <- candidates[file.exists(candidates) & !dir.exists(candidates)]
-  # 0.6 Try the rstudioapi editor path if interactive discovery finds no file
-  if (
-    !length(candidates) &&
-      interactive() &&
-      requireNamespace("rstudioapi", quietly = TRUE)
-  ) {
-    editor_path <- tryCatch(
-      {
-        if (rstudioapi::isAvailable()) {
-          rstudioapi::getSourceEditorContext()$path
-        } else {
-          ""
-        }
-      },
-      error = function(e) ""
+  show_help <- function() {
+    cat(
+      "FlexyFlow computational launcher\n",
+      "  Rscript LauncheR.R [options]\n\n",
+      "  --list        List detected scripts and flag missing or extra IDs\n",
+      "  --check       Check selected scripts without running them\n",
+      "  --through=NN  Select steps 00 through NN (00-15, default 15)\n",
+      "  --pause       Wait between steps; q or quit stops the run\n",
+      "  --github      Fetch or reuse a verified GitHub snapshot\n",
+      "  --repo=...    Select GitHub OWNER/REPOSITORY or its URL\n",
+      "  --ref=...     Select a branch, tag or commit (default main)\n",
+      "  --help        Show usage\n\n",
+      "Local mode never switches to GitHub.\n",
+      "Set JC_EOSC_PROJECT_ROOT to choose the local or GitHub project root.\n",
+      "GitHub otherwise uses the working directory. For private access,\n",
+      "set GH_TOKEN or GITHUB_TOKEN. Source the whole file in an R session.\n",
+      "For unattended runs, python3 supervise.py [run options] verifies\n",
+      "run_outcome.csv and the selected steps. A pause cancellation stops\n",
+      "the run without a COMPLETED outcome. Inspect abandoned locks and\n",
+      "partial outputs before retrying.\n",
+      "Examples: Rscript LauncheR.R --check\n",
+      "          Rscript LauncheR.R --github --through=02 --check\n",
+      sep = ""
+    )
+  }
+
+  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+  ## 2. Locate local scripts or select an explicit GitHub source
+  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+  resolve_source <- function(config, launcher_file) {
+    # 2.1 An explicit project root limits discovery and owns GitHub outputs
+    configured <- getOption(
+      "job-crafting-eosc.project_root",
+      Sys.getenv("JC_EOSC_PROJECT_ROOT", unset = "")
     )
     if (
-      is.character(editor_path) &&
-        length(editor_path) == 1L &&
-        !is.na(editor_path) &&
-        nzchar(editor_path) &&
-        file.exists(editor_path) &&
-        !dir.exists(editor_path)
+      !is.character(configured) || length(configured) != 1L || is.na(configured)
     ) {
-      candidates <- editor_path
+      stop("Project root must be one non-missing string.", call. = FALSE)
     }
-  }
-  # 0.7 If discovery fails, prompt interactively or stop in batch mode
-  if (!length(candidates)) {
-    if (!interactive()) {
+    roots <- getwd()
+    if (nzchar(configured)) {
+      roots <- path.expand(configured)
+      if (!dir.exists(roots)) {
+        stop("Project root is not a directory: ", roots, call. = FALSE)
+      }
+    } else if (length(launcher_file)) {
+      roots <- c(roots, dirname(launcher_file))
+    }
+    roots <- unique(normalizePath(roots, winslash = "/", mustWork = TRUE))
+    # 2.2 Only an explicit GitHub request can contact the remote repository
+    if (config$github) {
+      return(github_source(config, roots[[1L]]))
+    }
+    # 2.3 Scan each physical directory once, including overlapping roots
+    candidates <- do.call(
+      rbind,
+      lapply(roots, function(root) {
+        data.frame(
+          root = root,
+          path = c(root, file.path(root, c("steps", "code")))
+        )
+      })
+    )
+    candidates <- candidates[dir.exists(candidates$path), , drop = FALSE]
+    candidates$path <- normalizePath(candidates$path, winslash = "/")
+    candidates <- candidates[!duplicated(candidates$path), , drop = FALSE]
+    scripts <- lapply(
+      candidates$path,
+      list.files,
+      pattern = "^[0-9]{2}_Step\\.R$",
+      full.names = TRUE
+    )
+    active <- which(lengths(scripts) > 0L)
+    # 2.4 Reject competing directories even when only one set is complete
+    if (length(active) > 1L) {
       stop(
-        "Cannot locate this launcher. Run Rscript with its saved file path.",
+        "Step scripts were found in multiple directories:\n  ",
+        paste(candidates$path[active], collapse = "\n  "),
+        "\nSet job-crafting-eosc.project_root and keep one local script set.",
         call. = FALSE
       )
     }
-    message("Select this saved LauncheR_START.R file to start the workflow.")
-    candidates <- file.choose()
-  }
-  # 0.8 Normalize the selected path and parse the saved launcher
-  launcher_path <- normalizePath(
-    candidates[[1L]],
-    winslash = "/",
-    mustWork = TRUE
-  )
-  expressions <- parse(
-    file = launcher_path,
-    encoding = "UTF-8",
-    keep.source = FALSE
-  )
-  # 0.9 Require one top-level definition of jc_eosc_launcher_main
-  main_definition <- which(vapply(
-    expressions,
-    function(expr) {
-      is.call(expr) &&
-        length(expr) == 3L &&
-        identical(expr[[1L]], as.name("<-")) &&
-        identical(expr[[2L]], as.name("jc_eosc_launcher_main")) &&
-        is.call(expr[[3L]]) &&
-        identical(expr[[3L]][[1L]], as.name("function"))
-    },
-    logical(1)
-  ))
-  if (length(main_definition) != 1L) {
-    stop(
-      base::paste0(
-        "Select the complete saved LauncheR_START.R file",
-        " containing the launcher."
-      ),
-      call. = FALSE
+    index <- if (length(active)) active[[1L]] else 1L
+    list(
+      project_root = candidates$root[[index]],
+      directory = candidates$path[[index]],
+      files = scripts[[index]],
+      repository = "local files",
+      ref = "not applicable",
+      commit = "not available",
+      github = FALSE,
+      parsed = FALSE,
+      algorithm = NULL,
+      verified_digests = NULL
     )
-  }
-  # 0.10 Load only the driver definition in a child of the global environment
-  launcher_environment <- new.env(parent = globalenv())
-  eval(expressions[[main_definition]], envir = launcher_environment)
-  # 0.11 Require the driver to declare the launcher_file_hint argument
-  if (
-    !"launcher_file_hint" %in%
-      names(formals(launcher_environment$jc_eosc_launcher_main))
-  ) {
-    stop(
-      "The selected file is an older launcher. Select LauncheR_START.R.",
-      call. = FALSE
-    )
-  }
-  # 0.12 Pass explicit batch arguments to the driver unchanged
-  cli_args <- commandArgs(trailingOnly = TRUE)
-  if (!interactive() && length(cli_args)) {
-    run_args <- cli_args
-  } else {
-    # 0.13 Keep source options and request steps 00 through 15 without pauses
-    run_args <- as.character(getOption(
-      "job-crafting-eosc.launcher.args",
-      character(0)
-    ))
-    run_args <- run_args[
-      !run_args %in% c("--help", "--list", "--check", "--pause") &
-        !grepl("^--through=", run_args)
-    ]
-    run_args <- c(run_args, "--through=15")
-  }
-  # 0.14 Set the launcher option for this call and restore it on exit
-  previous_options <- options("job-crafting-eosc.launcher.args" = run_args)
-  on.exit(options(previous_options), add = TRUE)
-  message("START | ", basename(launcher_path))
-  launcher_environment$jc_eosc_launcher_main(launcher_file_hint = launcher_path)
-})()
-#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-jc_eosc_launcher_main <- function(launcher_file_hint = character(0)) {
-
-  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-  ## 1. Read and validate launcher arguments
-  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-  # 1.1 Prefer configured launcher arguments to trailing command-line arguments
-  args <- as.character(getOption(
-    "job-crafting-eosc.launcher.args",
-    commandArgs(trailingOnly = TRUE)
-  ))
-  help <- "--help" %in% args
-  show_list <- "--list" %in% args
-  check_only <- "--check" %in% args
-  pause <- "--pause" %in% args
-  github_mode <- "--github" %in% args
-  github_mode_automatic <- FALSE
-  through <- grep("^--through=[0-9]{1,2}$", args, value = TRUE)
-  repository_arg <- grep("^--repo=.+$", args, value = TRUE)
-  ref_arg <- grep("^--ref=.+$", args, value = TRUE)
-  # 1.2 Reject unknown arguments and repeated options that take a value
-  known <- args %in%
-    c(
-      "--help",
-      "--list",
-      "--check",
-      "--pause",
-      "--github",
-      through,
-      repository_arg,
-      ref_arg
-    )
-  if (
-    length(through) > 1L ||
-      length(repository_arg) > 1L ||
-      length(ref_arg) > 1L ||
-      any(!known)
-  ) {
-    stop("Invalid arguments. Use --help for usage.", call. = FALSE)
-  }
-  # 1.3 Enable GitHub mode when a repository is specified explicitly
-  github_mode <- github_mode || length(repository_arg) == 1L
-  # 1.4 Normalize the requested or default GitHub repository identifier
-  repository <- if (length(repository_arg)) {
-    sub("^--repo=", "", repository_arg[[1L]])
-  } else {
-    "SVK-85/job-crafting-networks-latent-profiles-eosc"
-  }
-  repository <- sub("/$", "", repository)
-  repository <- sub("\\.git$", "", repository)
-  repository <- sub("^https://github\\.com/", "", repository)
-  # 1.5 Use the requested GitHub reference, defaulting to main
-  repository_ref <- if (length(ref_arg)) {
-    sub("^--ref=", "", ref_arg[[1L]])
-  } else {
-    "main"
-  }
-  # 1.6 Check GitHub repository and ref syntax and require GitHub mode for --ref
-  if (length(ref_arg) && !github_mode) {
-    stop("--ref requires --github or --repo.", call. = FALSE)
-  }
-  if (
-    github_mode &&
-      !grepl("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$", repository)
-  ) {
-    stop(
-      "--repo must be OWNER/REPOSITORY or a GitHub repository URL.",
-      call. = FALSE
-    )
-  }
-  if (
-    github_mode &&
-      (!grepl("^[A-Za-z0-9][A-Za-z0-9._/-]*$", repository_ref) ||
-        grepl("(^|/)\\.\\.(/|$)", repository_ref))
-  ) {
-    stop("--ref is not a valid GitHub branch, tag, or commit.", call. = FALSE)
   }
 
   #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-  ## 2. Select the requested step range and handle help
+  ## 3. Acquire and verify a commit-pinned GitHub snapshot
   #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-  # 2.1 Validate the upper step limit against the workflow range 00 through 15
-  default_final_id <- 15L
-  workflow_ids <- 0:default_final_id
-  final_id <- if (length(through)) {
-    as.integer(sub("^--through=", "", through[[1L]]))
-  } else {
-    default_final_id
-  }
-  if (!final_id %in% workflow_ids) {
-    stop("--through must be between 00 and 15.", call. = FALSE)
-  }
-  # 2.2 Derive the required script filenames from step 00 through the limit
-  required_ids <- 0:final_id
-  required_files <- sprintf("%02d_Step.R", required_ids)
-  # 2.3 Allow at most one of --help, --list, and --check
-  exclusive_modes <- sum(c(help, show_list, check_only))
-  if (exclusive_modes > 1L) {
-    stop("Use only one of --help, --list, or --check.", call. = FALSE)
-  }
-  # 2.4 Print usage and return before script discovery
-  if (help) {
-    cat("JC-EOSC - Step Launcher\n\n")
-    cat("  --list        Show the detected requested steps\n")
-    cat("  --check       Parse all selected steps without running them\n")
-    cat(
-      "  --through=NN  Download, check, or run through Step NN",
-      " (default: 15; allowed: 00-15)\n",
-      sep = ""
-    )
-    cat("  --pause       Wait for ENTER between executed steps\n")
-    cat("  --github      Download the default GitHub repository snapshot\n")
-    cat("  --repo=...    Use OWNER/REPOSITORY or its GitHub URL\n")
-    cat("  --ref=main    Use a branch, tag, or commit (default: main)\n")
-    cat("  --help        Show this help\n")
-    cat("\nGitHub mode writes results in the current directory.\n")
-    cat("It is selected automatically when requested local steps are absent.\n")
-    cat("For a private repository, set GH_TOKEN or GITHUB_TOKEN first.\n")
-    cat("\nInteractive START runs all steps without launcher pauses.\n")
-    cat(
-      "For syntax checks, listings or partial runs,",
-      " use explicit Rscript arguments:\n",
-      sep = ""
-    )
-    cat("  Rscript LauncheR_START.R --check\n")
-    cat("  Rscript LauncheR_START.R --github --check\n")
-    return(invisible(NULL))
-  }
-
-  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-  ## 3. Discover source-frame and command-line launcher paths
-  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-  # 3.1 Search call frames and Rscript if START supplies no usable path
-  valid_hint <- is.character(launcher_file_hint) &&
-    length(launcher_file_hint) == 1L &&
-    !is.na(launcher_file_hint) &&
-    file.exists(launcher_file_hint) &&
-    !dir.exists(launcher_file_hint)
-  source_files <- character(0)
-  rscript_file <- character(0)
-  if (!valid_hint) {
-    # 3.2 Inspect source paths from the newest call frame to the oldest
-    source_files <- unlist(
-      lapply(rev(sys.frames()), function(frame) {
-        source_file <- frame$ofile
-        if (
-          !is.character(source_file) ||
-            length(source_file) != 1L ||
-            is.na(source_file) ||
-            !nzchar(source_file)
-        ) {
-          return(character(0))
-        }
-        source_file <- path.expand(source_file)
-        if (file.exists(source_file)) {
-          return(source_file)
-        }
-        # 3.3 Retry a missing path from the frame's original working directory
-        original_directory <- frame$owd
-        if (
-          is.character(original_directory) &&
-            length(original_directory) == 1L &&
-            !is.na(original_directory) &&
-            nzchar(original_directory)
-        ) {
-          source_from_original_directory <- file.path(
-            original_directory,
-            source_file
-          )
-          if (file.exists(source_from_original_directory)) {
-            return(source_from_original_directory)
-          }
-        }
-        character(0)
-      }),
-      use.names = FALSE
-    )
-    # 3.4 Extract the path from the first Rscript --file argument
-    launcher_flag <- grep("^--file=", commandArgs(FALSE), value = TRUE)
-    if (length(launcher_flag)) {
-      rscript_file <- sub("^--file=", "", launcher_flag[[1L]])
+  # 3.1 Prefer native SHA-256 and support MD5 columns in legacy manifests
+  hash_files <- function(files, algorithm) {
+    if (algorithm == "md5") {
+      return(unname(tools::md5sum(files)))
     }
-  }
-
-  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-  ## 4. Resolve the launcher path and select the project root
-  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-  # 4.1 Decode Rscript's ~+~ encoding for spaces in the file path
-  rscript_file <- gsub("~+~", " ", rscript_file, fixed = TRUE)
-  # 4.2 Resolve the first existing file from START, source frames, or Rscript
-  launcher_candidates <- c(
-    launcher_file_hint,
-    source_files,
-    path.expand(rscript_file)
-  )
-  launcher_candidates <- unique(launcher_candidates[
-    file.exists(launcher_candidates) & !dir.exists(launcher_candidates)
-  ])
-  launcher_file <- if (length(launcher_candidates)) {
-    normalizePath(launcher_candidates[[1L]], winslash = "/", mustWork = TRUE)
-  } else {
-    character(0)
-  }
-  # 4.3 Read the project root from the R option or JC_EOSC_PROJECT_ROOT
-  configured_root <- getOption(
-    "job-crafting-eosc.project_root",
-    Sys.getenv("JC_EOSC_PROJECT_ROOT", unset = "")
-  )
-  if (
-    !is.character(configured_root) ||
-      length(configured_root) != 1L ||
-      is.na(configured_root)
-  ) {
-    stop(
-      "Project root must be one non-missing character string.",
-      call. = FALSE
+    if (!identical(algorithm, "sha256")) {
+      stop("Unknown file digest algorithm: ", algorithm, call. = FALSE)
+    }
+    if ("sha256sum" %in% getNamespaceExports("tools")) {
+      return(unname(tools::sha256sum(files)))
+    }
+    if (!requireNamespace("digest", quietly = TRUE)) {
+      stop("SHA-256 requires R >= 4.5 or the digest package.", call. = FALSE)
+    }
+    vapply(
+      files,
+      digest::digest,
+      character(1),
+      algo = "sha256",
+      serialize = FALSE,
+      file = TRUE,
+      USE.NAMES = FALSE
     )
   }
-  # 4.4 Use the configured root or search the working and launcher directories
-  local_root_candidates <- if (nzchar(configured_root)) {
-    expanded_root <- path.expand(configured_root)
-    if (!dir.exists(expanded_root)) {
-      stop(
-        "Configured project root is not an existing directory: ",
-        expanded_root,
-        call. = FALSE
-      )
-    }
-    normalizePath(expanded_root, winslash = "/", mustWork = TRUE)
-  } else {
-    unique(c(
-      normalizePath(getwd(), winslash = "/", mustWork = TRUE),
-      if (length(launcher_file)) dirname(launcher_file)
-    ))
-  }
-  if (!length(launcher_file)) {
-    message(
-      "Launcher file path unavailable; using project directory: ",
-      local_root_candidates[[1L]]
-    )
-  }
-  # 4.5 Define workflow filenames and the two-digit step filename pattern
-  workflow_files <- sprintf("%02d_Step.R", workflow_ids)
-  step_pattern <- "^[0-9]{2}_Step\\.R$"
-  # 4.6 Return sorted script paths grouped by existing source directory
-  list_step_files <- function(root) {
-    directories <- c(root, file.path(root, "steps"), file.path(root, "code"))
-    directories <- directories[dir.exists(directories)]
-    files <- lapply(directories, function(directory) {
-      sort(list.files(directory, pattern = step_pattern, full.names = TRUE))
-    })
-    names(files) <- directories
-    files
-  }
-  complete_local_set <- FALSE
-  local_project_root <- local_root_candidates[[1L]]
-  # 4.7 Select the first project root with a qualifying script directory
-  for (root in local_root_candidates) {
-    for (files in list_step_files(root)) {
-      # 4.8 Require the requested range and allow later steps through 15
-      local_files <- basename(files)
-      if (
-        all(required_files %in% local_files) &&
-          !length(setdiff(local_files, workflow_files))
-      ) {
-        complete_local_set <- TRUE
-        break
-      }
-    }
-    if (complete_local_set) {
-      local_project_root <- root
-      break
-    }
-  }
-  # 4.9 Fall back to GitHub if no local directory meets the step requirements
-  if (!github_mode && !complete_local_set) {
-    github_mode <- TRUE
-    github_mode_automatic <- TRUE
-    message(
-      sprintf(
-        "Required local Steps 00-%02d not found; switching to GitHub mode.",
-        final_id
-      )
-    )
-  }
-  # 4.10 Use the working directory for GitHub unless a project root is set
-  project_root <- if (nzchar(configured_root)) {
-    local_project_root
-  } else if (github_mode) {
-    normalizePath(getwd(), winslash = "/", mustWork = TRUE)
-  } else {
-    local_project_root
-  }
-  # 4.11 Restore the caller's working directory when the launcher exits
-  original_directory <- getwd()
-  on.exit(setwd(original_directory), add = TRUE)
-  setwd(project_root)
-
-  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-  ## 5. Acquire or reuse a GitHub snapshot and verify its integrity
-  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-  # 5.1 Set the default source metadata and script directory for local runs
-  source_repository <- "local files"
-  source_ref <- "not applicable"
-  resolved_sha <- "not available"
-  source_root <- project_root
-  if (github_mode) {
-    # 5.2 Prefer GH_TOKEN and use GITHUB_TOKEN as a fallback
-    github_token <- Sys.getenv("GH_TOKEN", unset = "")
-    if (!nzchar(github_token)) {
-      github_token <- Sys.getenv("GITHUB_TOKEN", unset = "")
-    }
-    # 5.3 Build GitHub request headers with optional bearer authentication
-    github_headers <- function(accept) {
-      headers <- c(
-        Accept = accept,
-        `X-GitHub-Api-Version` = "2022-11-28",
-        `User-Agent` = "JC-EOSC-Step-Launcher"
-      )
-      if (nzchar(github_token)) {
-        headers <- c(headers, Authorization = paste("Bearer", github_token))
-      }
-      headers
-    }
-    # 5.4 Require successful downloads with nonempty output files
-    github_download <- function(
-      url,
-      destination,
-      accept,
-      resource = "requested resource"
-    ) {
-      status <- tryCatch(
-        suppressWarnings(utils::download.file(
-          url = url,
-          destfile = destination,
-          method = "libcurl",
-          mode = "wb",
-          quiet = TRUE,
-          headers = github_headers(accept)
-        )),
-        error = function(e) e
-      )
-      valid_download <- !inherits(status, "error") &&
-        isTRUE(as.integer(status) == 0L) &&
-        file.exists(destination) &&
-        isTRUE(file.info(destination)$size > 0L)
-      if (!valid_download) {
-        stop(
-          paste0(
-            "GitHub download failed for ",
-            resource,
-            ". Check that the file exists and that the repository is ",
-            "accessible. Private repositories require a read-only GH_TOKEN ",
-            "or GITHUB_TOKEN with Contents access."
-          ),
-          call. = FALSE
-        )
-      }
-      invisible(destination)
-    }
-    github_api <- paste0("https://api.github.com/repos/", repository)
-    # 5.5 Use a full commit ID directly or resolve the ref through GitHub
-    if (grepl("^[0-9a-fA-F]{40}$", repository_ref)) {
-      resolved_sha <- tolower(repository_ref)
-    } else {
-      sha_file <- tempfile("jc_commit_", fileext = ".txt")
-      on.exit(unlink(sha_file, force = TRUE), add = TRUE)
-      github_download(
-        paste0(
-          github_api,
-          "/commits/",
-          utils::URLencode(repository_ref, reserved = TRUE)
-        ),
-        sha_file,
-        "application/vnd.github.sha",
-        paste("repository reference", repository_ref)
-      )
-      resolved_sha <- trimws(paste(
-        readLines(sha_file, warn = FALSE, encoding = "UTF-8"),
-        collapse = ""
-      ))
-    }
-    # 5.6 Require a 40-character hexadecimal commit ID
-    if (!grepl("^[0-9a-f]{40}$", resolved_sha)) {
-      stop("GitHub returned an invalid commit identifier.", call. = FALSE)
-    }
-    # 5.7 Store snapshots under .jc_sources by commit and final step
-    source_parent <- file.path(project_root, ".jc_sources")
+  verify_snapshot <- function(cache, config, commit) {
+    # 3.2 A cached range must contain exactly the requested numbered scripts
+    files <- file.path(cache, config$required)
+    observed <- list.files(cache, pattern = "^[0-9]{2}_Step\\.R$")
+    sizes <- file.size(files)
     if (
-      !dir.exists(source_parent) &&
-        !dir.create(source_parent, recursive = TRUE, showWarnings = FALSE)
+      !setequal(observed, config$required) ||
+        any(dir.exists(files)) ||
+        anyNA(sizes) ||
+        any(sizes <= 0)
     ) {
-      stop("Cannot create the GitHub source-cache directory.", call. = FALSE)
+      stop("Invalid script set in the GitHub cache.", call. = FALSE)
     }
-    source_root <- file.path(
-      source_parent,
-      paste0(resolved_sha, "_through_", sprintf("%02d", final_id))
-    )
-    # 5.8 Compute SHA-256 with tools or fall back to the digest package
-    sha256_files <- function(files) {
-      if ("sha256sum" %in% getNamespaceExports("tools")) {
-        return(unname(tools::sha256sum(files)))
-      }
-      if (!requireNamespace("digest", quietly = TRUE)) {
-        stop("SHA-256 requires R >= 4.5 or the digest package.", call. = FALSE)
-      }
-      vapply(
-        files,
-        digest::digest,
-        character(1),
-        algo = "sha256",
-        serialize = FALSE,
-        file = TRUE,
-        USE.NAMES = FALSE
-      )
+    # 3.3 Read identifiers as text and require one manifest row per filename
+    path <- file.path(cache, "source_manifest.csv")
+    if (!file.exists(path) || dir.exists(path)) {
+      stop("The GitHub cache manifest is missing.", call. = FALSE)
     }
-    # 5.9 Stage a new snapshot in a temporary directory and clean up on failure
-    if (!dir.exists(source_root)) {
-      staging_root <- tempfile("download_", tmpdir = source_parent)
-      if (!dir.create(staging_root, showWarnings = FALSE)) {
-        stop(
-          "Cannot create the temporary GitHub download directory.",
-          call. = FALSE
-        )
-      }
-      staging_complete <- FALSE
-      on.exit(
-        {
-          if (!staging_complete && dir.exists(staging_root)) {
-            unlink(staging_root, recursive = TRUE, force = TRUE)
-          }
-        },
-        add = TRUE
-      )
-      # 5.10 Download each required script at the resolved commit
-      for (step_file in required_files) {
-        github_download(
-          paste0(github_api, "/contents/", step_file, "?ref=", resolved_sha),
-          file.path(staging_root, step_file),
-          "application/vnd.github.raw+json",
-          step_file
-        )
-      }
-      # 5.11 Parse staged scripts to check R syntax
-      staged_files <- file.path(staging_root, required_files)
-      invisible(lapply(staged_files, parse, keep.source = FALSE))
-      # 5.12 Record provenance and both MD5 and SHA-256 digests for each script
-      source_manifest <- data.frame(
-        repository = repository,
-        requested_ref = repository_ref,
-        commit_sha = resolved_sha,
-        script = required_files,
-        md5 = unname(tools::md5sum(staged_files)),
-        sha256 = sha256_files(staged_files),
-        stringsAsFactors = FALSE
-      )
-      if (anyNA(source_manifest$sha256) || anyNA(source_manifest$md5)) {
-        stop("Cannot hash the staged GitHub scripts.", call. = FALSE)
-      }
-      # 5.13 Publish the staged snapshot after writing its digest manifest
-      utils::write.csv(
-        source_manifest,
-        file.path(staging_root, "source_manifest.csv"),
-        row.names = FALSE,
-        na = ""
-      )
-      if (!file.rename(staging_root, source_root)) {
-        stop(
-          "Cannot finalize the verified GitHub source snapshot.",
-          call. = FALSE
-        )
-      }
-      staging_complete <- TRUE
-    }
-    # 5.14 Require exactly the requested numbered scripts, each a nonempty file
-    cached_files <- file.path(source_root, required_files)
-    cached_steps <- list.files(source_root, pattern = step_pattern)
-    sizes <- file.size(cached_files)
-    if (any(dir.exists(cached_files)) || anyNA(sizes) || any(sizes <= 0)) {
-      stop("The cached GitHub source snapshot is incomplete.", call. = FALSE)
-    }
-    if (!setequal(cached_steps, required_files)) {
-      stop("Unexpected scripts in the cached GitHub snapshot.", call. = FALSE)
-    }
-    manifest_path <- file.path(source_root, "source_manifest.csv")
-    if (!file.exists(manifest_path) || dir.exists(manifest_path)) {
-      stop("The cached GitHub source manifest is missing.", call. = FALSE)
-    }
-    # 5.15 Read the manifest as text to preserve identifiers and digest values
     manifest <- tryCatch(
       utils::read.csv(
-        manifest_path,
+        path,
         colClasses = "character",
         check.names = FALSE,
         row.names = NULL,
@@ -687,397 +245,708 @@ jc_eosc_launcher_main <- function(launcher_file_hint = character(0)) {
         )
       }
     )
-    # 5.16 Require one manifest row per script and SHA-256, MD5, or both
     fields <- c("repository", "requested_ref", "commit_sha", "script")
     algorithms <- intersect(c("sha256", "md5"), names(manifest))
     if (
       !length(algorithms) ||
         anyDuplicated(names(manifest)) ||
         !setequal(names(manifest), c(fields, algorithms)) ||
-        nrow(manifest) != length(required_files) ||
-        !setequal(manifest$script, required_files)
+        nrow(manifest) != length(config$required) ||
+        !setequal(manifest$script, config$required)
     ) {
       stop("Invalid cache manifest columns or script set.", call. = FALSE)
     }
-    # 5.17 Match the repository and resolved commit regardless of the ref name
+    # 3.4 Ref aliases may share a cache only for the same repository and commit
+    same_repo <- tolower(manifest$repository) == tolower(config$repository)
     if (
-      !isTRUE(all(tolower(manifest$repository) == tolower(repository))) ||
-        !isTRUE(all(tolower(manifest$commit_sha) == resolved_sha))
+      !isTRUE(all(same_repo)) ||
+        !isTRUE(all(tolower(manifest$commit_sha) == commit))
     ) {
       stop("Cache manifest repository or commit mismatch.", call. = FALSE)
     }
-    # 5.18 Match manifest rows by filename and verify every recorded digest
-    manifest <- manifest[match(required_files, manifest$script), , drop = FALSE]
+    # 3.5 Verify every recorded digest and retain the strongest for execution
+    order <- match(config$required, manifest$script)
+    manifest <- manifest[order, , drop = FALSE]
     for (algorithm in algorithms) {
-      actual <- if (algorithm == "sha256") {
-        sha256_files(cached_files)
-      } else {
-        unname(tools::md5sum(cached_files))
-      }
       recorded <- tolower(manifest[[algorithm]])
-      mismatch <- is.na(actual) | is.na(recorded) | actual != recorded
+      actual <- hash_files(files, algorithm)
+      mismatch <- is.na(recorded) | is.na(actual) | recorded != actual
       if (any(mismatch)) {
         stop(
           "Cache manifest ",
           algorithm,
           " mismatch for ",
-          paste(required_files[mismatch], collapse = ", "),
+          paste(config$required[mismatch], collapse = ", "),
           call. = FALSE
         )
       }
     }
-    # 5.19 Parse cached scripts after integrity verification
-    invisible(lapply(cached_files, parse, keep.source = FALSE))
-    # 5.20 Record the source and report automatic GitHub selection
-    source_repository <- paste0("https://github.com/", repository)
-    source_ref <- repository_ref
-    if (github_mode_automatic) {
-      message("GitHub source selected automatically: ", source_repository)
+    algorithm <- algorithms[[1L]]
+    list(
+      algorithm = algorithm,
+      verified_digests = stats::setNames(
+        tolower(manifest[[algorithm]]),
+        config$required
+      )
+    )
+  }
+  github_source <- function(config, project_root) {
+    # 3.6 Use one repository endpoint with optional token authentication
+    api <- paste0("https://api.github.com/repos/", config$repository)
+    headers <- c(
+      `X-GitHub-Api-Version` = "2022-11-28",
+      `User-Agent` = "JC-EOSC-Step-Launcher"
+    )
+    token <- Sys.getenv("GH_TOKEN")
+    if (!nzchar(token)) {
+      token <- Sys.getenv("GITHUB_TOKEN")
     }
+    if (nzchar(token)) {
+      headers["Authorization"] <- paste("Bearer", token)
+    }
+    download <- function(endpoint, destination, type) {
+      status <- tryCatch(
+        suppressWarnings(utils::download.file(
+          paste0(api, endpoint),
+          destination,
+          method = "libcurl",
+          mode = "wb",
+          headers = c(headers, Accept = type),
+          quiet = TRUE
+        )),
+        error = function(e) NA_integer_
+      )
+      if (!isTRUE(status == 0L) || !isTRUE(file.size(destination) > 0)) {
+        stop("GitHub download failed: ", endpoint, call. = FALSE)
+      }
+    }
+    # 3.7 Resolve a named ref once and pin every content request to that commit
+    if (grepl("^[0-9a-fA-F]{40}$", config$ref)) {
+      commit <- tolower(config$ref)
+    } else {
+      response <- tempfile("jc_commit_")
+      on.exit(unlink(response), add = TRUE)
+      download(
+        paste0("/commits/", utils::URLencode(config$ref, reserved = TRUE)),
+        response,
+        "application/vnd.github.sha"
+      )
+      commit <- trimws(paste(readLines(response, warn = FALSE), collapse = ""))
+    }
+    if (!grepl("^[0-9a-f]{40}$", commit)) {
+      stop("GitHub returned an invalid commit identifier.", call. = FALSE)
+    }
+    parent <- file.path(project_root, ".jc_sources")
+    if (!dir.exists(parent)) {
+      dir.create(parent, recursive = TRUE, showWarnings = FALSE)
+      if (!dir.exists(parent)) {
+        stop("Cannot create the GitHub cache directory.", call. = FALSE)
+      }
+    }
+    cache <- file.path(parent, sprintf("%s_through_%02d", commit, config$last))
+    files <- file.path(cache, config$required)
+    published <- FALSE
+    # 3.8 Prepare and parse a complete snapshot before publishing it
+    if (!file.exists(cache)) {
+      stage <- tempfile("download_", tmpdir = parent)
+      if (!dir.create(stage, showWarnings = FALSE)) {
+        stop("Cannot create the GitHub staging directory.", call. = FALSE)
+      }
+      on.exit(unlink(stage, recursive = TRUE, force = TRUE), add = TRUE)
+      staged <- file.path(stage, config$required)
+      for (i in seq_along(staged)) {
+        download(
+          paste0("/contents/", config$required[i], "?ref=", commit),
+          staged[i],
+          "application/vnd.github.raw+json"
+        )
+        parse(file = staged[i], keep.source = FALSE)
+      }
+      manifest <- data.frame(
+        repository = config$repository,
+        requested_ref = config$ref,
+        commit_sha = commit,
+        script = config$required,
+        md5 = hash_files(staged, "md5"),
+        sha256 = hash_files(staged, "sha256")
+      )
+      if (anyNA(manifest$sha256) || anyNA(manifest$md5)) {
+        stop("Cannot hash the staged GitHub scripts.", call. = FALSE)
+      }
+      utils::write.csv(
+        manifest,
+        file.path(stage, "source_manifest.csv"),
+        row.names = FALSE,
+        na = ""
+      )
+      # 3.9 If another process publishes first, validate the winning snapshot
+      published <- !file.exists(cache) &&
+        suppressWarnings(file.rename(stage, cache))
+      if (published) {
+        integrity <- list(
+          algorithm = "sha256",
+          verified_digests = stats::setNames(manifest$sha256, config$required)
+        )
+      } else if (!dir.exists(cache)) {
+        stop("Cannot publish the GitHub snapshot.", call. = FALSE)
+      }
+    }
+    if (!published) {
+      integrity <- verify_snapshot(cache, config, commit)
+    }
+    c(
+      list(
+        project_root = project_root,
+        directory = cache,
+        files = files,
+        repository = paste0("https://github.com/", config$repository),
+        ref = config$ref,
+        commit = commit,
+        github = TRUE,
+        parsed = published
+      ),
+      integrity
+    )
   }
 
   #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-  ## 6. Discover step scripts and validate the requested sequence
+  ## 4. Build and validate the step plan
   #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-  # 6.1 Discover numbered scripts in the source root, steps/, and code/
-  files_by_directory <- list_step_files(source_root)
-  candidate_directories <- names(files_by_directory)
-  # 6.2 Require exactly one directory containing numbered step scripts
-  active_directories <- which(lengths(files_by_directory) > 0L)
-  if (!length(active_directories)) {
-    stop(
-      "No NN_Step.R scripts found in the root, steps/, or code/.",
-      call. = FALSE
-    )
-  }
-  if (length(active_directories) > 1L) {
-    locations <- paste(
-      candidate_directories[active_directories],
-      collapse = "\n  "
-    )
-    stop(
-      base::paste0(
-        "Step scripts were found in multiple directories.",
-        " Keep one canonical set:\n  "
-      ),
-      locations,
-      call. = FALSE
-    )
-  }
-  # 6.3 Derive step identifiers from filenames in the selected directory
-  step_directory <- candidate_directories[active_directories]
-  step_files <- files_by_directory[[active_directories]]
-  detected_files <- basename(step_files)
-  ids <- as.integer(sub("_Step\\.R$", "", detected_files))
-  # 6.4 Compare filenames with the requested range and the full workflow
-  missing_files <- setdiff(required_files, detected_files)
-  unexpected_files <- setdiff(detected_files, workflow_files)
-  print_source_summary <- function() {
-    cat("Source: ", source_repository, "\n", sep = "")
-    cat("Requested ref: ", source_ref, "\n", sep = "")
-    cat("Resolved commit: ", resolved_sha, "\n", sep = "")
-  }
-  # 6.5 List all detected scripts and report missing or unexpected filenames
-  if (show_list) {
-    print_source_summary()
-    cat(sprintf("Detected steps in %s:\n", step_directory))
-    for (i in seq_along(step_files)) {
-      cat(sprintf("  %02d  %s\n", ids[i], detected_files[i]))
-    }
-    if (length(missing_files)) {
-      cat(
-        "Missing required steps: ",
-        paste(missing_files, collapse = ", "),
-        "\n",
-        sep = ""
-      )
-    }
-    if (length(unexpected_files)) {
-      cat(
-        "Unexpected numbered steps: ",
-        paste(unexpected_files, collapse = ", "),
-        "\n",
-        sep = ""
-      )
-    }
-    return(invisible(NULL))
-  }
-  # 6.6 Require distinct step IDs and the complete requested sequence in order
-  if (
-    anyDuplicated(ids) ||
-      length(missing_files) ||
-      length(unexpected_files) ||
-      !identical(ids[ids %in% required_ids], required_ids)
-  ) {
-    details <- c(
-      if (length(missing_files)) {
-        paste("Missing:", paste(missing_files, collapse = ", "))
+  prepare_plan <- function(config, source) {
+    # 4.1 Distinguish missing requested scripts from out-of-workflow IDs
+    filenames <- basename(source$files)
+    ids <- as.integer(sub("_Step\\.R$", "", filenames))
+    missing <- setdiff(config$required, filenames)
+    extra <- filenames[!ids %in% 0:15]
+    directories <- filenames[dir.exists(source$files)]
+    issues <- c(
+      if (length(directories)) {
+        paste(
+          "Step paths are directories:",
+          paste(directories, collapse = ", ")
+        )
       },
-      if (length(unexpected_files)) {
-        paste("Unexpected:", paste(unexpected_files, collapse = ", "))
+      if (length(missing)) {
+        paste("Missing required steps:", paste(missing, collapse = ", "))
+      },
+      if (length(extra)) {
+        paste("Unexpected numbered steps:", paste(extra, collapse = ", "))
       }
     )
-    stop(
-      sprintf(
-        paste0(
-          "The launcher requires a continuous sequence from 00_Step.R",
-          " through %02d_Step.R. %s"
-        ),
-        final_id,
-        paste(details, collapse = " | ")
-      ),
-      call. = FALSE
-    )
-  }
-
-  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-  ## 7. Select all steps through the requested limit
-  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-  # 7.1 Exclude later steps from syntax checks and execution
-  selected_indices <- which(ids <= final_id)
-
-  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-  ## 8. Validate the syntax of selected step scripts
-  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-  # 8.1 Parse all selected scripts and print each success only in --check mode
-  for (i in selected_indices) {
-    parse(file = step_files[[i]], keep.source = FALSE)
-    if (check_only) {
-      cat(sprintf("  OK  %s\n", detected_files[i]))
-    }
-  }
-  # 8.2 Report source details and exit check mode before creating run logs
-  if (check_only) {
-    print_source_summary()
-    cat("Syntax validation completed. No analysis was run.\n")
-    return(invisible(NULL))
-  }
-
-  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-  ## 9. Initialize run logs and record source provenance
-  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-  # 9.1 Name the run directory with a UTC timestamp and the process ID
-  run_stamp <- format(Sys.time(), "%Y%m%d_%H%M%S", tz = "UTC")
-  run_directory <- file.path(
-    project_root,
-    "logs",
-    paste0("run_", run_stamp, "_", Sys.getpid())
-  )
-  if (!dir.create(run_directory, recursive = TRUE, showWarnings = FALSE)) {
-    stop("Cannot create the run log directory.", call. = FALSE)
-  }
-  # 9.2 Use the resolved GitHub commit or the local Git HEAD when available
-  git_sha <- if (github_mode) {
-    resolved_sha
-  } else {
-    local_sha <- tryCatch(
-      suppressWarnings(system2(
-        "git",
-        c("-C", shQuote(step_directory), "rev-parse", "--short=12", "HEAD"),
-        stdout = TRUE,
-        stderr = FALSE
-      )),
-      error = function(e) character(0)
-    )
-    if (
-      length(local_sha) != 1L ||
-        !is.null(attr(local_sha, "status"))
-    ) {
-      "not available"
-    } else {
-      local_sha
-    }
-  }
-  utc_now <- function() {
-    format(Sys.time(), "%Y-%m-%d %H:%M:%S UTC", tz = "UTC")
-  }
-  # 9.3 Record source provenance, R version, directories, and selected range
-  metadata <- c(
-    paste("Start:", utc_now()),
-    paste("Git commit:", git_sha),
-    paste("R version:", R.version.string),
-    paste("Project root:", project_root),
-    paste("Source repository:", source_repository),
-    paste("Requested ref:", source_ref),
-    paste("Resolved commit:", resolved_sha),
-    paste("Step directory:", step_directory),
-    paste("Selected steps: 00 through", sprintf("%02d", final_id))
-  )
-  writeLines(metadata, file.path(run_directory, "run_metadata.txt"))
-  # 9.4 Mark selected steps as PENDING and other detected steps as NOT_SELECTED
-  report <- data.frame(
-    step = ids,
-    script = detected_files,
-    status = ifelse(ids %in% ids[selected_indices], "PENDING", "NOT_SELECTED"),
-    duration_sec = rep(NA_real_, length(ids)),
-    started_utc = rep("", length(ids)),
-    finished_utc = rep("", length(ids)),
-    stringsAsFactors = FALSE
-  )
-  # 9.5 Define the run log writers and save the initial step status table
-  report_file <- file.path(run_directory, "step_status.csv")
-  save_report <- function() {
-    utils::write.csv(report, file = report_file, row.names = FALSE, na = "")
-  }
-  save_session_info <- function() {
-    writeLines(
-      capture.output(sessionInfo()),
-      file.path(run_directory, "sessionInfo.txt")
-    )
-  }
-  save_report()
-
-  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-  ## 10. Execute selected steps sequentially and record their status
-  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-  # 10.1 Omit ANSI colors when NO_COLOR is nonempty or TERM is empty or dumb
-  colored <- function(x, code) {
-    terminal <- Sys.getenv("TERM", unset = "")
-    if (
-      nzchar(Sys.getenv("NO_COLOR")) ||
-        terminal %in% c("", "dumb")
-    ) {
-      return(x)
-    }
-    paste0("\033[", code, "m", x, "\033[0m")
-  }
-  progress_bar <- function(n, total, width = 24L) {
-    filled <- as.integer(round(width * n / total))
-    paste0("[", strrep("#", filled), strrep("-", width - filled), "]")
-  }
-  cat("\n")
-  cat(colored("===============================================\n", "36"))
-  cat(colored("   JC-EOSC | R ANALYSIS LAUNCHER\n", "1;36"))
-  cat(colored("===============================================\n", "36"))
-  cat("Repository commit: ", git_sha, "\n", sep = "")
-  cat("Source:            ", source_repository, "\n", sep = "")
-  cat("Virtual machine:    ", Sys.info()[["nodename"]], "\n", sep = "")
-  cat("R version:          ", as.character(getRversion()), "\n", sep = "")
-  cat(
-    "Steps selected:     ",
-    length(selected_indices),
-    " / ",
-    length(ids),
-    "\n",
-    sep = ""
-  )
-  cat("Run record:         ", run_directory, "\n\n", sep = "")
-  # 10.2 Share one environment across steps with globalenv() as its parent
-  shared_workspace <- new.env(parent = globalenv())
-  total_start <- Sys.time()
-  # 10.3 Use R console input for interactive pauses and process stdin in batch
-  pause_input <- stdin()
-  if (pause && !interactive() && length(selected_indices) > 1L) {
-    pause_input <- file("stdin", open = "r")
-    on.exit(close(pause_input), add = TRUE)
-  }
-  # 10.4 Execute selected steps in numerical order
-  for (position in seq_along(selected_indices)) {
-    i <- selected_indices[[position]]
-    current_script <- step_files[[i]]
-    # 10.5 Reset the working directory to the project root before each step
-    setwd(project_root)
-    cat(colored(
-      sprintf(
-        "\n>> STEP %02d (%d/%d): %s\n",
-        ids[i],
-        position,
-        length(selected_indices),
-        detected_files[i]
-      ),
-      "1;34"
-    ))
-    # 10.6 Save the start time and RUNNING status before sourcing the script
-    started <- Sys.time()
-    report$status[i] <- "RUNNING"
-    report$started_utc[i] <- utc_now()
-    save_report()
-    # 10.7 Source the script in the shared environment and capture R errors
-    failure <- tryCatch(
-      {
-        source(
-          file = current_script,
-          local = shared_workspace,
-          echo = FALSE,
-          chdir = FALSE
+    selected <- match(config$required, filenames)
+    if (config$mode != "list" || source$github) {
+      if (length(issues) || anyDuplicated(ids)) {
+        stop(
+          paste(
+            c(
+              issues,
+              "Check the root or select GitHub explicitly with --github."
+            ),
+            collapse = "\n"
+          ),
+          call. = FALSE
         )
+      }
+      # 4.2 Record selected script digests for verification before execution
+      if (config$mode == "run") {
+        if (source$github) {
+          algorithm <- source$algorithm
+          digests <- source$verified_digests[config$required]
+        } else {
+          has_sha <- "sha256sum" %in%
+            getNamespaceExports("tools") ||
+            requireNamespace("digest", quietly = TRUE)
+          algorithm <- if (has_sha) "sha256" else "md5"
+          digests <- stats::setNames(
+            hash_files(source$files[selected], algorithm),
+            config$required
+          )
+        }
+        if (anyNA(digests)) {
+          stop("Unable to hash selected scripts.", call. = FALSE)
+        }
+      }
+      # 4.3 Verify syntax before executing a step or listing a remote cache
+      for (i in selected) {
+        if (!source$parsed) {
+          parse(file = source$files[[i]], keep.source = FALSE)
+        }
+        if (config$mode == "check") cat(sprintf("  OK  %s\n", filenames[i]))
+      }
+    }
+    if (config$mode %in% c("list", "check")) {
+      cat("Source: ", source$repository, "\n", sep = "")
+      cat("Requested ref: ", source$ref, "\n", sep = "")
+      cat("Resolved commit: ", source$commit, "\n", sep = "")
+      if (config$mode == "list") {
+        cat(sprintf("Detected steps in %s:\n", source$directory))
+        for (i in seq_along(ids)) {
+          cat(sprintf("  %02d  %s\n", ids[i], filenames[i]))
+        }
+        if (length(issues)) cat(issues, sep = "\n")
+      } else {
+        cat("Syntax validation completed. No analysis was run.\n")
+      }
+      return(NULL)
+    }
+    list(
+      source = source,
+      files = source$files,
+      ids = ids,
+      selected = selected,
+      algorithm = algorithm,
+      digests = digests
+    )
+  }
+
+  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+  ## 5. Reserve the project and record run provenance
+  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+  # 5.1 Reserve one execution per project and identify the lock owner
+  reserve_run <- function(root) {
+    logs <- file.path(root, "logs")
+    dir.create(logs, recursive = TRUE, showWarnings = FALSE)
+    if (!dir.exists(logs)) {
+      stop("Cannot create the project log directory: ", logs, call. = FALSE)
+    }
+    lock <- file.path(logs, ".launcher-lock")
+    if (!dir.create(lock, showWarnings = FALSE)) {
+      if (dir.exists(lock)) {
+        stop(
+          "Project execution lock exists: ",
+          lock,
+          ". Inspect the owner and remove the lock only after its run ends.",
+          call. = FALSE
+        )
+      }
+      stop("Cannot create the project execution lock: ", lock, call. = FALSE)
+    }
+    ready <- FALSE
+    on.exit(if (!ready) unlink(lock, recursive = TRUE))
+    owner <- tempfile("owner_", tmpdir = lock)
+    writeLines(
+      c(paste("Host:", Sys.info()[["nodename"]]), paste("PID:", Sys.getpid())),
+      owner
+    )
+    # 5.2 Keep earlier logs if this process starts twice in the same second
+    stamp <- format(Sys.time(), "%Y%m%d_%H%M%S", tz = "UTC")
+    stem <- file.path(logs, paste0("run_", stamp, "_", Sys.getpid()))
+    directory <- stem
+    suffix <- 0L
+    while (!dir.create(directory, showWarnings = FALSE)) {
+      if (!file.exists(directory)) {
+        stop("Cannot create the run log directory: ", directory, call. = FALSE)
+      }
+      suffix <- suffix + 1L
+      directory <- paste0(stem, "_", suffix)
+    }
+    cat("Run:", directory, "\n", file = owner, append = TRUE)
+    ready <- TRUE
+    list(directory = directory, lock = lock, owner = owner)
+  }
+  # 5.3 Record Git HEAD as context and digests for the selected scripts
+  write_metadata <- function(plan, config, directory) {
+    origin <- plan$source
+    git_sha <- origin$commit
+    if (!origin$github) {
+      local_sha <- tryCatch(
+        suppressWarnings(system2(
+          "git",
+          c("-C", shQuote(origin$directory), "rev-parse", "--short=12", "HEAD"),
+          stdout = TRUE,
+          stderr = FALSE
+        )),
+        error = function(e) character()
+      )
+      git_sha <- if (
+        length(local_sha) == 1L && is.null(attr(local_sha, "status"))
+      ) {
+        local_sha
+      } else {
+        "not available"
+      }
+    }
+    metadata <- c(
+      paste("Start:", utc_now()),
+      paste("Git commit:", git_sha),
+      paste("R version:", R.version.string),
+      paste("Project root:", origin$project_root),
+      paste("Source repository:", origin$repository),
+      paste("Requested ref:", origin$ref),
+      paste("Resolved commit:", origin$commit),
+      paste("Step directory:", origin$directory),
+      paste("Selected steps: 00 through", sprintf("%02d", config$last)),
+      paste0(
+        "Script ",
+        plan$algorithm,
+        ": ",
+        names(plan$digests),
+        " ",
+        unname(plan$digests)
+      )
+    )
+    writeLines(metadata, file.path(directory, "run_metadata.txt"))
+    git_sha
+  }
+  utc_now <- function(time = Sys.time()) {
+    format(time, "%Y-%m-%d %H:%M:%S UTC", tz = "UTC")
+  }
+  # 5.4 Publish status and run evidence by same-directory replacement
+  publish_csv <- function(report, path) {
+    staged <- tempfile(".launcher_", tmpdir = dirname(path))
+    on.exit(unlink(staged))
+    utils::write.csv(report, staged, row.names = FALSE, na = "")
+    if (!file.rename(staged, path)) {
+      stop("Cannot publish run record: ", path, call. = FALSE)
+    }
+  }
+  register_run <- function(run, last) {
+    channel <- Sys.getenv("FLEXYFLOW_SUPERVISION_DIR")
+    token <- Sys.getenv("FLEXYFLOW_RUN_TOKEN")
+    if (nzchar(channel) || nzchar(token)) {
+      if (!dir.exists(channel) || !grepl("^[0-9a-f]{32}$", token)) {
+        stop("Invalid supervisor registration.", call. = FALSE)
+      }
+      reservation <- file.path(channel, "reservation.csv")
+      if (file.exists(reservation)) {
+        stop("Supervisor registration already exists.", call. = FALSE)
+      }
+    } else {
+      token <- basename(run$owner)
+    }
+    identity <- data.frame(
+      token = token,
+      pid = Sys.getpid(),
+      run_directory = run$directory,
+      through = sprintf("%02d", last)
+    )
+    if (nzchar(channel)) {
+      publish_csv(identity, reservation)
+    }
+    identity
+  }
+
+  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+  ## 6. Execute selected steps and finalize their status
+  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+  fail_incomplete_exit <- function(state) {
+    if (isTRUE(state$armed)) {
+      state$armed <- FALSE
+      try(
+        cat("R exited during workflow execution.\n", file = stderr()),
+        silent = TRUE
+      )
+      base::quit(save = "no", status = 1L, runLast = FALSE)
+    }
+  }
+  execute_plan <- function(plan, config) {
+    # 6.1 Guard early batch exits and release owned resources on normal unwind
+    root <- plan$source$project_root
+    original_directory <- getwd()
+    run <- NULL
+    exit_state <- new.env(parent = emptyenv())
+    exit_state$armed <- TRUE
+    on.exit({
+      exit_state$armed <- FALSE
+      if (!is.null(run) && file.exists(run$owner)) {
+        unlink(run$lock, recursive = TRUE)
+      }
+      setwd(original_directory)
+    })
+    if (!interactive()) {
+      reg.finalizer(exit_state, fail_incomplete_exit, TRUE)
+    }
+    suspendInterrupts(run <- reserve_run(root))
+    run_identity <- register_run(run, config$last)
+    report_path <- file.path(run$directory, "step_status.csv")
+    git_sha <- write_metadata(plan, config, run$directory)
+    selected <- plan$selected
+    scripts <- basename(plan$files)
+    report <- data.frame(
+      step = plan$ids,
+      script = scripts,
+      status = ifelse(
+        seq_along(scripts) %in% selected,
+        "PENDING",
+        "NOT_SELECTED"
+      ),
+      duration_sec = NA_real_,
+      started_utc = "",
+      finished_utc = "",
+      stringsAsFactors = FALSE
+    )
+    publish_csv(report, report_path)
+    colored <- function(x, code) {
+      if (
+        nzchar(Sys.getenv("NO_COLOR")) || Sys.getenv("TERM") %in% c("", "dumb")
+      ) {
+        return(x)
+      }
+      paste0("\033[", code, "m", x, "\033[0m")
+    }
+    cat(colored("\nJC-EOSC | R ANALYSIS LAUNCHER\n", "1;36"))
+    cat("Repository commit: ", git_sha, "\n", sep = "")
+    cat("Source: ", plan$source$repository, "\n", sep = "")
+    cat("Host: ", Sys.info()[["nodename"]], "\n", sep = "")
+    cat("R version: ", as.character(getRversion()), "\n", sep = "")
+    total <- length(selected)
+    cat(sprintf("Steps selected: %d / %d\n", total, length(scripts)))
+    cat("Run record: ", run$directory, "\n", sep = "")
+    # 6.2 Share one workspace and treat ordinary step exit requests as errors
+    controls <- new.env(parent = globalenv())
+    controls$quit <- function(...) {
+      exit_state$step_exit_requested <- TRUE
+      stop("Workflow step requested process exit.", call. = FALSE)
+    }
+    controls$q <- controls$quit
+    workspace <- new.env(parent = controls)
+    run_start <- Sys.time()
+    active <- NA_integer_
+    user_quit <- FALSE
+    problem <- tryCatch(
+      {
+        input <- stdin()
+        if (config$pause && !interactive() && total > 1L) {
+          input <- file("stdin", open = "r")
+          on.exit(try(close(input), silent = TRUE), add = TRUE)
+        }
+        for (position in seq_along(selected)) {
+          i <- selected[[position]]
+          setwd(root)
+          cat(colored(
+            sprintf(
+              "\n>> STEP %02d (%d/%d): %s\n",
+              plan$ids[i],
+              position,
+              total,
+              scripts[i]
+            ),
+            "1;34"
+          ))
+          started <- Sys.time()
+          active <- i
+          report$status[i] <- "RUNNING"
+          report$started_utc[i] <- utc_now(started)
+          publish_csv(report, report_path)
+          # 6.3 Reject a changed input immediately before sourcing its step
+          observed <- unname(hash_files(plan$files[i], plan$algorithm))
+          if (!identical(observed, unname(plan$digests[scripts[i]]))) {
+            stop("Script changed after preflight: ", scripts[i], call. = FALSE)
+          }
+          source(plan$files[i], local = workspace, echo = FALSE, chdir = FALSE)
+          if (isTRUE(exit_state$step_exit_requested)) {
+            stop("Workflow step requested process exit.", call. = FALSE)
+          }
+          finished <- Sys.time()
+          report$finished_utc[i] <- utc_now(finished)
+          report$duration_sec[i] <- round(
+            as.numeric(difftime(finished, started, units = "secs")),
+            2L
+          )
+          report$status[i] <- "COMPLETED"
+          active <- NA_integer_
+          publish_csv(report, report_path)
+          filled <- as.integer(round(24L * position / total))
+          bar <- paste0(
+            "[",
+            strrep("#", filled),
+            strrep("-", 24L - filled),
+            "]"
+          )
+          cat(colored(
+            sprintf(
+              "OK %s %d/%d | %.2f s\n",
+              bar,
+              position,
+              total,
+              report$duration_sec[i]
+            ),
+            "1;32"
+          ))
+          # 6.4 Read one pause response between consecutive selected steps
+          if (config$pause && position < total) {
+            cat("Press ENTER to continue (q + ENTER to stop): ")
+            answer <- readLines(input, n = 1L, warn = FALSE)
+            if (!length(answer)) {
+              stop("No stdin available for --pause.", call. = FALSE)
+            }
+            if (tolower(trimws(answer)) %in% c("q", "quit")) {
+              user_quit <- TRUE
+              break
+            }
+          }
+        }
         NULL
       },
-      error = function(e) e
+      interrupt = identity,
+      error = identity
     )
-    # 10.8 Record elapsed seconds and the UTC finish time
-    report$duration_sec[i] <- round(
-      as.numeric(difftime(
-        Sys.time(),
-        started,
-        units = "secs"
-      )),
-      2L
-    )
-    report$finished_utc[i] <- utc_now()
-    # 10.9 Save the failure record and session details, then stop execution
-    if (inherits(failure, "error")) {
-      report$status[i] <- "FAILED"
-      save_report()
-      writeLines(
-        conditionMessage(failure),
-        file.path(run_directory, sprintf("Step_%02d_Error.txt", ids[i]))
-      )
-      save_session_info()
-      cat(
-        colored(
-          sprintf("FAILED STEP %02d: %s\n", ids[i], conditionMessage(failure)),
-          "1;31"
-        ),
-        file = stderr()
-      )
-      cat("Report: ", report_file, "\n", sep = "")
-      stop(
-        sprintf("Step %02d failed; see the run report above.", ids[i]),
-        call. = FALSE
+    # 6.5 Preserve the primary error and certify only a finalized run
+    detail <- if (inherits(problem, "interrupt")) {
+      "Interrupted by user."
+    } else if (!is.null(problem)) {
+      conditionMessage(problem)
+    }
+    write_record <- function(filename, action) {
+      failure <- function(e) paste0(filename, ": ", conditionMessage(e))
+      tryCatch(
+        {
+          force(action)
+          character(0)
+        },
+        error = failure,
+        warning = failure
       )
     }
-    # 10.10 Save the COMPLETED status and display step progress
-    report$status[i] <- "COMPLETED"
-    save_report()
-    cat(colored(
-      sprintf(
-        "OK %s %d/%d | %.2f s\n",
-        progress_bar(position, length(selected_indices)),
-        position,
-        length(selected_indices),
-        report$duration_sec[i]
-      ),
-      "1;32"
-    ))
-    # 10.11 Stop on EOF at a pause and leave remaining selected steps PENDING
-    if (pause && position < length(selected_indices)) {
-      cat("Press ENTER to continue (q + ENTER to stop): ")
-      answer <- readLines(con = pause_input, n = 1L, warn = FALSE)
-      if (!length(answer)) {
-        stop("No stdin available for --pause.", call. = FALSE)
+    report_failures <- suspendInterrupts({
+      if (!is.na(active)) {
+        finished <- Sys.time()
+        report$status[active] <- if (inherits(problem, "interrupt")) {
+          "INTERRUPTED"
+        } else {
+          "FAILED"
+        }
+        report$duration_sec[active] <- round(
+          as.numeric(difftime(finished, started, units = "secs")),
+          2L
+        )
+        report$finished_utc[active] <- utc_now(finished)
       }
-      # 10.12 On q or quit, mark remaining steps as NOT_RUN and return
-      if (tolower(trimws(answer[[1L]])) %in% c("q", "quit")) {
-        remaining <- selected_indices[(position + 1L):length(selected_indices)]
-        report$status[remaining] <- "NOT_RUN"
-        save_report()
-        cat("Pipeline interrupted at user request.\n")
-        save_session_info()
-        return(invisible(report))
-      }
+      report$status[report$status == "PENDING"] <- "NOT_RUN"
+      c(
+        if (!is.null(problem) || user_quit) {
+          write_record("step_status.csv", publish_csv(report, report_path))
+        },
+        if (!is.na(active)) {
+          error_file <- sprintf("Step_%02d_Error.txt", plan$ids[active])
+          write_record(
+            error_file,
+            writeLines(detail, file.path(run$directory, error_file))
+          )
+        },
+        write_record(
+          "sessionInfo.txt",
+          writeLines(
+            utils::capture.output(utils::sessionInfo()),
+            file.path(run$directory, "sessionInfo.txt")
+          )
+        )
+      )
+    })
+    if (!is.na(active)) {
+      message(sprintf(
+        "%s STEP %02d: %s",
+        report$status[active],
+        plan$ids[active],
+        detail
+      ))
+      message("Report: ", report_path)
     }
+    if (length(report_failures)) {
+      issues <- paste(
+        c("Run reporting failed:", report_failures),
+        collapse = "\n"
+      )
+      if (is.null(problem)) {
+        stop(issues, call. = FALSE)
+      }
+      message(issues)
+    }
+    if (!is.null(problem)) {
+      stop(problem)
+    }
+    if (!user_quit && !all(report$status[selected] == "COMPLETED")) {
+      stop("Selected steps did not complete.", call. = FALSE)
+    }
+    run_identity$outcome <- if (user_quit) "STOPPED" else "COMPLETED"
+    publish_csv(run_identity, file.path(run$directory, "run_outcome.csv"))
+    if (user_quit) {
+      cat("Pipeline interrupted at user request.\n")
+    } else {
+      elapsed <- as.numeric(difftime(Sys.time(), run_start, units = "secs"))
+      cat(colored("\nPIPELINE COMPLETED SUCCESSFULLY\n", "1;32"))
+      cat(sprintf("Elapsed: %.2f seconds\n", elapsed))
+      cat("Step status: ", report_path, "\n", sep = "")
+      cat("Git commit: ", git_sha, "\n", sep = "")
+    }
+    invisible(report)
   }
-  # 10.13 Save session details and report elapsed time after the last step
-  save_session_info()
-  total_seconds <- as.numeric(difftime(
-    Sys.time(),
-    total_start,
-    units = "secs"
-  ))
-  cat(colored("\nPIPELINE COMPLETED SUCCESSFULLY\n", "1;32"))
-  cat(sprintf("Elapsed: %.2f seconds\n", total_seconds))
-  cat("Step status: ", report_file, "\n", sep = "")
-  cat("Git commit:  ", git_sha, "\n", sep = "")
-  invisible(report)
-}
+
+  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+  ## 7. Coordinate the launcher
+  #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+  # 7.1 Capture the saved file's path while its source frame is active
+  locate_launcher <- function() {
+    for (frame in rev(sys.frames())) {
+      path <- frame$ofile
+      if (!is.character(path) || length(path) != 1L || is.na(path)) {
+        next
+      }
+      if (!nzchar(path)) {
+        next
+      }
+      path <- path.expand(path)
+      absolute <- startsWith(path, "/") ||
+        startsWith(path, "\\\\") ||
+        grepl("^[A-Za-z]:[/\\\\]", path)
+      if (!absolute && is.character(frame$owd) && length(frame$owd) == 1L) {
+        path <- file.path(frame$owd, path)
+      }
+      if (file.exists(path) && !dir.exists(path)) {
+        return(normalizePath(path, winslash = "/", mustWork = TRUE))
+      }
+    }
+    argument <- grep("^--file=", commandArgs(FALSE), value = TRUE)
+    if (length(argument)) {
+      path <- sub("^--file=", "", argument[[1L]])
+      path <- gsub("~+~", " ", path, fixed = TRUE)
+      if (file.exists(path) && !dir.exists(path)) {
+        return(normalizePath(path, winslash = "/", mustWork = TRUE))
+      }
+    }
+    character(0)
+  }
+  launcher_path <- locate_launcher()
+  function(launcher_file_hint = character(0), args = NULL) {
+    # 7.2 Prefer explicit arguments, then batch arguments, then the R option
+    if (is.null(args)) {
+      batch <- commandArgs(trailingOnly = TRUE)
+      args <- if (!interactive() && length(batch)) {
+        batch
+      } else {
+        getOption("job-crafting-eosc.launcher.args", character(0))
+      }
+    }
+    config <- parse_config(args)
+    if (config$mode == "help") {
+      show_help()
+      return(invisible(NULL))
+    }
+    # 7.3 Resolve one source and finish preflight before creating run logs
+    path <- launcher_path
+    if (length(launcher_file_hint)) {
+      if (
+        !is.character(launcher_file_hint) ||
+          length(launcher_file_hint) != 1L ||
+          is.na(launcher_file_hint) ||
+          !file.exists(launcher_file_hint) ||
+          dir.exists(launcher_file_hint)
+      ) {
+        stop("Invalid launcher_file_hint.", call. = FALSE)
+      }
+      path <- normalizePath(launcher_file_hint, winslash = "/", mustWork = TRUE)
+    }
+    source <- resolve_source(config, path)
+    plan <- prepare_plan(config, source)
+    if (is.null(plan)) {
+      return(invisible(NULL))
+    }
+    invisible(execute_plan(plan, config))
+  }
+})
+
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+## 8. START | Run the launcher
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+# 8.1 Run the saved file after the driver and its helpers are defined
+jc_eosc_launcher_main()
