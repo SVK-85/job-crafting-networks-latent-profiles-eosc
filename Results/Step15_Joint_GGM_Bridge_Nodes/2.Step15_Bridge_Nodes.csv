@@ -1,0 +1,3 @@
+variable,label,instrument,community,expected_influence,bridge_strength_raw,bridge_strength_normalized,bridge_ei_1_raw,bridge_ei_1_normalized,rank_within_community,is_bridge_node,selection_rule
+JCQ_CC,CC,JCQ,Job Crafting,0.6769470464896092,0.42095193892744454,0.21047596946372227,0.42095193892744454,0.21047596946372227,1,TRUE,Highest signed one-step Bridge EI within community
+WAMI_total,WAMI,WAMI,Correlates,1.0504350032673746,0.5643859149003922,0.08062655927148461,0.5643859149003922,0.08062655927148461,1,TRUE,Highest signed one-step Bridge EI within community

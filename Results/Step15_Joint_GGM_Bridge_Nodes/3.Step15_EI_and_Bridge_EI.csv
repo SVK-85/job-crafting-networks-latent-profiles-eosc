@@ -1,0 +1,19 @@
+variable,label,community,measure,value,z
+JCQ_TC,TC,Job Crafting,Expected Influence (1-step),0.44342244644059364,-0.33530621739936617
+JCQ_CC,CC,Job Crafting,Expected Influence (1-step),0.6769470464896092,0.36045780175874126
+JCQ_RC,RC,Job Crafting,Expected Influence (1-step),0.5535707541978192,-0.007129959769353555
+JCS_ISJR,ISJR,Job Crafting,Expected Influence (1-step),0.4295271617952974,-0.37670587760701896
+JCS_DHJD,DHJD,Job Crafting,Expected Influence (1-step),0,-1.6564406223214678
+JCS_ISOJR,ISOJR,Job Crafting,Expected Influence (1-step),0.17633942708619763,-1.1310543097026742
+JCS_ICJD,ICJD,Job Crafting,Expected Influence (1-step),0.872566271097914,0.9432864112906661
+WAMI_total,WAMI,Correlates,Expected Influence (1-step),1.0504350032673746,1.473229140882347
+UWES3_total,UWES-3,Correlates,Expected Influence (1-step),0.8008664238525124,0.7296636328681269
+JCQ_TC,TC,Job Crafting,"Bridge Expected Influence (1-step, normalized)",0,-0.9505350412322197
+JCQ_CC,CC,Job Crafting,"Bridge Expected Influence (1-step, normalized)",0.21047596946372227,2.235198154302287
+JCQ_RC,RC,Job Crafting,"Bridge Expected Influence (1-step, normalized)",0.07171698798647386,0.13496269940956213
+JCS_ISJR,ISJR,Job Crafting,"Bridge Expected Influence (1-step, normalized)",0.07325072905000406,0.1581771776794186
+JCS_DHJD,DHJD,Job Crafting,"Bridge Expected Influence (1-step, normalized)",0,-0.9505350412322197
+JCS_ISOJR,ISOJR,Job Crafting,"Bridge Expected Influence (1-step, normalized)",0,-0.9505350412322197
+JCS_ICJD,ICJD,Job Crafting,"Bridge Expected Influence (1-step, normalized)",0.08415793869276096,0.32326709230539125
+WAMI_total,WAMI,Correlates,"Bridge Expected Influence (1-step, normalized)",0.08062655927148461,0.26981665481814854
+UWES3_total,UWES-3,Correlates,"Bridge Expected Influence (1-step, normalized)",0.044973905069361435,-0.2698166548181484

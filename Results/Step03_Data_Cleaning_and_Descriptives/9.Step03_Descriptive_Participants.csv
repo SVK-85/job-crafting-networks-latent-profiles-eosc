@@ -1,0 +1,6 @@
+group,n_variables,n_total,n_complete,n_with_missing,n_all_missing,n_missing_cells,missing_percent
+JCS,21,814,752,62,0,85,0.49725049725049725
+JCQ,15,814,768,46,0,50,0.4095004095004095
+WAMI,10,814,789,25,0,26,0.31941031941031944
+UWES,9,814,799,15,0,16,0.21840021840021842
+Age,1,814,814,0,0,0,0

@@ -1,0 +1,3 @@
+type,requested,completed,nonfinite_values,status
+person,2000,2000,0,Completed; inspect any native bootstrap warnings
+nonparametric,2000,2000,0,Completed; inspect any native bootstrap warnings

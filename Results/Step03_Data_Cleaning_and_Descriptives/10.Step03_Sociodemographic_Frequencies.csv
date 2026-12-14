@@ -1,0 +1,12 @@
+variable,code,category,n,percent_total,percent_valid
+Gender,0,Male,403,49.50859950859951,49.50859950859951
+Gender,1,Female,410,50.368550368550366,50.368550368550366
+Gender,2,I do not identify with any of these options,1,0.12285012285012285,0.12285012285012285
+Gender,NA,Missing,0,0,NA
+Educational_level,0,Incomplete primary education,2,0.2457002457002457,0.2457002457002457
+Educational_level,1,Primary education (EGB or equivalent),10,1.2285012285012284,1.2285012285012284
+Educational_level,2,Secondary education (ESO or intermediate vocational training),17,2.0884520884520885,2.0884520884520885
+Educational_level,3,High school or advanced vocational training,81,9.950859950859952,9.950859950859952
+Educational_level,4,"University degree (Diploma, Bachelor's or equivalent)",335,41.154791154791155,41.154791154791155
+Educational_level,5,"Postgraduate university degree (Master's, Doctorate)",369,45.33169533169533,45.33169533169533
+Educational_level,NA,Missing,0,0,NA

@@ -1,0 +1,14 @@
+parameter,value
+N_input,814
+N_network,723
+nodes,9
+missing,complete cases on nine observed scores
+NPN_method,shrinkage
+network,EBICglasso
+EBIC_gamma,0.5
+threshold,TRUE
+MGM_lambdaSel,CV
+MGM_folds,10
+MGM_rule,AND
+bootstrap_NPN,reestimated within each resample
+seed_base,20261025
