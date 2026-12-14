@@ -1,0 +1,766 @@
+AxelF  |  REPRODUCING THE JOB CRAFTING ANALYSES ON THE EOSC EU NODE
+Psychometric Networks and Latent Profiles of Job Crafting
+Reference execution of 14 December 2026  |  Steps 00–15
+
+Use this guide to rerun the analysis with the original input and compare
+your results with the published tables. The guide covers Steps 00–15, from
+preparing the R environment to evaluating bridge expected influence.
+
+Study repository
+https://github.com/SVK-85/job-crafting-networks-latent-profiles-eosc
+Preregistration
+https://osf.io/b4hwr/
+Study associated with the source data
+https://doi.org/10.3390/ijerph18105383
+
+Execution record     run_20261214_172739_57733
+Analysis commit      1bbc58bfb360a3cdb815aabeb029365cab4ff2ef
+Results commit       9ed9518de9a75c1dd6152800b1d47fc0a4313bc1
+Start and finish     17:27:39 to 17:38:21 UTC
+Step durations       642.40 s in total, excluding the initial installation
+
+The analysis commit identifies the code used on the VM. The results commit
+adds the reference outputs. Keep both identifiers with your comparison.
+
+How to use this guide
+---------------------
+Sections 1–5 prepare the VM and run the analysis. Section 6 maps each step
+to its purpose. Sections 7–9 verify and compare outputs. Section 10 covers
+troubleshooting and sharing. Appendix A lists installed R package versions.
+
+Use a fresh Ubuntu VM. Copy the contents of each Bash block in order into
+one dedicated Bash session. Omit the lines with three backticks. Start in
+a persistent terminal session if a connection may drop. Run as an ordinary
+user. Only the system package and system R installation commands use sudo.
+A failed command may close the dedicated shell. Retain the workspace and
+inspect the first error before continuing.
+
+1. Prepare the virtual machine
+------------------------------
+Use the EOSC EU Node Virtual Machines service and its user guide to provision
+a VM within your own project. Choose Ubuntu 24.04 on x86_64, allocate the
+boot volume, attach a network with access to the package and data sources,
+and use your own access credentials. No access to the original VM is needed.
+
+https://open-science-cloud.ec.europa.eu/services/virtual-machines
+
+Reference configuration, recorded on the EOSC EU Node
+
+  Provider and region     PSNC, EU-1, OpenStack
+  Compute                 C1-NET-16vCPU-64R, 16 vCPUs, 64 GB RAM, no GPU
+  Boot volume             100 GB requested
+  Guest CPU and platform  AMD EPYC-Rome as exposed by KVM, x86_64
+  Operating system        Ubuntu 24.04.5 LTS, Linux 6.8.0-155-generic
+  Toolchain               GCC, G++ and GNU Fortran 13.3.0, GNU Make 4.3
+  Other tools             CMake 3.28.3, glibc 2.39-0ubuntu8.13
+  R                       4.6.1 (2026-06-24), x86_64-pc-linux-gnu
+  Numerical libraries     System BLAS and LAPACK 3.12.0-3build1.1
+  Locale and time         C.UTF-8, LC_NUMERIC=C in R, Etc/UTC
+
+These are the resources used in this run. Minimum requirements were not
+measured. Apply OS updates and complete any required reboot before starting
+the blocks. Record the actual versions on your VM. The setup commands below
+reconstruct the installation from the recorded configuration and
+build recipe. Ubuntu and CRAN repositories change over time.
+
+```bash
+set -euo pipefail
+umask 077
+export LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=Etc/UTC
+base=$(mktemp -d "$HOME/axelf.XXXXXXXX")
+printf 'Private workspace %s\n' "$base"
+cd "$base"
+cat /etc/os-release
+uname -srmo
+nproc
+free -h
+df -h .
+sudo apt-get update
+sudo apt-get install -y \
+  git ca-certificates curl build-essential gfortran cmake make pkg-config \
+  libblas-dev liblapack-dev libreadline-dev libbz2-dev liblzma-dev \
+  libpcre2-dev libtirpc-dev libzstd-dev libdeflate-dev zlib1g-dev \
+  libcurl4-openssl-dev libssl-dev libicu-dev libxml2-dev libuv1-dev \
+  libcairo2-dev libpango1.0-dev libjpeg-dev libtiff-dev libpng-dev \
+  libx11-dev libxt-dev fonts-dejavu-core libglpk-dev libabsl-dev \
+  libgdal-dev gdal-bin libgeos-dev libproj-dev libsqlite3-dev \
+  libudunits2-dev python3 pandoc texlive texinfo
+```
+
+2. Obtain and verify the code and reference files
+-------------------------------------------------
+This creates one checkout for the published material and two worktrees
+at the analysis commit. The setup and analysis worktrees share an R user
+library but have separate logs and output folders. No GitHub write access
+is required. The commands leave existing projects untouched.
+
+```bash
+source_ref=1bbc58bfb360a3cdb815aabeb029365cab4ff2ef
+archive_ref=9ed9518de9a75c1dd6152800b1d47fc0a4313bc1
+repo=https://github.com/SVK-85/job-crafting-networks-latent-profiles-eosc.git
+git clone --no-checkout "$repo" "$base/reference"
+cd "$base/reference"
+git switch --detach "$archive_ref"
+test "$(git rev-parse HEAD)" = "$archive_ref"
+git worktree add --detach "$base/setup" "$source_ref"
+git worktree add --detach "$base/analysis" "$source_ref"
+ref="$base/reference/Results"
+(cd "$ref" && sha256sum -c provenance/SHA256SUMS)
+(cd "$ref" && sha256sum -c OUTPUT_SHA256SUMS.txt)
+for dir in "$base/setup" "$base/analysis"; do
+  cd "$dir"
+  test "$(git rev-parse HEAD)" = "$source_ref"
+  sha256sum -c "$ref/provenance/CODE_SHA256SUMS.txt"
+done
+awk '{print $1}' "$ref/provenance/Step00_Linux_Dependencies.txt" |
+  xargs dpkg-query -W -f='${Package}\t${Version}\t${Status}\n' |
+  LC_ALL=C sort > "$base/linux-packages.txt"
+diff -u "$ref/provenance/Step00_Linux_Dependencies.txt" \
+  "$base/linux-packages.txt" || test "$?" -eq 1
+```
+
+Stop on a failed checksum. The last comparison lists any version changes
+among 22 selected Ubuntu packages. Review differences and record them.
+For a full local inventory, save the output of dpkg-query -W privately.
+
+3. Build and verify R
+---------------------
+If the reference R installation already exists, skip the build block and
+run the verification block. Use a fresh prefix for a new build. The test
+below prevents installing over an existing directory.
+
+```bash
+cd "$base"
+test ! -e /opt/R/4.6.1
+test ! -L /opt/R/4.6.1
+umask 022
+curl -fL --retry 3 -o R-4.6.1.tar.gz \
+  https://cran.r-project.org/src/base/R-4/R-4.6.1.tar.gz
+r_sha=4da6e61d2c0aac5f14a2e7e432cb5fcc269efe83da4293050ba7f03dff4e2cf4
+printf '%s  R-4.6.1.tar.gz\n' "$r_sha" | sha256sum -c -
+tar -xzf R-4.6.1.tar.gz
+cd R-4.6.1
+./configure --prefix=/opt/R/4.6.1 --enable-R-shlib --with-x=no \
+  --with-blas=-lblas --with-lapack=-llapack 2>&1 | tee "$base/configure.log"
+make -j8 2>&1 | tee "$base/build.log"
+make check 2>&1 | tee "$base/check.log"
+sudo make install
+umask 077
+```
+
+Verification block for both routes
+
+```bash
+export PATH="/opt/R/4.6.1/bin:$PATH"
+hash -r
+cd "$base"
+export R_LIBS_USER="$base/R-library"
+mkdir "$R_LIBS_USER"
+Rscript --vanilla - <<'RS'
+stopifnot(getRversion() == "4.6.1")
+stopifnot(all(capabilities(c("cairo", "png", "libcurl"))))
+info <- sessionInfo()
+print(info)
+stopifnot(file.exists(info$BLAS), file.exists(info$LAPACK))
+writeLines(c(info$BLAS, info$LAPACK), "numerical-libraries.txt")
+RS
+dpkg-query -W libblas3 libblas-dev liblapack3 liblapack-dev
+while IFS= read -r lib; do
+  readlink -f "$lib"
+  sha256sum "$lib"
+done < numerical-libraries.txt
+```
+
+Reference SHA-256 values for the shared libraries
+
+  libblas.so.3.12.0
+  e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8
+  liblapack.so.3.12.0
+  851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f
+
+Record any difference in the loaded libraries. See the R build manual for
+platform-specific requirements.
+https://cran.r-project.org/doc/manuals/R-admin.html
+
+4. Check the scripts and prepare the R library
+----------------------------------------------
+The syntax check parses all 16 scripts. In local mode the launcher may
+report that the resolved commit is unavailable. The Git checks in section 2
+identify the source.
+The setup run executes only Step 00. It creates output directories, installs
+missing packages using pak and records the environment. Step 00 disables
+automatic system package installation and requests upgrade = FALSE.
+
+```bash
+cd "$base/setup"
+JC_EOSC_PROJECT_ROOT="$PWD" Rscript --vanilla LauncheR.R --check
+JC_EOSC_PROJECT_ROOT="$PWD" Rscript --vanilla LauncheR.R --through=00 \
+  2>&1 | tee "$base/setup.log"
+versions=Step00_Computational_Environment/3.Step00_Package_Versions.txt
+diff -u "$ref/$versions" "Results_Job_Crafting/$versions" || test "$?" -eq 1
+Rscript --vanilla -e '
+  x <- installed.packages()
+  writeLines(paste0(x[, "Package"], "=", x[, "Version"]))
+' | LC_ALL=C sort > "$base/packages.txt"
+sha256sum "$base/packages.txt"
+```
+
+Review the 28 direct requirements and the inventory in Appendix A before
+proceeding. The launcher installs missing packages from live repositories.
+It leaves existing versions in place. To match historical versions, use a
+compatible snapshot or archived sources in a separate library, then repeat
+the checks in a fresh setup worktree. Record any differences you retain.
+
+5. Run the full workflow
+------------------------
+Step 01 downloads the original SPSS file from Figshare if it is absent.
+The reference file has 814 rows and 59 variables. Its recorded MD5 is
+0a9aeab8285a4315ca37fc35f7181e98. Use this digest for comparison with the
+original import record. Obtain the input from the cited source.
+
+https://ndownloader.figshare.com/files/46740349
+
+The full command begins at Step 00 again, using the prepared R library.
+The launcher executes the scripts in order in a shared R environment.
+The --through=NN option always starts at 00. Keep the default settings
+for a reproduction of the complete run.
+
+```bash
+cd "$base/analysis"
+test "$(git rev-parse HEAD)" = "$source_ref"
+sha256sum --quiet -c "$ref/provenance/CODE_SHA256SUMS.txt"
+JC_EOSC_PROJECT_ROOT="$PWD" Rscript --vanilla LauncheR.R \
+  2>&1 | tee "$base/analysis.log"
+```
+
+Look for "PIPELINE COMPLETED SUCCESSFULLY". Use section 7 to confirm the
+outcome from the log records. The presence of directories alone gives no
+evidence of completion, because Step 00 creates all of them.
+
+6. What each step does
+----------------------
+Each number identifies the corresponding NN_Step.R script. The launcher
+maintains the objects shared across steps.
+
+  00  Create directories, check and load packages, record the environment.
+  01  Import the Figshare SPSS file with labels. Record its MD5 and shape.
+  02  Prepare the analysis dataset, variable registry and codebook.
+  03  Recode responses outside registered categories to missing. Summarize
+      changes by variable and compute descriptive statistics.
+  04  Run Little's MCAR test separately for each full instrument.
+  05  Fit correlated three-factor models for the JCQ-15 and JCQ-9.
+  06  Fit correlated four-factor models for the JCS-21 and JCS-12.
+  07  Compare UWES-9 models, assess UWES-3 scalability with Mokken analysis
+      and fit the WAMI-10 bifactor model.
+  08  Compare six joint measurement models for the 21 JCQ-9 and JCS-12 items.
+  09  Fit the joint models in psychonetrics, estimate and prune the latent
+      network, and evaluate convergence and admissibility.
+  10  Compute sum scores for complete responses within each scale, then
+      report score distributions, Cronbach's alpha and McDonald's omega.
+  11  Estimate Pearson correlations and report sample size for each pair.
+  12  Impute missing job crafting scores once. Fit one to seven latent
+      profiles with tidyLPA model 1 and mclust. The script uses five profiles for
+      BCH outcome comparisons and demographic analyses regardless of the
+      model selection recommendations.
+  13  Use complete cases on all nine scores. Estimate a Gaussian graphical
+      model with nonparanormal transformation and thresholded EBICglasso
+      (gamma = 0.5). Estimate predictability separately with a Gaussian
+      mixed graphical model using tenfold cross-validation.
+  14  Assess edge accuracy and stability of expected influence (EI) with
+      nonparametric and case-dropping bootstrap procedures.
+  15  Select nodes with the highest signed one-step bridge EI within each
+      community. Assess uncertainty and stability of normalized bridge EI.
+
+Randomness and parallelism
+
+  R generators   Mersenne-Twister, Inversion, Rejection
+  Step 12        20261021 before imputation and estimation
+  Step 13        20261044 for the network, 20261215 for predictability,
+                 20261045 for the spring layout
+  Step 14        20261256 for case dropping, 20261257 for nonparametric
+  Step 15        20262629 for case dropping, 20262630 for nonparametric
+
+Steps 14 and 15 each request 2,000 replicates per procedure by default.
+The default worker count is the detected physical core count minus one,
+bounded to 1–7 with a fallback of one. Record worker counts, any overrides
+and bootstrap warnings. Explicit seeds do not guarantee identical results
+across parallel configurations. Step 09 has no explicit layout seed.
+
+7. Check the execution, input and public file coverage
+------------------------------------------------------
+This block expects the fresh analysis worktree from section 2. It inspects
+one run, checks both status files and compares the import record with the
+source file. It also checks for all 181 public counterparts in the local
+output tree. Python 3 uses only the standard library.
+
+```bash
+cd "$base/analysis"
+python3 - <<'PY'
+import csv
+import hashlib
+from pathlib import Path
+
+def rows(path):
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+def check(condition, message):
+    if not condition:
+        raise SystemExit(message)
+
+runs = [d for d in Path("logs").glob("run_*") if d.is_dir()]
+check(len(runs) == 1, "Expected exactly one full run in this worktree.")
+log = runs[0]
+status = rows(log / "step_status.csv")
+actual = [(int(r["step"]), r["script"], r["status"]) for r in status]
+expected = [(i, f"{i:02d}_Step.R", "COMPLETED") for i in range(16)]
+check(actual == expected, "Review step_status.csv.")
+out = rows(log / "run_outcome.csv")
+check(len(out) == 1 and out[0]["through"] == "15"
+      and out[0]["outcome"] == "COMPLETED", "Review run_outcome.csv.")
+print("Steps 00-15 completed.")
+
+local = Path("Results_Job_Crafting")
+ref = Path("../reference/Results")
+p = Path("Step01_Data_Import_and_Provenance/5. Step01_Source_Provenance.csv")
+a, = rows(local / p)
+b, = rows(ref / p)
+for key in ("figshare_file_id", "md5", "participants", "variables"):
+    check(a[key] == b[key], "Input mismatch in " + key)
+sav = local / p.parent / "1. BaseDatos814.sav"
+check(hashlib.md5(sav.read_bytes()).hexdigest() == b["md5"],
+      "Local SPSS file differs from the reference input.")
+print("Input matches the import record.")
+
+manifest = (ref / "OUTPUT_SHA256SUMS.txt").read_text().splitlines()
+paths = [line.split("  ", 1)[1] for line in manifest]
+check(len(set(paths)) == len(paths) == 181, "Unexpected manifest.")
+missing = [f for f in paths if not (local / f).is_file()
+           or (local / f).stat().st_size == 0]
+check(not missing, "Absent or empty outputs: " + ", ".join(missing))
+print("All 181 public counterparts are present and nonempty.")
+PY
+```
+
+8. Compare numerical results
+----------------------------
+The next block reports maximum absolute differences for selected estimates.
+It matches the rows by their identifiers and checks missing values, model
+diagnostics and edge selection. It uses no acceptance threshold.
+Decide the precision needed for each quantity before judging discrepancies.
+Review the full tables, diagnostic flags and substantive decisions as well.
+
+```bash
+cd "$base/analysis"
+python3 - <<'PY'
+import csv
+import math
+from pathlib import Path
+
+def indexed(root, filename, keys):
+    path, = Path(root).glob("Step*/" + filename)
+    data = {}
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            k = tuple(row[c] for c in keys)
+            if keys in (("node1", "node2"), ("var1", "var2")):
+                k = tuple(sorted(k))
+            if k in data:
+                raise ValueError(f"Duplicate key {k} in {filename}")
+            data[k] = row
+    return data
+
+def compare(filename, keys, fields, flags=()):
+    a = indexed("../reference/Results", filename, keys)
+    b = indexed("Results_Job_Crafting", filename, keys)
+    if not a or a.keys() != b.keys():
+        raise ValueError("Check row identifiers in " + filename)
+    print(filename)
+    for col in flags:
+        changed = [k for k in a if a[k][col] != b[k][col]]
+        print("  Changed", col, changed)
+    for col in fields:
+        delta = []
+        for k in a:
+            x, y = a[k][col], b[k][col]
+            if x in ("", "NA") or y in ("", "NA"):
+                if x != y:
+                    raise ValueError(f"Missingness differs for {k} {col}")
+                continue
+            d = abs(float(x) - float(y))
+            if not math.isfinite(d):
+                raise ValueError(f"Nonfinite difference for {k} {col}")
+            delta.append((d, k))
+        print(" ", col, max(delta) if delta else "No finite pairs")
+
+compare("1.Step03_Cleaning_and_Missing.csv", ("variable",),
+        ("n_invalid_to_na", "n_missing_after"))
+compare("38.Step08_JC21_Model_Comparison.csv", ("Model",),
+        ("cfi.robust", "tli.robust", "rmsea.robust", "srmr"),
+        ("Converged", "Post_Check"))
+compare("20.Step09_JC21_Fit_Comparison.csv", ("model",),
+        ("AIC", "BIC"), ("Converged", "Admissible"))
+compare("38.Step09_JC21_LNM_Pruned_Edges.csv", ("var1", "var2"),
+        ("est",), ("fixed",))
+compare("2.Step10_Score_Descriptives_and_Reliability.csv", ("score",),
+        ("N_valid", "mean", "sd", "cronbach_alpha_raw", "mcdonald_omega_total"))
+compare("18.Step12_LPA_Fit_Indices.csv", ("Model", "Classes"),
+        ("LogLik", "BIC", "Entropy"))
+compare("1.Step13_Sample_Flow.csv", ("status",), ("N", "N_total"))
+compare("20.Step13_EBICglasso_Edges.csv", ("node1", "node2"),
+        ("partial_correlation",), ("nonzero",))
+compare("9.Step14_Bootstrap_Diagnostics.csv", ("type",),
+        ("requested", "completed", "nonfinite_values"))
+compare("5.Step14_EI_Correlation_Stability.csv", ("statistic",),
+        ("correlation", "probability", "CS"))
+compare("1.Step15_Bridge_Centrality.csv", ("variable",),
+        ("bridge_ei_1_raw", "bridge_ei_1_normalized"), ("is_bridge_node",))
+compare("11.Step15_Bridge_EI_CS.csv", ("statistic",),
+        ("correlation", "probability", "CS"), ("normalized",))
+PY
+```
+
+Each tuple gives the largest absolute difference and a row where it occurs.
+An empty list after "Changed" indicates matching flags. Investigate any
+change in convergence, admissibility, sample membership or selected edges,
+even when rounded fit indices look similar.
+
+9. Interpret the reference checks
+---------------------------------
+Use these checkpoints to locate the first stage where a rerun differs.
+
+  Step 03  The sum of n_invalid_to_na was 177. This counts response cells.
+           Inspect the frequencies for each item before fitting models.
+
+  Step 08  M1 used 814 participants. Robust CFI was 0.969476, robust RMSEA
+           was 0.036210 and SRMR was 0.035801. M6 converged but failed its
+           post-fit check.
+
+  Step 09  The M6 bifactor solution had a minimum residual variance of
+           approximately -0.007981. The model checks flag it as inadmissible.
+           The pruned latent network passed the reported checks. Compare
+           its free and fixed edges by variable pair.
+
+  Step 12  The exported BIC reached its minimum at five profiles (28572.383).
+           The script uses five profiles for auxiliary analyses. Compare
+           profile means and sizes before aligning class numbers. Check
+           posterior classification probabilities and adjusted comparisons
+           after alignment. Keep the original participant order.
+
+  Step 13  Of 814 observations, 723 had all nine scores and 91 were excluded
+           from this network. The edge table lists 36 distinct pairs. Eleven
+           partial correlations were nonzero. Step 11 uses pairwise samples.
+
+  Step 14  Both bootstrap procedures completed 2,000 replicates each with
+           zero nonfinite values in the diagnostics. Check native warnings,
+           edge intervals and the EI correlation stability coefficient.
+
+  Step 15  The selected bridge nodes were JCQ_CC and WAMI_total. Compare
+           normalized one-step bridge EI intervals and stability separately.
+           Inspect the local bootstrap objects and warnings to assess
+           completed resamples for this step.
+
+The archive contains 115 CSV files, 44 PDFs, 21 PNGs and one package
+version file in the output manifest. Some figures appear in both formats.
+The provenance folder holds additional records. The public selection
+excludes Step 02 files. The execution record includes Step 02.
+
+Use SHA-256 to check copies of the reference files. A fresh run changes
+timestamps and can change PDF metadata, layouts and resampling estimates.
+Compare data and estimates before assessing graphics. A successful exit
+documents execution. Report the results of numerical checks separately.
+
+10. Troubleshooting and responsible sharing
+-------------------------------------------
+  Download error. If Figshare returns HTTP 403, check data access with the
+  provider. Step 01 reuses any existing file at this relative path. Keep
+  the space after the file number.
+
+  Results_Job_Crafting/Step01_Data_Import_and_Provenance/1. BaseDatos814.sav
+
+  Check for incomplete files after an interruption. If you have an authorized
+  copy of the exact source file, verify its MD5 against section 5 before
+  placing it at that path in a fresh analysis worktree. Record how you
+  obtained it. Stop if the input differs.
+
+  Installation error. Read the first failing package's compiler or library
+  message in setup.log. Verify the system headers, R version, writable user
+  library and available disk space. Recheck package versions after repair.
+
+  Interrupted run. Check the running job and logs before retrying. Do not
+  remove an active launcher lock. Keep incomplete attempts separate. Use a
+  fresh worktree for each new full run to avoid mixing outputs.
+
+  Reporting. Record both commits, the input digest, software versions,
+  worker counts, elapsed times, diagnostics, compared fields, tolerances
+  and discrepancies. Cite the source data and the study repository.
+
+  Privacy. Keep the working trees, logs and VM records private. The scripts
+  write individual observations, scores, assignments, serialized objects
+  and environment details. Review aggregate tables and figures before
+  sharing. Exclude credentials, contact details, account identifiers,
+  machine addresses, absolute user paths and unedited operational logs.
+  Never publish the complete local output directory.
+
+Appendix A. R package inventory from the initial EOSC setup
+-----------------------------------------------------------
+The initial Step 00 inventory contained 242 distinct package names. Only
+the Package and Version fields are retained here. The list includes base
+and recommended packages as well as dependencies. It records versions,
+without locking future installs or identifying compiled binaries.
+
+The installed package metadata preserves hyphens in version strings.
+The separate 28-package report uses R's normalized version format, so
+lavaan=0.7-4 here corresponds to lavaan 0.7.4 in that report.
+
+Compare the SHA-256 of packages.txt from section 4 with the value below.
+The digest covers only the 242 lines following BEGIN PACKAGES, sorted in
+C byte order with one LF after each line. If it differs, compare the lines
+to locate added, missing or changed packages.
+
+7e2237c89f79923dac9ce2eb4aed473222f8cdae16b3247c404816542b1e3717
+
+BEGIN PACKAGES
+CompQuadForm=1.4.4
+DBI=1.4.0
+Deriv=4.3.6
+Formula=1.2-6
+GPArotation=2026.8-2
+Hmisc=5.3-2
+IsingFit=0.4
+IsingSampler=0.5.0
+KernSmooth=2.23-26
+LCPA=1.0.5
+MASS=7.3-65
+Matrix=1.7-5
+MatrixModels=0.5-4
+MplusAutomation=1.4
+NetworkToolbox=1.5.0
+R.matlab=3.8.1
+R.methodsS3=1.8.2
+R.oo=1.27.1
+R.utils=2.13.0
+R6=2.6.1
+RANN=2.6.3
+RColorBrewer=1.1-3
+Rcpp=1.1.2
+RcppArmadillo=15.8.0-1
+RcppEigen=0.5.0.1-1
+RcppTOML=0.2.3
+Rdpack=2.6.6
+S7=1.0.1
+SparseM=1.84-2
+abind=1.4-8
+askpass=1.2.1
+backports=1.5.1
+base64enc=0.1-6
+base=4.6.1
+bit64=4.8.6
+bit=4.6.0
+boot=1.3-32
+bootnet=1.9.1
+broom=1.0.13
+bslib=0.12.0
+cachem=1.1.0
+car=3.1-5
+carData=3.0-6
+checkmate=2.3.4
+class=7.3-23
+classInt=0.4-11
+cli=3.6.6
+clipr=0.8.1
+clue=0.3-68
+cluster=2.1.8.2
+cocor=1.1-4
+coda=0.19-4.1
+codetools=0.2-20
+colorspace=2.1-4
+compiler=4.6.1
+corpcor=1.6.10
+corrplot=0.95
+cowplot=1.2.0
+cpp11=0.5.5
+crayon=1.5.3
+curl=8.3.0
+data.table=1.18.6.1
+datasets=4.6.1
+dbscan=1.3.0
+digest=0.6.39
+doBy=4.7.2
+doParallel=1.0.17
+dplyr=1.2.1
+e1071=1.7-17
+eigenmodel=1.12
+ellipse=0.5.0
+emmeans=2.0.5
+estimability=2.0.0
+evaluate=1.0.5
+farver=2.1.2
+fastDummies=1.7.6
+fastmap=1.2.0
+fdrtool=1.2.18
+fontawesome=0.5.3
+forcats=1.0.1
+foreach=1.5.2
+forecast=9.1.0
+foreign=0.8-91
+fracdiff=1.5-4
+fs=2.1.0
+future.apply=1.21.0
+future=1.83.0
+gdata=3.0.1
+generics=0.1.4
+ggpattern=1.3.1
+ggplot2=4.0.5
+ggridges=0.5.7
+glasso=1.11
+glassoFast=1.0.1
+glmnet=5.2
+globals=0.20.0
+glue=1.8.1
+grDevices=4.6.1
+graphics=4.6.1
+grid=4.6.1
+gridExtra=2.3.1
+gridpattern=1.6.1
+gsubfn=0.7
+gtable=0.3.6
+gtools=3.9.5
+haven=2.6.0
+here=1.0.2
+highr=0.12
+hms=1.1.4
+htmlTable=2.5.0
+htmltools=0.5.9
+htmlwidgets=1.6.4
+httr=1.4.9
+huge=2.0.1
+igraph=2.3.4
+isoband=0.3.0
+iterators=1.0.14
+jpeg=0.1-12
+jquerylib=0.1.4
+jsonlite=2.0.0
+knitr=1.52
+labeling=0.4.3
+lattice=0.22-9
+lavaan=0.7-4
+lifecycle=1.0.5
+listenv=1.1.0
+lme4=2.1-0
+lmtest=0.9-40
+magrittr=2.0.5
+mantar=0.3.2
+mathjaxr=2.0-0
+mclust=6.1.4
+memoise=2.0.1
+methods=4.6.1
+mgcv=1.9-4
+mgm=1.2-15
+mice=3.20.0
+mime=0.13
+minqa=1.2.8
+misty=0.8.5
+mix=1.0-13
+mnormt=2.1.2
+modelr=0.1.11
+mokken=3.1.2
+mvnmle=0.1-11.2
+mvtnorm=1.5-0
+networktools=1.6.0
+nlme=3.1-169
+nloptr=2.2.1
+nnet=7.3-20
+nnls=1.6
+nonnest2=0.5-9
+numDeriv=2016.8-1.1
+openssl=3.0.0
+optimx=2025-4.9
+pak=0.11.2
+pander=0.6.6
+parallel=4.6.1
+parallelly=1.50.0
+patchwork=1.3.2
+pbapply=1.7-5
+pbivnorm=0.6.0
+pbkrtest=0.5.5
+pbv=0.5-47
+pillar=1.11.1
+pkgconfig=2.0.3
+plotrix=3.8-14
+plyr=1.8.9
+png=0.1-9
+poLCA=1.6.0.2
+polynom=1.4-1
+ppcor=1.1
+pracma=2.4.6
+prettyunits=1.2.0
+progress=1.2.3
+progressr=1.1.0
+proto=1.0.0
+proxy=0.4-29
+psych=2.6.9
+psychonetrics=0.17.8
+purrr=1.2.2
+pwr=1.3-0
+qgraph=1.10.1
+quadprog=1.5-8
+quantreg=6.1
+rappdirs=0.3.4
+rbibutils=2.4.1
+readr=2.2.0
+reformulas=0.4.4
+reshape2=1.4.5
+reticulate=1.47.0
+rlang=1.3.0
+rmarkdown=2.32
+roptim=0.1.7
+rpart=4.1.27
+rprojroot=2.1.1
+rstudioapi=0.19.0
+s2=1.1.13
+sandwich=3.1-3
+sass=0.5.0
+scales=1.4.0
+scatterplot3d=0.3-45
+semPlot=1.2.0
+sf=1.1-4
+shape=1.4.6.1
+smacof=2.1-7
+snow=0.4-4
+spatial=7.3-18
+splines=4.6.1
+stats4=4.6.1
+stats=4.6.1
+stringi=1.8.9
+stringr=1.6.0
+survival=3.8-6
+sys=3.4.3
+tcltk=4.6.1
+texreg=1.40
+tibble=3.3.1
+tidyLPA=2.0.3
+tidySEM=0.3.0
+tidyr=1.3.2
+tidyselect=1.2.1
+timeDate=4052.112
+tinytex=0.62
+tools=4.6.1
+tzdb=0.5.0
+units=1.1-0
+urca=1.3-4
+utf8=1.2.6
+utils=4.6.1
+vctrs=0.7.4
+viridisLite=0.4.3
+vroom=1.7.1
+weights=1.1.2
+withr=3.0.3
+wk=0.9.5
+wordcloud=2.6
+writexl=2.0.1
+xfun=0.63
+xtable=1.8-8
+yaml=2.3.12
+zoo=1.9-1
+END PACKAGES
