@@ -1,6 +1,6 @@
 # Job crafting analyses on the EOSC EU Node
 
-This directory identifies the AxelF run of 14 December 2026 for
+This directory documents the AxelF run `run_20261214_172739_57733` for
 *Psychometric Networks and Latent Profiles of Job Crafting*.
 
 [Analysis source at the recorded commit](https://github.com/SVK-85/job-crafting-networks-latent-profiles-eosc/tree/1bbc58bfb360a3cdb815aabeb029365cab4ff2ef) · [Preregistration](https://osf.io/b4hwr/)
@@ -26,6 +26,13 @@ summary retains selected fields from the launcher records. The code checksums
 refer to the files at the linked source commit. The step status is separate
 from the initial environment setup run.
 
+## File layout
+
+The analysis scripts write to `Results_Job_Crafting/` on the virtual machine.
+The public directory is named `Results/`. Step folders preserve the output
+names used by the scripts. The [execution summary](provenance/run_summary.json)
+identifies the run and the source commit separately from the archive commit.
+
 ## Verification
 
 From this directory, check the execution records with
@@ -33,7 +40,7 @@ From this directory, check the execution records with
 run the following from the root of a checkout containing those scripts.
 
 ```sh
-shasum -a 256 -c Results_Job_Crafting/EOSC/run_20261214_172739_57733/provenance/CODE_SHA256SUMS.txt
+shasum -a 256 -c Results/provenance/CODE_SHA256SUMS.txt
 ```
 
 The public record excludes individual responses, scores, profile assignments,
