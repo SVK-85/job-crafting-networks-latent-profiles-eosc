@@ -1,0 +1,13 @@
+title: "Profile-Specific Average Posterior Probabilities and Classification Probabilities Across the Latent Profile Solutions"
+columns: ["*K*", "Profile", "*n*", "%", "APP", "CP"]
+# Check the Step 12 sample size against the approved value below.
+approved_n: 814
+retained_profiles: 5
+note: >-
+  *Note.* *N* = {n}. *K* = number of profiles in each solution. Profile sizes (*n*) and percentages are based on modal assignments.
+  APP = average posterior probability of membership in a given profile among participants modally assigned to that profile.
+  CP = classification probability, defined as the posterior-weighted proportion of participants assigned to a given profile relative to the total posterior membership in that profile.
+  The minimum and maximum CP values correspond to the classification indices prob_min and prob_max returned by tidyLPA using mclust.
+  Both APP and CP were derived from the posterior membership probabilities of the fitted models and describe model-based classification quality rather than accuracy against known profile memberships.
+  Percentages may not sum to 100.0 because of rounding. Bold values indicate the retained five-profile solution.
+  The one-profile solution is omitted because classification is trivial.

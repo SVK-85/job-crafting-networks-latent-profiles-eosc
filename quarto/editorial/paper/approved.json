@@ -1,0 +1,115 @@
+{
+  "source_sha256": "d91c78dd91cde05507e5ea9563e6e130a6aa9e6642ca1d8dbd1e2277beafde90",
+  "template_sha256": "0cfdb689c0f73501f6c7d3386d61837d435fd204c73f0e49ebc140125f391796",
+  "cell_counts": [
+    63,
+    140,
+    72,
+    59
+  ],
+  "filled_cells": [
+    48,
+    81,
+    63,
+    35
+  ],
+  "text_slots": 269,
+  "approved_bch_uncertainty_cells": 0,
+  "figure2_file": "Step09_JCS_JCQ_LNM/66.Step09_JC21_LNM_Pruned_Path_Diagram.png",
+  "parts": {
+    "[Content_Types].xml": "e939fb4dead974c39871d961db4174094cb4f9c248a4f608e5bcf586fb40125d",
+    "_rels/.rels": "e19238d7a71fa7a2490776252686f70e2de6238c87cd509b5e3a3cc07c2ea4df",
+    "word/_rels/document.xml.rels": "11dd6f670549375a400b158b43d751c8231b70d0a2b55160d931126aac1aadd4",
+    "word/document.xml": "6deaaa0dc754dce0a22c5e6234b0c9635b0cd139503086990318e4779c95d853",
+    "word/footnotes.xml": "f0099b6f6a9444f3d5f31530bcf6b0aaeea50f013318b49d995a50e3b6e0d7c8",
+    "word/endnotes.xml": "5658b9ec148ec4fe5e3d199300e3a82c8a34e8661c38b2384fd84a27b2434467",
+    "word/header1.xml": "10300a50e123f5d7aaeb648a0f34585047f722dfc4fd5880cb568c5cb9984fd6",
+    "word/header2.xml": "7cd62098d20162039b596002d64a1f70c1d12749074d896f9f578a9d0e8d8886",
+    "word/header3.xml": "7928cbe807fe4738a91f3ca7a1cc588bd09bcb29608791d26e1489d3eb29d6c3",
+    "word/media/image1.png": "0ae6a131c0fce08205e6b19dca0d2de9cbb6337445caa02c90c5412ea5fbdde4",
+    "word/media/image2.png": "a90075db8de52fe134d361739405561a64d3df290e95defd70c8b21b79a25529",
+    "word/media/image3.png": "1a5fa3b8c1c06903a3688246ca06f7da29822b271fa2deceb20c1a5e55ab298f",
+    "word/media/image4.png": "6b473fc49d33ac8e583523aa21981694544111b1c401de0fabd1f1adf5e1b449",
+    "word/media/image5.png": "6522395258c7416c43623563fb01143b9f40e3bc0a32b7bfc1f844b7062c032d",
+    "word/theme/theme1.xml": "7b6fd0d5a1e3437e5be11e8c3491e0fbae6cf95efcac192af90af1e74675691c",
+    "word/settings.xml": "6064e45ca3352a8bc97931c54c609bf0363440636cf2b6fe8d7ab97720c3d3d8",
+    "word/styles.xml": "17cd8b195a88eb27bd588a9777318986f77d2e5cd9e1ab8aca2021d357d23ae7",
+    "word/webSettings.xml": "18d9935b5bf84144ea6dbe16afaa9f458a5dc76e76751866c33f99262187cc47",
+    "word/fontTable.xml": "3d1f66105fb06dd5a3839a3021559e722a5c5470c397d3cdcdc7d0d39e58c5ae",
+    "docProps/core.xml": "298b9d0f115a7aeecbcc1271236d66378fe271de456bed67fb79d0d6e7b204ef",
+    "docProps/app.xml": "a858d0830e5b6c033fac0b3b458e10143b7d227c77517fbd0d818eedf5b5276a",
+    "customXml/itemProps1.xml": "4c998dc0bc6eb6f38ecc20856255fff6891d5b6345a7260698c53063da4bc5f2",
+    "customXml/item1.xml": "fd38bf9d14299ec0909557ff8b08b38816a6860d488f11a7c53dc63eb13ee44f",
+    "customXml/_rels/item1.xml.rels": "80482f86e196171d66001e0e74d1900408a3aaf2463e54005d251b5f2db9a0b0",
+    "word/numbering.xml": "704c60b0dceaf69b05ad1a96f2970a6d46eeb51b9c51d75f4e2e09dfbb084ff5"
+  },
+  "original_sha256": "328e4596e7a276f282bf1d6cf312e3ebb172d832fcc009cff6c1c7aafcfbf9ef",
+  "supplementary_table_callouts": [
+    "Supplementary Table S1",
+    "Supplementary Table S2",
+    "Supplementary Table S4",
+    "Supplementary Table S5",
+    "Supplementary Table S6",
+    "Supplementary Tables S7 and S8",
+    "Supplementary Tables S9 and S10",
+    "Supplementary Table S14",
+    "Supplementary Table S21",
+    "Supplementary Tables S18 and S20",
+    "Supplementary Table S19",
+    "Supplementary Table S19",
+    "Supplementary Table S22",
+    "Supplementary Table S25",
+    "Supplementary Tables S23 and S24",
+    "Supplementary Table S25"
+  ],
+  "edits": [
+    {
+      "source": "Supplementary Tables S7 and S10",
+      "target": "Supplementary Table S6"
+    },
+    {
+      "source": "Supplementary Tables S8 and S9",
+      "target": "Supplementary Tables S7 and S8"
+    },
+    {
+      "source": "Supplementary Tables S11 and S12",
+      "target": "Supplementary Tables S9 and S10"
+    },
+    {
+      "source": "Supplementary Table S16",
+      "target": "Supplementary Table S14"
+    },
+    {
+      "source": "Supplementary Table S23",
+      "target": "Supplementary Table S21"
+    },
+    {
+      "source": "Supplementary Tables S20 and S22",
+      "target": "Supplementary Tables S18 and S20"
+    },
+    {
+      "source": "Supplementary Table S21",
+      "target": "Supplementary Table S19"
+    },
+    {
+      "source": "Supplementary Table S21",
+      "target": "Supplementary Table S19"
+    },
+    {
+      "source": "Supplementary Table S24",
+      "target": "Supplementary Table S22"
+    },
+    {
+      "source": "Supplementary Table S27",
+      "target": "Supplementary Table S25"
+    },
+    {
+      "source": "Supplementary Tables S25 and S26",
+      "target": "Supplementary Tables S23 and S24"
+    },
+    {
+      "source": "Supplementary Table S27",
+      "target": "Supplementary Table S25"
+    }
+  ]
+}

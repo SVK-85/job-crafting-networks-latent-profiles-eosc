@@ -1,0 +1,57 @@
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+#                             ┏┓┳┏┳┓  ┳┏┓┓ ┏┏┓┳┓┏┓                             #
+#                             ┃┓┃ ┃   ┃┃┓┃╲┃┃┃┣┛┣                              #
+#                             ┗┛┻ ┻   ┻┗┛┛ ┗┗┛┛╰┗┛                             #
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+#            Generated files, local settings and downloaded results            #
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+## 1. Keep machine-specific files outside version control
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+# 1.1 Exclude the render directory and intermediate files
+/.quarto/
+/_output/
+/_verification/
+/supplementary_files/
+/supplementary.knit.md
+/supplementary.tex
+/supplementary.log
+**/*.quarto_ipynb
+
+# 1.2 Exclude R session data, local settings and lock files
+.Rhistory
+.RData
+.Rproj.user/
+.Renviron
+.DS_Store
+~$*
+
+# 1.3 Exclude additional Quarto and TeX products
+/supplementary.aux
+/supplementary.out
+/supplementary.knit.*
+/supplementary.synctex.gz
+/supplementary.pdf
+/supplementary.docx
+
+# 1.4 Keep personal project and startup files local
+.quarto-workspace
+.Rprofile
+*.Rproj
+
+# 1.5 Retrieve the verified results at build time
+/Results/
+/Results_Job_Crafting/
+*.rds
+
+# 1.6 Exclude the staged manuscript and its extracted media
+/manuscript_files/
+/manuscript.knit.*
+/manuscript.tex
+/manuscript.aux
+/manuscript.log
+/manuscript.out
+/manuscript.pdf
+/manuscript.docx
+/paper-assets/

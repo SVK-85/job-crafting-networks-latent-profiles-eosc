@@ -1,0 +1,29 @@
+title: "Standardized Factor Loadings of the Retained Measurement Models of the Study"
+columns: ["Instrument", "Dimension", "Item", "Domain loading (λ)", "General loading (λ)"]
+instruments:
+  jcq: JCQ-9
+  jcs: JCS-12
+  wami: WAMI
+# Factor keys follow the archived models. Display order follows the reference table.
+dimensions:
+  TaskCrafting: TC
+  CognitiveCrafting: CC
+  RelationalCrafting: RC
+  ISJR: ISJR
+  DHJD: DHJD
+  ISOJR: ISOJR
+  ICJD: ICJD
+  wami_self: Self-perspective
+  wami_world: World-perspective
+note: >-
+  *Note.* *N* = {n}. Each instrument was analyzed in a separate confirmatory factor analysis (CFA)
+  using robust maximum likelihood (MLR), with full information maximum likelihood (FIML) to handle missing data.
+  Values represent fully standardized factor loadings (λ).
+  JCQ-9 = nine-item Job Crafting Questionnaire, specified as a three-factor correlated model;
+  JCS-12 = 12-item Job Crafting Scale, specified as a four-factor correlated model;
+  WAMI = Work and Meaning Inventory, specified as a bifactor model with one general factor and two specific factors.
+  TC = task crafting; CC = cognitive crafting; RC = relational crafting;
+  ISJR = increasing structural job resources; DHJD = decreasing hindering job demands;
+  ISOJR = increasing social job resources; ICJD = increasing challenging job demands.
+  For WAMI, domain loadings refer to the specific factors, which are orthogonal to each other and to the general factor.
+  General factor loadings are reported separately. WAMI Item 3 was modeled in its original direction in the CFA and reverse-scored for the summed score reported in [Supplementary Table S9](#table-s9). Dashes indicate not applicable.

@@ -1,0 +1,100 @@
+%-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=%
+%                             ┏┓┏┓┏┓┏┓┳┓  ┏┳┓┏┓┓ ┏                             %
+%                             ┃┃┣┫┃┃┣ ┣┛   ┃ ┣  ╳                              %
+%                             ┣┛┛┗┣┛┗┛┛╰   ┻ ┗┛┛ ┗                             %
+%-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=%
+%                   Page design for the manuscript preprint                    %
+%-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=%
+
+%-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=%
+%% 1. Set the page geometry and document fonts
+%-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=%
+% 1.1 Keep the same text width and margins as the supplement
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm,footskip=11mm]{geometry}
+\usepackage{fontspec,unicode-math,graphicx,booktabs,array,xcolor}
+% 1.2 Use Latin Modern Roman for text and Latin Modern Math for symbols
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+
+%-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=%
+%% 2. Set link colours, PDF metadata and paragraph spacing
+%-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=%
+% 2.1 Preserve clickable references and the document bookmarks
+\definecolor{LinkBlue}{HTML}{215F91}
+\usepackage[unicode,colorlinks=true,urlcolor=LinkBlue,%
+  linkcolor=LinkBlue]{hyperref}
+\hypersetup{pdftitle={Psychometric Networks and Latent Profiles of Job Crafting:
+  A Reproducible Data-to-Publication Workflow Using the European Open Science
+  Cloud EU Node},
+  pdfauthor={Andrea Svicher and Mirko Duradoni},
+  pdfsubject={Psychometric Networks and Latent Profiles of Job Crafting}}
+\usepackage{bookmark}
+
+% 2.2 Control indentation, hyphenation and page numbering
+\setlength{\parindent}{1.45em}
+\setcounter{tocdepth}{3}
+\frenchspacing
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\definecolor{RuleBlue}{HTML}{6C8CA2}
+\newcommand{\CoverLabel}[1]{%
+  \par\vspace{4mm}\noindent\textbf{#1}\par\smallskip}
+\newcommand{\PaperQuestion}[1]{%
+  \par\medskip\begingroup\leftskip=1.45em\rightskip=1.45em
+  \interlinepenalty=10000\noindent #1\par\endgroup\medskip}
+% Word stores the side crop in 100,000ths of the original image width.
+\newcommand{\PaperPlot}[1]{%
+  \begingroup\centering
+  \ifnum#1=1
+    % The 1315 px PNG has no density metadata. Place it at 72 dpi.
+    \includegraphics[width=\linewidth,clip,%
+      trim=71.089bp 0bp 112.091bp 0bp]%
+      {paper-assets/word/media/image1.png}%
+  \else
+    \includegraphics[width=\linewidth,height=.63\textheight,keepaspectratio]%
+      {paper-assets/word/media/image#1.png}%
+  \fi\par\endgroup}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.8em}
+\hyphenpenalty=700
+\pagestyle{plain}
+
+%-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=%
+%% 3. Keep tables and figures with their captions and notes
+%-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=%
+% 3.1 Measure each complete block before placing it on the page
+% An oversized page must be reviewed, never clipped or silently split.
+\newsavebox{\AxelBox}
+\newenvironment{AxelBlock}{%
+  \setlength{\parindent}{0pt}%
+  \begin{lrbox}{\AxelBox}\begin{minipage}{\linewidth}%
+  \fontsize{11}{14}\selectfont\setlength{\parskip}{0pt}%
+}{%
+  \end{minipage}\end{lrbox}%
+  \ifdim\dimexpr\ht\AxelBox+\dp\AxelBox\relax>\textheight
+    \PackageError{AxelF}%
+      {Block on page \thepage\space exceeds the text area}%
+      {Check the typesetting.}%
+  \fi
+  \noindent\usebox{\AxelBox}\par\clearpage
+}
+
+% 3.2 Apply the approved styles to headings, captions and notes
+\newcommand{\AxelHeading}[1]{%
+  {\centering\fontsize{14.5}{18.5}\selectfont\bfseries #1\par}\vspace{17pt}}
+\newcommand{\AxelCaption}[2]{%
+  {\raggedright\fontsize{11}{14}\selectfont\textbf{#1}\par\vspace{2pt}%
+   \itshape\hyphenpenalty=10000 #2\par}\vspace{8pt}}
+\newcommand{\AxelNote}[1]{{\fontsize{9.5}{12}\selectfont #1\par}}
+
+%-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=%
+%% 4. START | Typeset the material supplied by Quarto
+%-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=%
+% 4.1 Insert the complete body once, in its original order
+\begin{document}
+\fontsize{11}{14.6}\selectfont
+$body$
+\end{document}

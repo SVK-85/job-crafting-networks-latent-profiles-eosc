@@ -1,0 +1,11 @@
+repository: SVK-85/job-crafting-networks-latent-profiles-eosc
+base_commit: "c30c8fbc4862fc02a9dc45f026f95c4aee96b820"
+analysis_commit: "1bbc58bfb360a3cdb815aabeb029365cab4ff2ef"
+analysis_run: run_20261214_172739_57733
+manifest_sha256: "2b5d642ca24a28245dcaac1807c39e19e01893ae557d786a4b3f88304077f085"
+step12:
+  - Results/Step12_LPA_and_Auxiliary_Analyses/20.Step12_LPA_CP_By_Profile.csv
+  - Results/Step12_LPA_and_Auxiliary_Analyses/21.Step12_BCH_Pairwise_Comparisons.csv
+  - Results/Step12_LPA_and_Auxiliary_Analyses/22.Step12_Demographic_Pairwise_Comparisons.csv
+  - Results/Step12_LPA_and_Auxiliary_Analyses/23.Step12_BCH_Means_and_Pointwise_CI.csv
+reporting_commit: "5a1f520952c53a5db55552707085336528052fa7"

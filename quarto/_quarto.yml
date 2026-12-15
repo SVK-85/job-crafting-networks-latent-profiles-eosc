@@ -1,0 +1,37 @@
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+#                               ┏┓┳┓┏┓ ┳┏┓┏┓┏┳┓                                #
+#                               ┃┃┣┛┃┃ ┃┣ ┃  ┃                                 #
+#                               ┣┛┛╰┗┛┗┛┗┛┗┛ ┻                                 #
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+#               Quarto project for the paper and the supplement                #
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+## 1. Set the document and output paths
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+# 1.1 Write both editions to the project output directory
+project:
+  type: default
+  output-dir: _output
+  # 1.2 Bind the Word template, figures and hyperlinks after conversion
+  post-render:
+    - Rscript R/finish-word.R
+  # 1.3 List the manuscript before the supplement
+  render:
+    - manuscript.qmd
+    - supplementary.qmd
+
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+## 2. Control execution and preserve the approved wording
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+# 2.1 Execute each code chunk afresh and stop on errors
+execute:
+  echo: false
+  error: false
+  cache: false
+  freeze: false
+
+# 2.2 Preserve literal punctuation and the explicit table and figure labels
+from: markdown-smart
+number-sections: false
+toc: false

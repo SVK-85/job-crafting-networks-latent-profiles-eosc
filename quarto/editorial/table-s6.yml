@@ -1,0 +1,22 @@
+title: "Comparison of Confirmatory Factor and Latent Network Models Estimated Using psychonetrics {version}"
+columns: ["Model", "*k*", "χ²", "*df*", "CFI", "TLI", "RMSEA [90% CI]", "SRMR", "AIC", "BIC"]
+models:
+  M1: M1
+  M2: M2
+  M3: M3
+  M4: M4
+  M5: M5
+  M6: M6
+  LNM_Pruned: LNM
+note: >-
+  *Note.* *N* = {n}. All models were estimated using robust maximum likelihood (MLR),
+  with full information maximum likelihood (FIML) to handle missing data, in psychonetrics (version {version}).
+  *k* = number of free parameters; χ² = Yuan–Bentler scaled chi-square statistic (Mplus variant);
+  CFI = robust comparative fit index; TLI = robust Tucker–Lewis index;
+  RMSEA = robust root mean square error of approximation; CI = confidence interval;
+  SRMR = standardized root mean square residual; AIC = Akaike information criterion; BIC = Bayesian information criterion.
+  M1–M6 correspond to the six confirmatory factor analysis models specified in Supplementary Table S4, re-estimated using psychonetrics.
+  LNM = latent network model [@epskamp2017] derived from M1 through recursive pruning of latent network edges
+  using a significance threshold of α = .01 [@epskamp2020]. All scaled chi-square tests yielded *p* < .001.
+specific_note: >-
+  Inadmissible solution due to a negative residual variance; excluded from information criterion comparisons used for model selection.

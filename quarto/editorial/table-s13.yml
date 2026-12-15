@@ -1,0 +1,21 @@
+title: "Profile Sizes and Standardized Model-Estimated Indicator Means Across the Latent Profile Solutions"
+columns: ["*K*", "Profile", "*n*", "%"]
+indicators:
+  JCQ_TC: TC
+  JCQ_CC: CC
+  JCQ_RC: RC
+  JCS_ISJR: ISJR
+  JCS_DHJD: DHJD
+  JCS_ISOJR: ISOJR
+  JCS_ICJD: ICJD
+retained_profiles: 5
+note: >-
+  *Note.* *N* = {n}. *K* = number of profiles in each solution. Profile sizes (*n*) and percentages are based on modal assignments.
+  Percentages may not sum to 100.0 because of rounding.
+  Values represent model-estimated indicator means standardized using the overall indicator means and standard deviations of the completed score matrix.
+  The same reference means and standard deviations were used across all candidate solutions.
+  Zero represents the overall indicator mean, and values are expressed in standard deviation units.
+  TC = task crafting; CC = cognitive crafting; RC = relational crafting; ISJR = increasing structural job resources;
+  DHJD = decreasing hindering job demands; ISOJR = increasing social job resources; ICJD = increasing challenging job demands.
+  Bold values indicate the retained five-profile solution, depicted in Figure 3.
+  Alternative solutions are depicted in Supplementary Figures S1–S5.

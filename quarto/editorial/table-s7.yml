@@ -1,0 +1,14 @@
+title: "Standardized Factor Loadings of the Pruned Latent Network Model"
+columns: ["Factor", "Item", "λ", "*SE*"]
+factors: [TC, CC, RC, ISJR, DHJD, ISOJR, ICJD]
+note: >-
+  *Note.* *N* = {n}. The latent network model (LNM) was estimated using robust maximum likelihood (MLR),
+  with full information maximum likelihood (FIML) to handle missing data, in psychonetrics (version {version}).
+  λ = fully standardized factor loading; *SE* = standard error of the standardized factor loading, obtained using the delta method.
+  All cross-loadings were fixed to zero.
+  TC = task crafting; CC = cognitive crafting; RC = relational crafting;
+  ISJR = increasing structural job resources; DHJD = decreasing hindering job demands;
+  ISOJR = increasing social job resources; ICJD = increasing challenging job demands.
+specific_note: >-
+  Marker indicator with its unstandardized factor loading fixed to 1 for model identification.
+  Standard errors for the corresponding standardized factor loadings were not returned by psychonetrics and are indicated by dashes.

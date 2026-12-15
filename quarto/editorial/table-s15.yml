@@ -1,0 +1,14 @@
+title: "Descriptive Statistics for Meaningful Work and Work Engagement by Modal Profile Assignment"
+columns: ["Outcome", "Profile", "Profile *n*", "Valid *n*", "Raw *M*", "Raw *SD*", "*z*-score *M*", "*z*-score *SD*"]
+outcomes:
+  WAMI_total: WAMI
+  UWES3_total: UWES-3
+note: >-
+  *Note.* *N* = {total}. WAMI = Work and Meaning Inventory (*n* = {WAMI_total}); UWES-3 = three-item Utrecht Work Engagement Scale (*n* = {UWES3_total}).
+  Profile *n* denotes the number of participants modally assigned to each profile; valid *n* denotes the number with available scores for the corresponding outcome within each profile.
+  Raw statistics are expressed in the original summed-score metric. Standardized statistics are expressed in *z*-score units, using the overall mean and standard deviation of each outcome calculated from all available scores.
+  Descriptive statistics are based on modal profile assignment without adjustment for classification error (Bakk & Vermunt, 2016; Dziak et al., 2016).
+  Pairwise comparisons adjusted for classification error using the Bolck–Croon–Hagenaars (BCH) method (Bolck et al., 2004) are reported in [-@sec-bch-{anchor}].
+citations:
+  "(Bakk & Vermunt, 2016; Dziak et al., 2016)": "[@bakk2016; @dziak2016]"
+  "(Bolck et al., 2004)": "[@bolck2004]"

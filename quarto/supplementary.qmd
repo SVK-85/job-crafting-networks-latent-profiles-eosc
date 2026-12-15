@@ -1,0 +1,88 @@
+---
+################################################################################
+#############..██████╗.██╗...██╗.█████╗.██████╗.████████╗.██████╗..#############
+#############.██╔═══██╗██║...██║██╔══██╗██╔══██╗╚══██╔══╝██╔═══██╗.#############
+#############.██║...██║██║...██║███████║██████╔╝...██║...██║...██║.#############
+#############.██║▄▄.██║██║...██║██╔══██║██╔══██╗...██║...██║...██║.#############
+#############.╚██████╔╝╚██████╔╝██║..██║██║..██║...██║...╚██████╔╝.#############
+#############..╚══▀▀═╝..╚═════╝.╚═╝..╚═╝╚═╝..╚═╝...╚═╝....╚═════╝..#############
+################################################################################
+####       Quarto source for the supplementary material accompanying        ####
+#####      "Psychometric Networks and Latent Profiles of Job Crafting:     #####
+######          A Reproducible Data-to-Publication Workflow Using         ######
+#######             the European Open Science Cloud EU Node"             #######
+################################################################################
+#########                      Andrea Svicher, PhD                     #########
+################################################################################
+###########             info at: andrea.svicher@unifi.it             ###########
+################################################################################
+############           OSF: https://osf.io/b4hwr/overview           ############
+#############        Registration DOI: 10.17605/OSF.IO/B4HWR       #############
+################################################################################
+# GitHub: https://github.com/SVK-85/job-crafting-networks-latent-profiles-eosc #
+# Study workflow: https://www.flexyflow.org                                    #
+# Run WriteR.R from the project directory to prepare the verified inputs.      #
+# Word uses the Frontiers template. LuaLaTeX typesets the preprint.            #
+################################################################################
+
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+## 1. Configure the Word and PDF editions
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+# 1.1 Keep the approved labels and omit the table of contents
+lang: en
+toc: false
+number-sections: false
+format:
+  # 1.2 Use the approved Word styles and page geometry
+  docx:
+    reference-doc: editorial/frontiers/frontiers.docx
+  # 1.3 Typeset the preprint with LuaLaTeX and the AxelF template
+  pdf:
+    pdf-engine: lualatex
+    template: editorial/preprint/template.tex
+    keep-tex: false
+    latex-auto-install: false
+    latex-clean: true
+---
+
+```{r}
+#| label: inputs-and-approved-wording
+#| include: false
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+## 2. Load the inputs prepared by WriteR.R
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+# 2.1 Load the shared table, figure and reference functions
+source("R/frontiers.R", encoding = "UTF-8")
+front_source()
+
+# 2.2 Read the verified table cells, captions and layout for this run
+document <- front_render_inputs()
+```
+
+```{r}
+#| label: supplementary-material
+#| output: asis
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+## 3. Select the renderer for the requested edition
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+# 3.1 Build editable Word tables and paragraphs in WordprocessingML
+if (knitr::pandoc_to("docx")) {
+  source("R/frontiers-word.R", encoding = "UTF-8")
+  writer <- front_word(document$layout)
+  format_tag <- "openxml"
+} else if (knitr::is_latex_output()) {
+  # 3.2 Use the same values and wording for the LaTeX preprint
+  source("R/preprint.R", encoding = "UTF-8")
+  writer <- front_preprint(document$layout)
+  format_tag <- "latex"
+} else {
+  stop("Supported formats are docx and pdf.")
+}
+
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+## 4. START | Assemble the supplement
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+# 4.1 Emit 25 tables, 17 figures and the references in publication order
+cat("\n```{=", format_tag, "}\n", front_pages(document, writer),
+    "\n```\n\n", sep = "")
+```

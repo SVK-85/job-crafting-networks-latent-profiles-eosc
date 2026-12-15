@@ -1,0 +1,15 @@
+title: "Latent Factor Correlations of the Joint Seven-Factor Model of the JCQ-9 and JCS-12 (M1)"
+factor_heading: Factor
+dimensions: [TC, CC, RC, ISJR, DHJD, ISOJR, ICJD]
+note: >-
+  *Note.* *N* = {n}. The confirmatory factor analysis (CFA) was conducted using robust maximum likelihood (MLR),
+  with full information maximum likelihood (FIML) to handle missing data.
+  M1 = seven-factor correlated model comprising the three dimensions of the nine-item Job Crafting Questionnaire (JCQ-9)
+  and the four dimensions of the 12-item Job Crafting Scale (JCS-12).
+  Fully standardized latent covariances are reported as correlations.
+  TC = task crafting; CC = cognitive crafting; RC = relational crafting;
+  ISJR = increasing structural job resources; DHJD = decreasing hindering job demands;
+  ISOJR = increasing social job resources; ICJD = increasing challenging job demands.
+  Significance indicators refer to the unadjusted tests of the corresponding freely estimated latent covariances.
+# Assign stars by comparing each unrounded p value with these thresholds.
+probability_thresholds: [".05", ".01", ".001"]

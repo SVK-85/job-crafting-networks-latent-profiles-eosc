@@ -1,0 +1,14 @@
+title: "Pairwise Demographic Comparisons Across Job Crafting Profiles"
+columns: ["Variable", "Contrast", "Δ*M*", "*SE*", "95% CI", "Wald¹", "*df*", "*p*", "Holm *p*"]
+note: >-
+  *Note.* Age contrasts (*n* = {Age}) are Bolck–Croon–Hagenaars (BCH)-adjusted differences in years with pointwise 95% confidence intervals (Bakk & Vermunt, 2016; Bolck et al., 2004).
+  Gender and education contrasts (*n* = {Gender} and {Education}, respectively) test the equality of category-probability distributions estimated using classification-error-adjusted maximum-likelihood three-step models (Bakk et al., 2013; Vermunt, 2010).
+  ¹ Wald *z* for age; Wald χ² for gender and education.
+  The *p* values were adjusted separately within each demographic variable using Holm's (1979) procedure.
+  A dash indicates that the statistic is not applicable to the reported comparison.
+  Individual difference estimates, standard errors, and confidence intervals are not reported for gender and education because the comparisons are based on joint Wald tests of category-probability contrasts (Wald, 1943).
+citations:
+  "(Bakk & Vermunt, 2016; Bolck et al., 2004)": "[@bakk2016; @bolck2004]"
+  "(Bakk et al., 2013; Vermunt, 2010)": "[@bakk2013; @vermunt2010]"
+  "Holm's (1979)": "Holm's [-@holm1979]"
+  "(Wald, 1943)": "[@wald1943]"

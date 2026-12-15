@@ -1,0 +1,47 @@
+# Editable Markdown. Model keys link each label to an archived output.
+# Braced fields come from the verified fit indices and parameter exports.
+title: "Fit Indices for the Measurement Models of the Study Instruments"
+columns:
+  - Model
+  - χ²
+  - "*df*"
+  - CFI
+  - TLI
+  - "RMSEA [{confidence}% CI]"
+  - SRMR
+
+models:
+  JCQ_15: "**JCQ-15**"
+  JCQ_9: "JCQ-9"
+  JCS_21: "**JCS-21 (modified)**"
+  JCS_12: "JCS-12"
+  WAMI10_BiF2: "**WAMI bifactor**"
+  UWES9_Model0: "**UWES-9: One factor**"
+  UWES9_Model1: "UWES-9: Three factors"
+  UWES9_Model2: "UWES-9: Higher order"
+  UWES9_Model3: "UWES-9: Two factors"
+  UWES9_Model4: "UWES-9: Modified three factors"
+
+note: >-
+  *Note.* *N* = {n}. All models were estimated using robust maximum likelihood (MLR),
+  with full information maximum likelihood (FIML) to handle missing data.
+  χ² = Yuan–Bentler scaled chi-square statistic;
+  CFI = robust comparative fit index; TLI = robust Tucker–Lewis index;
+  RMSEA = robust root mean square error of approximation; CI = confidence interval;
+  SRMR = standardized root mean square residual.
+  JCQ = Job Crafting Questionnaire [@slemp2013];
+  JCQ-15 = 15-item Spanish version [@letonaibanez2019];
+  JCQ-9 = nine-item specification informed by previous studies [@dutoit2022; @putter2024].
+  JCS = Job Crafting Scale [@tims2012];
+  JCS-21 = 21-item Spanish version [@bakker2018];
+  JCS-12 = 12-item Spanish short form [@sora2018].
+  WAMI = Work and Meaning Inventory [@steger2012];
+  WAMI-10 = 10-item version with the bifactor specification proposed by @carrasco2026.
+  UWES-9 = nine-item Utrecht Work Engagement Scale [@schaufeli2006].
+  All scaled chi-square tests yielded *p* < {p_limit}, except for the {exception} (*p* = {exception_p}).
+  The modified JCS-21 model included residual covariances between Items {jcs_pairs} [@bakker2018];
+  the modified three-factor UWES-9 model included residual covariances between Items {uwes_pairs} [@dominguezsalas2022].
+
+source: >-
+  *Source outputs.* Step 05 (JCQ-15 and JCQ-9), Step 06 (JCS-21 and JCS-12),
+  and Step 07 (WAMI10_BiF2 and UWES9_Model0–4): Fit_Indices.csv files.

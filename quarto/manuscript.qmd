@@ -1,0 +1,69 @@
+---
+################################################################################
+#############..██████╗.██╗...██╗.█████╗.██████╗.████████╗.██████╗..#############
+#############.██╔═══██╗██║...██║██╔══██╗██╔══██╗╚══██╔══╝██╔═══██╗.#############
+#############.██║...██║██║...██║███████║██████╔╝...██║...██║...██║.#############
+#############.██║▄▄.██║██║...██║██╔══██║██╔══██╗...██║...██║...██║.#############
+#############.╚██████╔╝╚██████╔╝██║..██║██║..██║...██║...╚██████╔╝.#############
+#############..╚══▀▀═╝..╚═════╝.╚═╝..╚═╝╚═╝..╚═╝...╚═╝....╚═════╝..#############
+################################################################################
+####              Quarto source for the manuscript preprint of              ####
+#####      "Psychometric Networks and Latent Profiles of Job Crafting:     #####
+######          A Reproducible Data-to-Publication Workflow Using         ######
+#######             the European Open Science Cloud EU Node"             #######
+################################################################################
+#########                      Andrea Svicher, PhD                     #########
+################################################################################
+###########             info at: andrea.svicher@unifi.it             ###########
+################################################################################
+############           OSF: https://osf.io/b4hwr/overview           ############
+#############        Registration DOI: 10.17605/OSF.IO/B4HWR       #############
+################################################################################
+# GitHub: https://github.com/SVK-85/job-crafting-networks-latent-profiles-eosc #
+# Study workflow: https://www.flexyflow.org                                    #
+# Run WriteR.R from the project directory to prepare the verified inputs.      #
+# WriteR.R builds the editable Word manuscript before typesetting this PDF.    #
+################################################################################
+
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+## 1. Set the publication format
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+# 1.1 Use the same typefaces and margins as the supplementary preprint
+lang: en
+toc: false
+number-sections: false
+format:
+  pdf:
+    pdf-engine: lualatex
+    template: editorial/paper/print.tex
+    keep-tex: false
+    latex-auto-install: false
+    latex-clean: true
+---
+
+```{r}
+#| label: verified-manuscript
+#| include: false
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+## 2. Read the approved manuscript from this build
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+# 2.1 Load the shared markup and the manuscript table renderer
+source("R/frontiers.R", encoding = "UTF-8")
+source("R/preprint.R", encoding = "UTF-8")
+source("R/paper-word.R", encoding = "UTF-8")
+source("R/paper-tables.R", encoding = "UTF-8")
+source("R/paper-print.R", encoding = "UTF-8")
+
+# 2.2 Verify the Word parts before extracting the text or the artwork
+paper_verify_word(file.path(front_run(), "paper", "manuscript.docx"))
+```
+
+```{r}
+#| label: manuscript-preprint
+#| output: asis
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+## 3. START | Typeset the complete manuscript
+#-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+# 3.1 Print the title page through the final figure in manuscript order
+cat("\n```{=latex}\n", paper_pages(), "\n```\n\n", sep = "")
+```

@@ -1,0 +1,307 @@
+# Approved wording. Inline formatting tags: <i>, <sup>, <sub>.
+T1:
+  title: Fit Indices for the Measurement Models of the Study Instruments.
+  notes:
+  - <i>Note.</i> <i>N</i> = 814. All models were estimated using robust maximum likelihood (MLR),
+    with full information maximum likelihood (FIML) to handle missing data. χ² = Yuan–Bentler scaled
+    chi-square statistic; CFI = robust comparative fit index; TLI = robust Tucker–Lewis index; RMSEA
+    = robust root mean square error of approximation; SRMR = standardized root mean square residual.
+    JCQ = Job Crafting Questionnaire (Slemp and Vella-Brodrick, 2013); JCQ-15 = 15-item Spanish version
+    (Letona-Ibañez et al., 2019); JCQ-9 = nine-item specification informed by previous studies (du
+    Toit et al., 2022; Putter et al., 2024). JCS = Job Crafting Scale (Tims et al., 2012); JCS-21
+    = 21-item Spanish version (Bakker et al., 2018); JCS-12 = 12-item Spanish short form (Sora et
+    al., 2018). WAMI = Work and Meaning Inventory (Steger et al., 2012) with the bifactor specification
+    proposed by Carrasco et al. (2026). UWES-9 = nine-item Utrecht Work Engagement Scale (Schaufeli
+    et al., 2006). All scaled chi-square tests yielded <i>p</i> < .001, except for the JCQ-9 (<i>p</i>
+    = .002). The modified JCS-21 model included residual covariances between Items 6–7, 8–9, and
+    15–16 (Bakker et al., 2018); the modified three-factor UWES-9 model included residual covariances
+    between Items 1–2 and 8–9 (Domínguez-Salas et al., 2022).
+T2:
+  title: Loevinger's Scalability Coefficients for the UWES-3.
+  notes:
+  - <i>Note.</i> <i>N</i> = 811 complete cases from the original sample of 814 participants. UWES-3
+    = three-item Utrecht Work Engagement Scale (Schaufeli et al., 2019). Item numbers refer to the
+    UWES-9 (Schaufeli et al., 2006). <i>H</i> = scale-level scalability coefficient, indicating the
+    overall scalability of the item set; <i>H</i><i><sub>i</sub></i> = item-level scalability coefficient,
+    indicating the scalability of an item relative to the remaining items; <i>H</i><i><sub>ij</sub></i>
+    = item-pair scalability coefficient, indicating the scalability of two items considered jointly
+    (Sijtsma and van der Ark, 2017). <i>SE</i> = standard error (Kuijpers et al., 2013).
+T3:
+  title: Standardized Factor Loadings of the Retained Measurement Models of the Study.
+  notes:
+  - '<i>Note.</i> <i>N</i> = 814. Each instrument was analyzed in a separate confirmatory factor
+    analysis (CFA) using robust maximum likelihood (MLR), with full information maximum likelihood
+    (FIML) to handle missing data. Values represent fully standardized factor loadings (λ). JCQ-9
+    = nine-item Job Crafting Questionnaire, specified as a three-factor correlated model; JCS-12
+    = 12-item Job Crafting Scale, specified as a four-factor correlated model; WAMI = Work and Meaning
+    Inventory, specified as a bifactor model with one general factor and two specific factors. TC
+    = task crafting; CC = cognitive crafting; RC = relational crafting; ISJR = increasing structural
+    job resources; DHJD = decreasing hindering job demands; ISOJR = increasing social job resources;
+    ICJD = increasing challenging job demands. For WAMI, domain loadings refer to the specific factors,
+    which are orthogonal to each other and to the general factor. General factor loadings are reported
+    separately. '
+T4:
+  title: Standardized Factor Loadings of the Six Tested Job Crafting Measurement Models.
+  notes:
+  - <i>Note.</i> <i>N</i> = 814. Values represent fully standardized factor loadings (λ). TC = task
+    crafting; CC = cognitive crafting; RC = relational crafting; ISJR = increasing structural job
+    resources; DHJD = decreasing hindering job demands; ISOJR = increasing social job resources;
+    ICJD = increasing challenging job demands. M1 = seven-factor correlated model; M2 = one-factor
+    model; M3 = six-factor correlated model combining ISOJR and RC into a single factor; M4 = six-factor
+    correlated model combining ICJD and TC into a single factor; M5 = higher-order model with one
+    second-order factor; M6 = bifactor model. G = general factor; S = specific factor. The dimension
+    column identifies the original domain of each item. For M5, item loadings refer to the first-order
+    factors, and second-order factor loadings are reported separately in the lower part of the table.
+    M6 converged but was inadmissible due to a negative residual variance for JCQ Item 3 (Heywood
+    case); its estimates are reported for transparency only. Dashes indicate not applicable.
+T5:
+  title: Latent Factor Correlations of the Joint Seven-Factor Model of the JCQ-9 and JCS-12 (M1).
+  notes:
+  - '<i>Note.</i> <i>N</i> = 814. The confirmatory factor analysis (CFA) was conducted using robust
+    maximum likelihood (MLR), with full information maximum likelihood (FIML) to handle missing data.
+    M1 = seven-factor correlated model comprising the three dimensions of the nine-item Job Crafting
+    Questionnaire (JCQ-9) and the four dimensions of the 12-item Job Crafting Scale (JCS-12). Fully
+    standardized latent covariances are reported as correlations. TC = task crafting; CC = cognitive
+    crafting; RC = relational crafting; ISJR = increasing structural job resources; DHJD = decreasing
+    hindering job demands; ISOJR = increasing social job resources; ICJD = increasing challenging
+    job demands. '
+  - <sup>*</sup><i>p</i> < .05. <sup>**</sup><i>p</i> < .01. <sup>***</sup><i>p</i> < .001.
+T6:
+  title: Comparison of Confirmatory Factor and Latent Network Models Estimated Using psychonetrics
+    0.17.8.
+  notes:
+  - <i>Note.</i> <i>N</i> = 814. All models were estimated using robust maximum likelihood (MLR),
+    with full information maximum likelihood (FIML) to handle missing data, in psychonetrics (version
+    0.17.8). <i>k</i> = number of free parameters; χ² = Yuan–Bentler scaled chi-square statistic
+    (Mplus variant); CFI = robust comparative fit index; TLI = robust Tucker–Lewis index; RMSEA =
+    robust root mean square error of approximation; CI = confidence interval; SRMR = standardized
+    root mean square residual; AIC = Akaike information criterion; BIC = Bayesian information criterion.
+    M1–M6 correspond to the six confirmatory factor analysis models re-estimated using psychonetrics.
+    LNM = latent network model (Epskamp et al., 2017) derived from M1 through recursive pruning of
+    latent network edges using a significance threshold of α = .01 (Epskamp, 2020). All scaled chi-square
+    tests yielded <i>p</i> < .001.
+  - <sup>a</sup> Inadmissible solution due to a negative residual variance; excluded from information
+    criterion comparisons used for model selection.
+T7:
+  title: Standardized Factor Loadings of the Pruned Latent Network Model.
+  notes:
+  - <i>Note.</i> <i>N</i> = 814. The latent network model (LNM) was estimated using robust maximum
+    likelihood (MLR), with full information maximum likelihood (FIML) to handle missing data, in
+    psychonetrics (version 0.17.8). λ = fully standardized factor loading; <i>SE</i> = standard error
+    of the standardized factor loading, obtained using the delta method. All cross-loadings were
+    fixed to zero. TC = task crafting; CC = cognitive crafting; RC = relational crafting; ISJR =
+    increasing structural job resources; DHJD = decreasing hindering job demands; ISOJR = increasing
+    social job resources; ICJD = increasing challenging job demands.
+  - <sup>a</sup> Marker indicator with its unstandardized factor loading fixed to 1 for model identification.
+T8:
+  title: Edge Weights and Standard Errors of the Pruned Latent Network Model.
+  notes:
+  - <i>Note.</i> <i>N</i> = 814. The latent network model (LNM) was estimated using robust maximum
+    likelihood (MLR), with full information maximum likelihood (FIML) to handle missing data. Edge
+    weights represent partial correlations between latent factors, conditional on the remaining five
+    factors. The initial fully connected latent network was subjected to recursive pruning using
+    a significance threshold of α = .01 (Epskamp, 2020). Retained indicates an edge freely estimated
+    in the final model; pruned indicates an edge removed during the pruning procedure and consequently
+    fixed to zero. TC = task crafting; CC = cognitive crafting; RC = relational crafting; ISJR =
+    increasing structural job resources; DHJD = decreasing hindering job demands; ISOJR = increasing
+    social job resources; ICJD = increasing challenging job demands.
+T9:
+  title: Descriptive Statistics and Internal Consistency Estimates for the Summed Scores of the JCQ-9,
+    JCS-12, WAMI, and UWES-3.
+  notes:
+  - <i>Note.</i> <i>N</i> = 814. Summed scores and internal consistency estimates were calculated
+    using complete item responses separately for each scale or subscale. Skew. = skewness; Kurt.
+    = excess kurtosis; α = raw Cronbach's alpha; ω = McDonald's omega total. Omega was estimated
+    from item covariance matrices using maximum likelihood factor extraction, specifying one factor
+    for each job crafting dimension and the UWES-3, and three factors for the WAMI. TC = task crafting;
+    CC = cognitive crafting; RC = relational crafting; ISJR = increasing structural job resources;
+    DHJD = decreasing hindering job demands; ISOJR = increasing social job resources; ICJD = increasing
+    challenging job demands; WAMI = Work and Meaning Inventory; UWES-3 = three-item Utrecht Work
+    Engagement Scale.
+T10:
+  title: Zero-Order Pearson Correlations Among the Summed Scores of the JCQ-9, JCS-12, WAMI, and
+    UWES-3.
+  notes:
+  - <i>Note.</i> <i>N</i> = 814. Pearson correlations were estimated using pairwise complete observations.
+    Sample sizes (<i>n</i>) represent the number of participants with available scores for both variables
+    in each pair. The 95% confidence intervals were computed using Fisher's <i>z</i> transformation.
+    All statistical tests were two-tailed. Neither <i>p</i>-values nor confidence intervals were
+    adjusted for multiple comparisons. TC = task crafting; CC = cognitive crafting; RC = relational
+    crafting; ISJR = increasing structural job resources; DHJD = decreasing hindering job demands;
+    ISOJR = increasing social job resources; ICJD = increasing challenging job demands; WAMI = Work
+    and Meaning Inventory; UWES-3 = three-item Utrecht Work Engagement Scale.
+T11:
+  title: Additional Model Enumeration Indices for the Latent Profile Solutions.
+  notes:
+  - '<i>Note.</i> <i>N</i> = 814. All latent profile solutions were estimated using tidyLPA Model
+    1 (mclust EEI), specifying equal indicator variances across profiles and zero within-profile
+    covariances. LL = log-likelihood; FP = number of free parameters; AWE = approximate weight of
+    evidence; CAIC = consistent Akaike information criterion; CLC = classification likelihood criterion;
+    KIC = Kullback information criterion; ICL = integrated completed likelihood; BLRT = bootstrap
+    likelihood ratio test statistic comparing each solution with the solution containing one fewer
+    profile. Lower AWE, CAIC, CLC, and KIC values and higher ICL values indicate preferable solutions
+    according to the respective criteria. ICL values follow the mclust sign convention. AIC, BIC,
+    SABIC, entropy, BLRT <i>p</i>-values, and classification indices are reported in Table 3. Bold
+    values indicate the retained five-profile solution. '
+T12:
+  title: Profile-Specific Average Posterior Probabilities and Classification Probabilities Across
+    the Latent Profile Solutions.
+  notes:
+  - <i>Note.</i> <i>N</i> = 814. <i>K</i> = number of profiles in each solution. Profile sizes (<i>n</i>)
+    and percentages are based on modal assignments. APP = average posterior probability of membership
+    in a given profile among participants modally assigned to that profile. CP = classification probability,
+    defined as the posterior-weighted proportion of participants assigned to a given profile relative
+    to the total posterior membership in that profile. Bold values indicate the retained five-profile
+    solution. The one-profile solution is omitted.
+T13:
+  title: Profile Sizes and Standardized Model-Estimated Indicator Means Across the Latent Profile
+    Solutions.
+  notes:
+  - <i>Note.</i> <i>N</i> = 814. <i>K</i> = number of profiles in each solution. Profile sizes (<i>n</i>)
+    and percentages are based on modal assignments. Percentages may not sum to exactly 100.0 because
+    of rounding. Values represent model-estimated indicator means standardized using the overall
+    indicator means and standard deviations of the completed score matrix. The same reference means
+    and standard deviations were used across all candidate solutions. Zero represents the overall
+    indicator mean, and values are expressed in standard deviation units. TC = task crafting; CC
+    = cognitive crafting; RC = relational crafting; ISJR = increasing structural job resources; DHJD
+    = decreasing hindering job demands; ISOJR = increasing social job resources; ICJD = increasing
+    challenging job demands. Bold values indicate the retained five-profile solution.
+T14:
+  title: Pairwise BCH-Adjusted Comparisons of Meaningful Work and Work Engagement Across Latent Profiles.
+  notes:
+  - <i>Note.</i> WAMI = Work and Meaning Inventory (<i>n</i> = 789); UWES-3 = three-item Utrecht
+    Work Engagement Scale (<i>n</i> = 811). BCH = Bolck–Croon–Hagenaars method for correcting profile
+    classification error (Bakk and Vermunt, 2016; Bolck et al., 2004). Δ<i>M</i> = difference between
+    BCH-adjusted profile means on the original summed-score metric (first profile minus second profile);
+    <i>SE</i> = standard error; CI = confidence interval. Mean differences, standard errors, and
+    confidence limits were back-transformed from the standardized outcome metric by multiplying them
+    by the corresponding outcome-specific reference standard deviation, following the properties
+    of linear transformations (Cameron, 2022). Wald <i>z</i> statistics and their associated <i>p</i>-values
+    remain unchanged under this positive linear rescaling. Two-sided <i>p</i>-values were adjusted
+    for multiple comparisons using Holm's (1979) procedure separately for the 10 pairwise contrasts
+    within each outcome.
+T15:
+  title: Descriptive Statistics for Meaningful Work and Work Engagement by Modal Profile Assignment.
+  notes:
+  - '<i>Note.</i> <i>N</i> = 814. WAMI = Work and Meaning Inventory (<i>n</i> = 789); UWES-3 = three-item
+    Utrecht Work Engagement Scale (<i>n</i> = 811). Profile <i>n</i> denotes the number of participants
+    modally assigned to each profile; valid <i>n</i> denotes the number with available scores for
+    the corresponding outcome within each profile. Raw statistics are expressed in the original summed-score
+    metric. Standardized statistics are expressed in <i>z</i>-score units, using the overall mean
+    and standard deviation of each outcome calculated from all available scores. Descriptive statistics
+    are based on modal profile assignment without adjustment for classification error (Bakk and Vermunt,
+    2016; Dziak et al., 2016). '
+T16:
+  title: Classification-Error-Adjusted Demographic Characteristics Across Profiles.
+  notes:
+  - <i>Note.</i> Age means were estimated using the Bolck–Croon–Hagenaars (BCH) method (Bakk and
+    Vermunt, 2016; Bolck et al., 2004; <i>n</i> = 814). Gender and education percentages were estimated
+    using classification-error-adjusted maximum-likelihood three-step models (Bakk et al., 2013;
+    Vermunt, 2010; <i>n</i> = 813 and 814, respectively). The participant outside the male/female
+    categories was excluded from gender inference. Wald χ² tests refer to overall differences across
+    profiles for each demographic variable; <i>p</i> values were adjusted across the three omnibus
+    tests using Holm's (1979) procedure. All three auxiliary models converged, were admissible, and
+    showed no class shift in the saved diagnostics.
+T17:
+  title: Pairwise Demographic Comparisons Across Job Crafting Profiles.
+  notes:
+  - <i>Note.</i> Age contrasts (<i>n</i> = 814) are Bolck–Croon–Hagenaars (BCH)-adjusted differences
+    in years with pointwise 95% confidence intervals (Bakk and Vermunt, 2016; Bolck et al., 2004).
+    Gender and education contrasts (<i>n</i> = 813 and 814, respectively) test the equality of category-probability
+    distributions estimated using classification-error-adjusted maximum-likelihood three-step models
+    (Bakk et al., 2013; Vermunt, 2010). ¹ Wald <i>z</i> for age; Wald χ² for gender and education.
+    The <i>p</i> values were adjusted separately within each demographic variable using Holm's (1979)
+    procedure. A dash indicates that the statistic is not applicable to the reported comparison.
+    Individual difference estimates, standard errors, and confidence intervals are not reported for
+    gender and education because the comparisons are based on joint Wald tests of category-probability
+    contrasts (Wald, 1943).
+T18:
+  title: EBICglasso Edge-Weight Matrix for Job Crafting and Its Correlates.
+  notes:
+  - <i>Note.</i> <i>N</i> = 723 complete cases (91 excluded from the initial sample of 814). Entries
+    are regularized partial correlations estimated using EBICglasso (Epskamp and Fried, 2018). We
+    set γ = .50 and enabled additional thresholding. We applied the nonparanormal transformation
+    to the scores before estimation (Liu et al., 2009). The diagonal is omitted; zero denotes an
+    edge not retained by the estimator. Eleven of 36 possible edges were retained. TC = task crafting;
+    CC = cognitive crafting; RC = relational crafting; ISJR = increasing structural job resources;
+    DHJD = decreasing hindering job demands; ISOJR = increasing social job resources; ICJD = increasing
+    challenging job demands; WAMI = Work and Meaning Inventory; UWES-3 = three-item Utrecht Work
+    Engagement Scale.
+T19:
+  title: Node Centrality, Expected Influence Uncertainty, and In-Sample Predictability.
+  notes:
+  - '<i>Note.</i> <i>N</i> = 723. EI = one-step expected influence, the signed sum of incident edge
+    weights (Robinaugh et al., 2016). Strength equals EI because all retained edges were positive.
+    EI confidence intervals are nonparametric bootstrap percentiles (2,000 replicates). Closeness
+    is undefined for the isolated DHJD node (dash). Betweenness and closeness are reported for descriptive
+    purposes only (Bringmann et al., 2019). <i>R</i>² and root mean square error (RMSE) describe
+    in-sample predictability from a separate Gaussian mixed graphical model fitted to nonparanormally
+    transformed scores (Haslbeck and Waldorp, 2018, 2020). Mean <i>R</i>² = .299. '
+T20:
+  title: Nonparametric Bootstrap Accuracy of Network Edge Weights.
+  notes:
+  - <i>Note.</i> <i>N</i> = 723; 2,000 nonparametric bootstrap replicates. Sample = original estimated
+    edge weight; <i>M</i> and <i>SD</i> = mean and standard deviation of the bootstrap estimates;
+    CI = empirical 2.5th and 97.5th percentiles; Zero (%) = proportion of bootstrap edge weights
+    equal to zero, expressed as a percentage. Values rounded for reporting. Intervals describe sampling
+    uncertainty in the regularized estimates and do not test the significance of individual edges
+    (Epskamp et al., 2018). TC = task crafting; CC = cognitive crafting; RC = relational crafting;
+    ISJR = increasing structural job resources; DHJD = decreasing hindering job demands; ISOJR =
+    increasing social job resources; ICJD = increasing challenging job demands; WAMI = Work and Meaning
+    Inventory; UWES-3 = three-item Utrecht Work Engagement Scale.
+T21:
+  title: Exploratory Bootstrap Difference Tests Between Retained Network Edges.
+  notes:
+  - <i>Note.</i> <i>N</i> = 723. All 55 pairwise comparisons among the 11 retained edges. Difference
+    = original weight of Edge 2 minus Edge 1; CI = 95% empirical bootstrap interval for that difference
+    (Epskamp et al., 2018). A difference was flagged when the interval excluded zero (two-sided α
+    = .05; no multiplicity correction). TC = task crafting; CC = cognitive crafting; RC = relational
+    crafting; ISJR = increasing structural job resources; DHJD = decreasing hindering job demands;
+    ISOJR = increasing social job resources; ICJD = increasing challenging job demands; WAMI = Work
+    and Meaning Inventory; UWES-3 = three-item Utrecht Work Engagement Scale.
+T22:
+  title: Exploratory Bootstrap Difference Tests of Expected Influence.
+  notes:
+  - <i>Note.</i> <i>N</i> = 723. EI = one-step expected influence (Robinaugh et al., 2016). The table
+    shows all 36 pairwise comparisons. Difference = original EI of Node 2 minus Node 1. CI = 95%
+    empirical bootstrap interval for the difference; intervals excluding zero were flagged (two-sided
+    α = .05, unadjusted for multiplicity). TC = task crafting; CC = cognitive crafting; RC = relational
+    crafting; ISJR = increasing structural job resources; DHJD = decreasing hindering job demands;
+    ISOJR = increasing social job resources; ICJD = increasing challenging job demands; WAMI = Work
+    and Meaning Inventory; UWES-3 = three-item Utrecht Work Engagement Scale.
+T23:
+  title: Bridge Centrality and Bootstrap Uncertainty for Normalized Bridge Expected Influence.
+  notes:
+  - <i>Note.</i> <i>N</i> = 723. BEI = one-step bridge expected influence. Raw BEI is the signed
+    sum of cross-community edge weights (Jones et al., 2021). Normalized BEI divides by the number
+    of possible cross-community connections (two for crafting dimensions and seven for correlates).
+    Bridge strength and BEI coincide here because all retained edges are positive. Bootstrap <i>M</i>
+    and CI are calculated for normalized BEI from the nonparametric bootstrap (2,000 replicates requested);
+    CI = 95% empirical percentile interval. ¹ Rank is within each community (ties share the same
+    rank). Bridge nodes were identified by the highest signed raw BEI in each prespecified community.
+    TC = task crafting; CC = cognitive crafting; RC = relational crafting; ISJR = increasing structural
+    job resources; DHJD = decreasing hindering job demands; ISOJR = increasing social job resources;
+    ICJD = increasing challenging job demands; WAMI = Work and Meaning Inventory; UWES-3 = three-item
+    Utrecht Work Engagement Scale.
+T24:
+  title: Exploratory Bootstrap Difference Tests of Normalized Bridge Expected Influence.
+  notes:
+  - <i>Note.</i> <i>N</i> = 723. BEI = one-step bridge expected influence (Jones et al., 2021). The
+    table shows all 36 pairwise comparisons of normalized BEI. Difference = original normalized BEI
+    of Node 2 minus Node 1. CI = 95% empirical bootstrap interval for the difference; intervals excluding
+    zero were flagged (two-sided α = .05, unadjusted for multiplicity). Within-community comparisons
+    are emphasized in the manuscript. Decisions use unrounded estimates. TC = task crafting; CC =
+    cognitive crafting; RC = relational crafting; ISJR = increasing structural job resources; DHJD
+    = decreasing hindering job demands; ISOJR = increasing social job resources; ICJD = increasing
+    challenging job demands; WAMI = Work and Meaning Inventory; UWES-3 = three-item Utrecht Work
+    Engagement Scale.
+T25:
+  title: Bootstrap Diagnostics and Correlation-Stability Coefficients.
+  notes:
+  - <i>Note.</i> <i>N</i> = 723. EI = one-step expected influence. BEI = one-step bridge expected
+    influence. CS = correlation-stability coefficient, with a correlation threshold of .70 and probability
+    of .95 (Epskamp et al., 2018). Both coefficients reached the largest tested case-dropping proportion
+    (.749654). For EI and edges, Step 14 reports completed replicates and nonfinite estimates. For
+    BEI, 2,000 is the default number of replicates in Step 15. Dashes indicate counts unavailable
+    in the public outputs or an inapplicable CS value. The nonparanormal transformation was reestimated
+    within each resample. All difference tests are exploratory, without multiplicity adjustment.

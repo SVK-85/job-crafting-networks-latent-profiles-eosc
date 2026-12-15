@@ -1,0 +1,15 @@
+title: "Edge Weights and Standard Errors of the Pruned Latent Network Model"
+columns: ["Node 1", "Node 2", "Partial correlation", "*SE*", "*p*", "Edge status"]
+retained: Retained
+pruned: Pruned
+note: >-
+  *Note.* *N* = {n}. The latent network model (LNM) was estimated using robust maximum likelihood (MLR),
+  with full information maximum likelihood (FIML) to handle missing data.
+  Edge weights represent partial correlations between latent factors, conditional on the remaining five factors.
+  The initial fully connected latent network was subjected to recursive pruning using a significance threshold of α = .01 [@epskamp2020].
+  Retained indicates an edge freely estimated in the final model; pruned indicates an edge removed during the pruning procedure and consequently fixed to zero.
+  Dashes indicate that standard errors and *p*-values were not estimated for pruned edges.
+  Reported *p*-values are unadjusted post-selection estimates and do not constitute independent confirmatory tests.
+  TC = task crafting; CC = cognitive crafting; RC = relational crafting;
+  ISJR = increasing structural job resources; DHJD = decreasing hindering job demands;
+  ISOJR = increasing social job resources; ICJD = increasing challenging job demands.

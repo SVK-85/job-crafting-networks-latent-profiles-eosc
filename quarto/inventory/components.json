@@ -1,0 +1,790 @@
+{
+  "components": [
+    {
+      "id": "T1",
+      "type": "table",
+      "word_id": "T1",
+      "anchor": "table-s1",
+      "label": "Supplementary Table S1",
+      "title": "Fit Indices for the Measurement Models of the Study Instruments",
+      "column_headings": [
+        "Model",
+        "χ²",
+        "df",
+        "CFI",
+        "TLI",
+        "RMSEA [90% CI]",
+        "SRMR"
+      ],
+      "word_rows_including_header": 11,
+      "paths": [
+        "Results/Step05_JCQ_CFA/2.Step05_JCQ_15_Fit_Indices.csv",
+        "Results/Step05_JCQ_CFA/7.Step05_JCQ_9_Fit_Indices.csv",
+        "Results/Step06_JCS_CFA/2.Step06_JCS_21_Fit_Indices.csv",
+        "Results/Step06_JCS_CFA/7.Step06_JCS_12_Fit_Indices.csv",
+        "Results/Step07_UWES_WAMI_CFA/35.Step07_WAMI10_BiF2_Fit_Indices.csv",
+        "Results/Step07_UWES_WAMI_CFA/4.Step07_UWES9_Model0_Fit_Indices.csv",
+        "Results/Step07_UWES_WAMI_CFA/9.Step07_UWES9_Model1_Fit_Indices.csv",
+        "Results/Step07_UWES_WAMI_CFA/14.Step07_UWES9_Model2_Fit_Indices.csv",
+        "Results/Step07_UWES_WAMI_CFA/19.Step07_UWES9_Model3_Fit_Indices.csv",
+        "Results/Step07_UWES_WAMI_CFA/24.Step07_UWES9_Model4_Fit_Indices.csv",
+        "Results/Step06_JCS_CFA/1.Step06_JCS_21_Parameters.csv",
+        "Results/Step07_UWES_WAMI_CFA/23.Step07_UWES9_Model4_Parameters.csv"
+      ]
+    },
+    {
+      "id": "T2",
+      "type": "table",
+      "word_id": "T2",
+      "anchor": "table-s2",
+      "label": "Supplementary Table S2",
+      "title": "Loevinger's Scalability Coefficients for the UWES-3",
+      "column_headings": [
+        "Level",
+        "Indicator(s)",
+        "Coefficient",
+        "SE"
+      ],
+      "word_rows_including_header": 8,
+      "paths": [
+        "Results/Step07_UWES_WAMI_CFA/29.Step07_UWES3_Mokken_Scale.csv",
+        "Results/Step07_UWES_WAMI_CFA/30.Step07_UWES3_Mokken_Items.csv",
+        "Results/Step07_UWES_WAMI_CFA/31.Step07_UWES3_Mokken_Pairs.csv"
+      ]
+    },
+    {
+      "id": "T3",
+      "type": "table",
+      "word_id": "T3",
+      "anchor": "table-s3",
+      "label": "Supplementary Table S3",
+      "title": "Standardized Factor Loadings of the Retained Measurement Models of the Study",
+      "column_headings": [
+        "Instrument",
+        "Dimension",
+        "Item",
+        "Domain loading (λ)",
+        "General loading (λ)"
+      ],
+      "word_rows_including_header": 32,
+      "paths": [
+        "Results/Step05_JCQ_CFA/7.Step05_JCQ_9_Fit_Indices.csv",
+        "Results/Step06_JCS_CFA/7.Step06_JCS_12_Fit_Indices.csv",
+        "Results/Step07_UWES_WAMI_CFA/35.Step07_WAMI10_BiF2_Fit_Indices.csv",
+        "Results/Step05_JCQ_CFA/6.Step05_JCQ_9_Parameters.csv",
+        "Results/Step06_JCS_CFA/6.Step06_JCS_12_Parameters.csv",
+        "Results/Step07_UWES_WAMI_CFA/38.Step07_WAMI10_BiF2_Loadings.csv",
+        "Results/Step07_UWES_WAMI_CFA/34.Step07_WAMI10_BiF2_Parameters.csv"
+      ]
+    },
+    {
+      "id": "T4",
+      "type": "table",
+      "word_id": "T4",
+      "anchor": "table-s4",
+      "label": "Supplementary Table S4",
+      "title": "Standardized Factor Loadings of the Six Tested Job Crafting Measurement Models",
+      "column_headings": [
+        "Dimension",
+        "Indicator",
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6 (G)",
+        "M6 (S)"
+      ],
+      "word_rows_including_header": 30,
+      "paths": [
+        "Results/Step08_JCS_JCQ_CFA/4.Step08_JC21_M1_Parameters.csv",
+        "Results/Step08_JCS_JCQ_CFA/10.Step08_JC21_M2_Parameters.csv",
+        "Results/Step08_JCS_JCQ_CFA/16.Step08_JC21_M3_Parameters.csv",
+        "Results/Step08_JCS_JCQ_CFA/22.Step08_JC21_M4_Parameters.csv",
+        "Results/Step08_JCS_JCQ_CFA/28.Step08_JC21_M5_Parameters.csv",
+        "Results/Step08_JCS_JCQ_CFA/34.Step08_JC21_M6_Parameters.csv",
+        "Results/Step08_JCS_JCQ_CFA/38.Step08_JC21_Model_Comparison.csv"
+      ]
+    },
+    {
+      "id": "T5",
+      "type": "table",
+      "word_id": "T5",
+      "anchor": "table-s5",
+      "label": "Supplementary Table S5",
+      "title": "Latent Factor Correlations of the Joint Seven-Factor Model of the JCQ-9 and JCS-12 (M1)",
+      "column_headings": [
+        "Factor",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "word_rows_including_header": 8,
+      "paths": [
+        "Results/Step08_JCS_JCQ_CFA/4.Step08_JC21_M1_Parameters.csv",
+        "Results/Step08_JCS_JCQ_CFA/6.Step08_JC21_M1_Checks.csv"
+      ]
+    },
+    {
+      "id": "T6",
+      "type": "table",
+      "word_id": "T7",
+      "anchor": "table-s6",
+      "label": "Supplementary Table S6",
+      "title": "Comparison of Confirmatory Factor and Latent Network Models Estimated Using psychonetrics 0.17.8",
+      "column_headings": [
+        "Model",
+        "k",
+        "χ²",
+        "df",
+        "CFI",
+        "TLI",
+        "RMSEA [90% CI]",
+        "SRMR",
+        "AIC",
+        "BIC"
+      ],
+      "word_rows_including_header": 8,
+      "paths": [
+        "Results/Step09_JCS_JCQ_LNM/20.Step09_JC21_Fit_Comparison.csv",
+        "Results/Step00_Computational_Environment/3.Step00_Package_Versions.txt"
+      ]
+    },
+    {
+      "id": "T7",
+      "type": "table",
+      "word_id": "T8",
+      "anchor": "table-s7",
+      "label": "Supplementary Table S7",
+      "title": "Standardized Factor Loadings of the Pruned Latent Network Model",
+      "column_headings": [
+        "Factor",
+        "Item",
+        "λ",
+        "SE"
+      ],
+      "word_rows_including_header": 22,
+      "paths": [
+        "Results/Step09_JCS_JCQ_LNM/37.Step09_JC21_LNM_Pruned_Parameters.csv",
+        "Results/Step09_JCS_JCQ_LNM/4.Step09_JC21_Model_Checks.csv",
+        "Results/Step00_Computational_Environment/3.Step00_Package_Versions.txt"
+      ]
+    },
+    {
+      "id": "T8",
+      "type": "table",
+      "word_id": "T9",
+      "anchor": "table-s8",
+      "label": "Supplementary Table S8",
+      "title": "Edge Weights and Standard Errors of the Pruned Latent Network Model",
+      "column_headings": [
+        "Node 1",
+        "Node 2",
+        "Partial correlation",
+        "SE",
+        "p",
+        "Edge status"
+      ],
+      "word_rows_including_header": 22,
+      "paths": [
+        "Results/Step09_JCS_JCQ_LNM/38.Step09_JC21_LNM_Pruned_Edges.csv",
+        "Results/Step09_JCS_JCQ_LNM/4.Step09_JC21_Model_Checks.csv"
+      ]
+    },
+    {
+      "id": "T9",
+      "type": "table",
+      "word_id": "T11",
+      "anchor": "table-s9",
+      "label": "Supplementary Table S9",
+      "title": "Descriptive Statistics and Internal Consistency Estimates for the Summed Scores of the JCQ-9, JCS-12, WAMI, and UWES-3",
+      "column_headings": [
+        "Score",
+        "Items",
+        "Valid n",
+        "Missing n",
+        "Missing %",
+        "M",
+        "SD",
+        "Observed range",
+        "Skew.",
+        "Kurt.",
+        "α",
+        "ω"
+      ],
+      "word_rows_including_header": 10,
+      "paths": [
+        "Results/Step10_Scores_and_Reliability/2.Step10_Score_Descriptives_and_Reliability.csv"
+      ]
+    },
+    {
+      "id": "T10",
+      "type": "table",
+      "word_id": "T12",
+      "anchor": "table-s10",
+      "label": "Supplementary Table S10",
+      "title": "Zero-Order Pearson Correlations Among the Summed Scores of the JCQ-9, JCS-12, WAMI, and UWES-3",
+      "column_headings": [
+        "Variable 1",
+        "Variable 2",
+        "n",
+        "r",
+        "95% CI",
+        "p"
+      ],
+      "word_rows_including_header": 37,
+      "paths": [
+        "Results/Step11_Zero_Order_Pearson_Correlations/1.Step11_Zero_Order_Pearson_Correlations.csv",
+        "Results/Step10_Scores_and_Reliability/2.Step10_Score_Descriptives_and_Reliability.csv"
+      ]
+    },
+    {
+      "id": "T11",
+      "type": "table",
+      "word_id": "T13",
+      "anchor": "table-s11",
+      "label": "Supplementary Table S11",
+      "title": "Additional Model Enumeration Indices for the Latent Profile Solutions",
+      "column_headings": [
+        "Profiles",
+        "LL",
+        "FP",
+        "AWE",
+        "CAIC",
+        "CLC",
+        "KIC",
+        "ICL",
+        "BLRT"
+      ],
+      "word_rows_including_header": 8,
+      "paths": [
+        "Results/Step12_LPA_and_Auxiliary_Analyses/18.Step12_LPA_Fit_Indices.csv"
+      ]
+    },
+    {
+      "id": "T12",
+      "type": "table",
+      "word_id": "T14",
+      "anchor": "table-s12",
+      "label": "Supplementary Table S12",
+      "title": "Profile-Specific Average Posterior Probabilities and Classification Probabilities Across the Latent Profile Solutions",
+      "column_headings": [
+        "K",
+        "Profile",
+        "n",
+        "%",
+        "APP",
+        "CP"
+      ],
+      "word_rows_including_header": 28,
+      "paths": [
+        "Results/Step12_LPA_and_Auxiliary_Analyses/19.Step12_LPA_APP_By_Profile.csv",
+        "Results/Step12_LPA_and_Auxiliary_Analyses/2.Step12_2_to_7_Profile_Counts.csv",
+        "Results/Step12_LPA_and_Auxiliary_Analyses/18.Step12_LPA_Fit_Indices.csv",
+        "Results/Step12_LPA_and_Auxiliary_Analyses/20.Step12_LPA_CP_By_Profile.csv"
+      ]
+    },
+    {
+      "id": "T13",
+      "type": "table",
+      "word_id": "T15",
+      "anchor": "table-s13",
+      "label": "Supplementary Table S13",
+      "title": "Profile Sizes and Standardized Model-Estimated Indicator Means Across the Latent Profile Solutions",
+      "column_headings": [
+        "K",
+        "Profile",
+        "n",
+        "%",
+        "TC",
+        "CC",
+        "RC",
+        "ISJR",
+        "DHJD",
+        "ISOJR",
+        "ICJD"
+      ],
+      "word_rows_including_header": 28,
+      "paths": [
+        "Results/Step12_LPA_and_Auxiliary_Analyses/2.Step12_2_to_7_Profile_Counts.csv",
+        "Results/Step12_LPA_and_Auxiliary_Analyses/3.Step12_2_to_7_Profile_Means_Z.csv"
+      ]
+    },
+    {
+      "id": "F1",
+      "type": "figure",
+      "anchor": "figure-s1",
+      "label": "Supplementary Figure S1",
+      "title": "Standardized indicator means in the 2-profile solution",
+      "column_headings": [],
+      "paths": [
+        "Results/Step12_LPA_and_Auxiliary_Analyses/4.Step12_2_Profiles_Bars.pdf"
+      ]
+    },
+    {
+      "id": "F2",
+      "type": "figure",
+      "anchor": "figure-s2",
+      "label": "Supplementary Figure S2",
+      "title": "Standardized indicator means in the 3-profile solution",
+      "column_headings": [],
+      "paths": [
+        "Results/Step12_LPA_and_Auxiliary_Analyses/5.Step12_3_Profiles_Bars.pdf"
+      ]
+    },
+    {
+      "id": "F3",
+      "type": "figure",
+      "anchor": "figure-s3",
+      "label": "Supplementary Figure S3",
+      "title": "Standardized indicator means in the 4-profile solution",
+      "column_headings": [],
+      "paths": [
+        "Results/Step12_LPA_and_Auxiliary_Analyses/6.Step12_4_Profiles_Bars.pdf"
+      ]
+    },
+    {
+      "id": "F4",
+      "type": "figure",
+      "anchor": "figure-s4",
+      "label": "Supplementary Figure S4",
+      "title": "Standardized indicator means in the 6-profile solution",
+      "column_headings": [],
+      "paths": [
+        "Results/Step12_LPA_and_Auxiliary_Analyses/8.Step12_6_Profiles_Bars.pdf"
+      ]
+    },
+    {
+      "id": "F5",
+      "type": "figure",
+      "anchor": "figure-s5",
+      "label": "Supplementary Figure S5",
+      "title": "Standardized indicator means in the 7-profile solution",
+      "column_headings": [],
+      "paths": [
+        "Results/Step12_LPA_and_Auxiliary_Analyses/9.Step12_7_Profiles_Bars.pdf"
+      ]
+    },
+    {
+      "id": "T14",
+      "type": "table",
+      "word_id": "T16",
+      "anchor": "table-s14",
+      "label": "Supplementary Table S14",
+      "title": "Pairwise BCH-Adjusted Comparisons of Meaningful Work and Work Engagement Across Latent Profiles",
+      "column_headings": [
+        "Outcome",
+        "Contrast",
+        "ΔM",
+        "SE",
+        "95% CI",
+        "Wald z",
+        "p",
+        "Holm-adjusted p"
+      ],
+      "word_rows_including_header": 21,
+      "paths": [
+        "Results/Step12_LPA_and_Auxiliary_Analyses/21.Step12_BCH_Pairwise_Comparisons.csv",
+        "Results/Step12_LPA_and_Auxiliary_Analyses/14.Step12_LCPA_BCH_Final_Table.csv",
+        "Results/Step10_Scores_and_Reliability/2.Step10_Score_Descriptives_and_Reliability.csv"
+      ]
+    },
+    {
+      "id": "T15",
+      "type": "table",
+      "word_id": "T17",
+      "anchor": "table-s15",
+      "label": "Supplementary Table S15",
+      "title": "Descriptive Statistics for Meaningful Work and Work Engagement by Modal Profile Assignment",
+      "column_headings": [
+        "Outcome",
+        "Profile",
+        "Profile n",
+        "Valid n",
+        "Raw M",
+        "Raw SD",
+        "z-score M",
+        "z-score SD"
+      ],
+      "word_rows_including_header": 11,
+      "paths": [
+        "Results/Step12_LPA_and_Auxiliary_Analyses/10.Step12_5_Profiles_Outcome_Descriptives.csv",
+        "Results/Step12_LPA_and_Auxiliary_Analyses/2.Step12_2_to_7_Profile_Counts.csv"
+      ]
+    },
+    {
+      "id": "T16",
+      "type": "table",
+      "word_id": "T18",
+      "anchor": "table-s16",
+      "label": "Supplementary Table S16",
+      "title": "Classification-Error-Adjusted Demographic Characteristics Across Profiles",
+      "column_headings": [
+        "Characteristic",
+        "Approach-oriented crafters",
+        "Low cognitive crafters",
+        "High all-round crafters",
+        "Low behavioral crafters",
+        "Minimal crafters",
+        "Wald χ²",
+        "df",
+        "Holm p"
+      ],
+      "word_rows_including_header": 7,
+      "paths": [
+        "Results/Step12_LPA_and_Auxiliary_Analyses/16.Step12_Demographics_Final_Table.csv"
+      ]
+    },
+    {
+      "id": "T17",
+      "type": "table",
+      "word_id": "T19",
+      "anchor": "table-s17",
+      "label": "Supplementary Table S17",
+      "title": "Pairwise Demographic Comparisons Across Job Crafting Profiles",
+      "column_headings": [
+        "Variable",
+        "Contrast",
+        "ΔM",
+        "SE",
+        "95% CI",
+        "Wald¹",
+        "df",
+        "p",
+        "Holm p"
+      ],
+      "word_rows_including_header": 31,
+      "paths": [
+        "Results/Step12_LPA_and_Auxiliary_Analyses/22.Step12_Demographic_Pairwise_Comparisons.csv",
+        "Results/Step12_LPA_and_Auxiliary_Analyses/16.Step12_Demographics_Final_Table.csv"
+      ]
+    },
+    {
+      "id": "F6",
+      "type": "figure",
+      "anchor": "figure-s6",
+      "label": "Supplementary Figure S6",
+      "title": "Descriptive standardized meaningful work and work engagement scores across profiles",
+      "column_headings": [],
+      "paths": [
+        "Results/Step12_LPA_and_Auxiliary_Analyses/11.Step12_5_Profiles_Engagement_WAMI_Z.pdf"
+      ]
+    },
+    {
+      "id": "T18",
+      "type": "table",
+      "word_id": "T20",
+      "anchor": "table-s18",
+      "label": "Supplementary Table S18",
+      "title": "EBICglasso edge-weight matrix for job crafting and its correlates",
+      "column_headings": [
+        "Node",
+        "TC",
+        "CC",
+        "RC",
+        "ISJR",
+        "DHJD",
+        "ISOJR",
+        "ICJD",
+        "WAMI",
+        "UWES-3"
+      ],
+      "word_rows_including_header": 10,
+      "paths": [
+        "Results/Step13_Joint_GGM_on_JC_WAMI_UWES/4.Step13_Node_Registry.csv",
+        "Results/Step13_Joint_GGM_on_JC_WAMI_UWES/19.Step13_EBICglasso_Weights.csv",
+        "Results/Step13_Joint_GGM_on_JC_WAMI_UWES/20.Step13_EBICglasso_Edges.csv"
+      ]
+    },
+    {
+      "id": "T19",
+      "type": "table",
+      "word_id": "T21",
+      "anchor": "table-s19",
+      "label": "Supplementary Table S19",
+      "title": "Node centrality, expected influence uncertainty, and in-sample predictability",
+      "column_headings": [
+        "Node",
+        "EI",
+        "EI z",
+        "EI 95% CI",
+        "Strength",
+        "Between.",
+        "Closeness",
+        "R²",
+        "RMSE"
+      ],
+      "word_rows_including_header": 10,
+      "paths": [
+        "Results/Step13_Joint_GGM_on_JC_WAMI_UWES/4.Step13_Node_Registry.csv",
+        "Results/Step13_Joint_GGM_on_JC_WAMI_UWES/19.Step13_EBICglasso_Weights.csv",
+        "Results/Step13_Joint_GGM_on_JC_WAMI_UWES/23.Step13_MGM_Node_Predictability.csv",
+        "Results/Step13_Joint_GGM_on_JC_WAMI_UWES/29.Step13_Centrality_Native.csv",
+        "Results/Step13_Joint_GGM_on_JC_WAMI_UWES/34.Step13_Expected_Influence.csv",
+        "Results/Step14_Joint_GGM_Bootstrap_and_Stability/7.Step14_Nonparametric_Summary.csv"
+      ]
+    },
+    {
+      "id": "T20",
+      "type": "table",
+      "word_id": "T22",
+      "anchor": "table-s20",
+      "label": "Supplementary Table S20",
+      "title": "Nonparametric bootstrap accuracy of network edge weights",
+      "column_headings": [
+        "Edge",
+        "Sample",
+        "Bootstrap M",
+        "SD",
+        "95% percentile CI",
+        "Zero (%)"
+      ],
+      "word_rows_including_header": 37,
+      "paths": [
+        "Results/Step13_Joint_GGM_on_JC_WAMI_UWES/4.Step13_Node_Registry.csv",
+        "Results/Step13_Joint_GGM_on_JC_WAMI_UWES/20.Step13_EBICglasso_Edges.csv",
+        "Results/Step14_Joint_GGM_Bootstrap_and_Stability/7.Step14_Nonparametric_Summary.csv",
+        "Results/Step14_Joint_GGM_Bootstrap_and_Stability/9.Step14_Bootstrap_Diagnostics.csv"
+      ]
+    },
+    {
+      "id": "T21",
+      "type": "table",
+      "word_id": "T23",
+      "anchor": "table-s21",
+      "label": "Supplementary Table S21",
+      "title": "Exploratory bootstrap difference tests between retained network edges",
+      "column_headings": [
+        "Edge 1",
+        "Edge 2",
+        "Difference",
+        "95% CI",
+        "Different?"
+      ],
+      "word_rows_including_header": 56,
+      "paths": [
+        "Results/Step13_Joint_GGM_on_JC_WAMI_UWES/4.Step13_Node_Registry.csv",
+        "Results/Step13_Joint_GGM_on_JC_WAMI_UWES/20.Step13_EBICglasso_Edges.csv",
+        "Results/Step14_Joint_GGM_Bootstrap_and_Stability/13.Step14_Edge_Difference_Tests.csv"
+      ]
+    },
+    {
+      "id": "T22",
+      "type": "table",
+      "word_id": "T24",
+      "anchor": "table-s22",
+      "label": "Supplementary Table S22",
+      "title": "Exploratory bootstrap difference tests of expected influence",
+      "column_headings": [
+        "Node 1",
+        "Node 2",
+        "EI difference",
+        "95% CI",
+        "Different?"
+      ],
+      "word_rows_including_header": 37,
+      "paths": [
+        "Results/Step13_Joint_GGM_on_JC_WAMI_UWES/4.Step13_Node_Registry.csv",
+        "Results/Step13_Joint_GGM_on_JC_WAMI_UWES/34.Step13_Expected_Influence.csv",
+        "Results/Step14_Joint_GGM_Bootstrap_and_Stability/7.Step14_Nonparametric_Summary.csv",
+        "Results/Step14_Joint_GGM_Bootstrap_and_Stability/10.Step14_EI_Difference_Tests.csv"
+      ]
+    },
+    {
+      "id": "T23",
+      "type": "table",
+      "word_id": "T25",
+      "anchor": "table-s23",
+      "label": "Supplementary Table S23",
+      "title": "Bridge centrality and bootstrap uncertainty for normalized bridge expected influence",
+      "column_headings": [
+        "Node",
+        "Community",
+        "Raw BEI",
+        "Norm. BEI",
+        "Bootstrap M",
+        "95% CI",
+        "Rank¹",
+        "Bridge?"
+      ],
+      "word_rows_including_header": 10,
+      "paths": [
+        "Results/Step13_Joint_GGM_on_JC_WAMI_UWES/4.Step13_Node_Registry.csv",
+        "Results/Step13_Joint_GGM_on_JC_WAMI_UWES/19.Step13_EBICglasso_Weights.csv",
+        "Results/Step15_Joint_GGM_Bridge_Nodes/1.Step15_Bridge_Centrality.csv",
+        "Results/Step15_Joint_GGM_Bridge_Nodes/2.Step15_Bridge_Nodes.csv",
+        "Results/Step15_Joint_GGM_Bridge_Nodes/15.Step15_Bridge_EI_Bootstrap_Intervals.csv"
+      ]
+    },
+    {
+      "id": "T24",
+      "type": "table",
+      "word_id": "T26",
+      "anchor": "table-s24",
+      "label": "Supplementary Table S24",
+      "title": "Exploratory bootstrap difference tests of normalized bridge expected influence",
+      "column_headings": [
+        "Node 1",
+        "Node 2",
+        "BEI difference",
+        "95% CI",
+        "Different?"
+      ],
+      "word_rows_including_header": 37,
+      "paths": [
+        "Results/Step13_Joint_GGM_on_JC_WAMI_UWES/4.Step13_Node_Registry.csv",
+        "Results/Step15_Joint_GGM_Bridge_Nodes/1.Step15_Bridge_Centrality.csv",
+        "Results/Step15_Joint_GGM_Bridge_Nodes/15.Step15_Bridge_EI_Bootstrap_Intervals.csv",
+        "Results/Step15_Joint_GGM_Bridge_Nodes/18.Step15_Bridge_EI_Difference_Tests.csv"
+      ]
+    },
+    {
+      "id": "T25",
+      "type": "table",
+      "word_id": "T27",
+      "anchor": "table-s25",
+      "label": "Supplementary Table S25",
+      "title": "Bootstrap diagnostics and correlation-stability coefficients",
+      "column_headings": [
+        "Statistic(s)",
+        "Bootstrap type",
+        "Requested",
+        "Completed",
+        "Nonfinite estimates",
+        "CS"
+      ],
+      "word_rows_including_header": 5,
+      "paths": [
+        "Results/Step14_Joint_GGM_Bootstrap_and_Stability/5.Step14_EI_Correlation_Stability.csv",
+        "Results/Step14_Joint_GGM_Bootstrap_and_Stability/9.Step14_Bootstrap_Diagnostics.csv",
+        "Results/Step15_Joint_GGM_Bridge_Nodes/11.Step15_Bridge_EI_CS.csv",
+        "15_Step.R"
+      ]
+    },
+    {
+      "id": "F7",
+      "type": "figure",
+      "anchor": "figure-s7",
+      "label": "Supplementary Figure S7",
+      "title": "Distribution of original summed scores",
+      "column_headings": [],
+      "paths": [
+        "Results/Step13_Joint_GGM_on_JC_WAMI_UWES/10.Step13_Raw_Score_Distributions.pdf"
+      ]
+    },
+    {
+      "id": "F8",
+      "type": "figure",
+      "anchor": "figure-s8",
+      "label": "Supplementary Figure S8",
+      "title": "Distribution of nonparanormally transformed scores",
+      "column_headings": [],
+      "paths": [
+        "Results/Step13_Joint_GGM_on_JC_WAMI_UWES/12.Step13_NPN_Score_Distributions.pdf"
+      ]
+    },
+    {
+      "id": "F9",
+      "type": "figure",
+      "anchor": "figure-s9",
+      "label": "Supplementary Figure S9",
+      "title": "Additional network centrality indices",
+      "column_headings": [],
+      "paths": [
+        "Results/Step13_Joint_GGM_on_JC_WAMI_UWES/32.Step13_Centrality.pdf"
+      ]
+    },
+    {
+      "id": "F10",
+      "type": "figure",
+      "anchor": "figure-s10",
+      "label": "Supplementary Figure S10",
+      "title": "Nonparametric bootstrap accuracy of edge weights",
+      "column_headings": [],
+      "paths": [
+        "Results/Step14_Joint_GGM_Bootstrap_and_Stability/16.Step14_Edge_Accuracy.pdf"
+      ]
+    },
+    {
+      "id": "F11",
+      "type": "figure",
+      "anchor": "figure-s11",
+      "label": "Supplementary Figure S11",
+      "title": "Exploratory bootstrap edge-weight difference tests",
+      "column_headings": [],
+      "paths": [
+        "Results/Step14_Joint_GGM_Bootstrap_and_Stability/14.Step14_Edge_Differences.pdf"
+      ]
+    },
+    {
+      "id": "F12",
+      "type": "figure",
+      "anchor": "figure-s12",
+      "label": "Supplementary Figure S12",
+      "title": "Case-dropping stability of expected influence",
+      "column_headings": [],
+      "paths": [
+        "Results/Step14_Joint_GGM_Bootstrap_and_Stability/3.Step14_Case_EI_Stability.pdf"
+      ]
+    },
+    {
+      "id": "F13",
+      "type": "figure",
+      "anchor": "figure-s13",
+      "label": "Supplementary Figure S13",
+      "title": "Exploratory bootstrap differences in expected influence",
+      "column_headings": [],
+      "paths": [
+        "Results/Step14_Joint_GGM_Bootstrap_and_Stability/11.Step14_EI_Differences.pdf"
+      ]
+    },
+    {
+      "id": "F14",
+      "type": "figure",
+      "anchor": "figure-s14",
+      "label": "Supplementary Figure S14",
+      "title": "Observed-score network with highlighted bridge nodes",
+      "column_headings": [],
+      "paths": [
+        "Results/Step15_Joint_GGM_Bridge_Nodes/6.Step15_Bridge_Network_Predictability.pdf"
+      ]
+    },
+    {
+      "id": "F15",
+      "type": "figure",
+      "anchor": "figure-s15",
+      "label": "Supplementary Figure S15",
+      "title": "Case-dropping stability of normalized bridge expected influence",
+      "column_headings": [],
+      "paths": [
+        "Results/Step15_Joint_GGM_Bridge_Nodes/12.Step15_Bridge_EI_Case_Stability.pdf"
+      ]
+    },
+    {
+      "id": "F16",
+      "type": "figure",
+      "anchor": "figure-s16",
+      "label": "Supplementary Figure S16",
+      "title": "Nonparametric bootstrap accuracy of normalized bridge expected influence",
+      "column_headings": [],
+      "paths": [
+        "Results/Step15_Joint_GGM_Bridge_Nodes/16.Step15_Bridge_EI_Bootstrap_Intervals.pdf"
+      ]
+    },
+    {
+      "id": "F17",
+      "type": "figure",
+      "anchor": "figure-s17",
+      "label": "Supplementary Figure S17",
+      "title": "Exploratory bootstrap differences in normalized bridge expected influence",
+      "column_headings": [],
+      "paths": [
+        "Results/Step15_Joint_GGM_Bridge_Nodes/19.Step15_Bridge_EI_Difference_Tests.pdf"
+      ]
+    }
+  ]
+}

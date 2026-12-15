@@ -1,0 +1,174 @@
+# Approved wording. Inline formatting tags: <i>, <sup>, <sub>.
+F1:
+  title: Standardized Job Crafting Indicator Means in the 2-Profile Latent Profile Solution.
+  note: <i>Note.</i> <i>N</i> = 814. JCQ-9 = nine-item Job Crafting Questionnaire; JCS-12 = 12-item
+    Job Crafting Scale; TC = task crafting; CC = cognitive crafting; RC = relational crafting; ISJR
+    = increasing structural job resources; DHJD = decreasing hindering job demands; ISOJR = increasing
+    social job resources; ICJD = increasing challenging job demands.
+F2:
+  title: Standardized Job Crafting Indicator Means in the 3-Profile Latent Profile Solution.
+  note: <i>Note.</i> <i>N</i> = 814. JCQ-9 = nine-item Job Crafting Questionnaire; JCS-12 = 12-item
+    Job Crafting Scale; TC = task crafting; CC = cognitive crafting; RC = relational crafting; ISJR
+    = increasing structural job resources; DHJD = decreasing hindering job demands; ISOJR = increasing
+    social job resources; ICJD = increasing challenging job demands.
+F3:
+  title: Standardized Job Crafting Indicator Means in the 4-Profile Latent Profile Solution.
+  note: <i>Note.</i> <i>N</i> = 814. JCQ-9 = nine-item Job Crafting Questionnaire; JCS-12 = 12-item
+    Job Crafting Scale; TC = task crafting; CC = cognitive crafting; RC = relational crafting; ISJR
+    = increasing structural job resources; DHJD = decreasing hindering job demands; ISOJR = increasing
+    social job resources; ICJD = increasing challenging job demands.
+F4:
+  title: Standardized Job Crafting Indicator Means in the 6-Profile Latent Profile Solution.
+  note: <i>Note.</i> <i>N</i> = 814. JCQ-9 = nine-item Job Crafting Questionnaire; JCS-12 = 12-item
+    Job Crafting Scale; TC = task crafting; CC = cognitive crafting; RC = relational crafting; ISJR
+    = increasing structural job resources; DHJD = decreasing hindering job demands; ISOJR = increasing
+    social job resources; ICJD = increasing challenging job demands.
+F5:
+  title: Standardized Job Crafting Indicator Means in the 7-Profile Latent Profile Solution.
+  note: <i>Note.</i> <i>N</i> = 814. JCQ-9 = nine-item Job Crafting Questionnaire; JCS-12 = 12-item
+    Job Crafting Scale; TC = task crafting; CC = cognitive crafting; RC = relational crafting; ISJR
+    = increasing structural job resources; DHJD = decreasing hindering job demands; ISOJR = increasing
+    social job resources; ICJD = increasing challenging job demands.
+F6:
+  title: Descriptive Standardized Means of Meaningful Work and Work Engagement Across the Five Latent
+    Profiles.
+  note: '<i>Note.</i> <i>N</i> = 814. WAMI = Work and Meaning Inventory (meaningful work; <i>n</i>
+    = 789); UWES-3 = three-item Utrecht Work Engagement Scale (work engagement; <i>n</i> = 811).
+    Bars show observed outcome means by modal profile assignment, expressed in <i>z</i>-score units
+    relative to each outcome’s overall available-case mean and standard deviation. Profile 1 = approach-oriented
+    crafters; Profile 2 = low cognitive crafters; Profile 3 = high all-round crafters; Profile 4
+    = low behavioral crafters; Profile 5 = minimal crafters. These descriptive means are not adjusted
+    for classification error (Dziak et al., 2016). '
+F7:
+  title: Ridgeline Density Plots of the Original Summed Scores Used in the Observed-Score Network.
+  note: <i>Note.</i> <i>N</i> = 723 (participants with complete scores on all nine variables). Each
+    ridge shows a kernel density estimate of the distribution of an original summed score. Blue ridges
+    identify the Job Crafting Questionnaire (JCQ) dimensions; orange ridges identify the Job Crafting
+    Scale (JCS) dimensions; green and purple identify meaningful work and work engagement, respectively.
+    The horizontal axis retains the original score metrics, which differ across measures. TC = task
+    crafting; CC = cognitive crafting; RC = relational crafting; ISJR = increasing structural job
+    resources; DHJD = decreasing hindering job demands; ISOJR = increasing social job resources;
+    ICJD = increasing challenging job demands; WAMI = Work and Meaning Inventory; UWES-3 = three-item
+    Utrecht Work Engagement Scale.
+F8:
+  title: Ridgeline Density Plots of Nonparanormally Transformed Scores Used in the Observed-Score
+    Network.
+  note: '<i>Note.</i> <i>N</i> = 723. Kernel density estimates depict the same nine complete-case
+    summed scores after the nonparanormal (NPN) transformation using the shrinkage method (Liu et
+    al., 2009). The transformation accommodates non-Gaussian marginal distributions in Gaussian copula
+    network estimation. The horizontal axis is in transformed score units; colors identify different
+    instruments. Blue ridges identify the Job Crafting Questionnaire (JCQ) dimensions; orange ridges
+    identify the Job Crafting Scale (JCS) dimensions; green and purple identify meaningful work and
+    work engagement, respectively. TC = task crafting; CC = cognitive crafting; RC = relational crafting;
+    ISJR = increasing structural job resources; DHJD = decreasing hindering job demands; ISOJR =
+    increasing social job resources; ICJD = increasing challenging job demands; WAMI = Work and Meaning
+    Inventory; UWES-3 = three-item Utrecht Work Engagement Scale. '
+F9:
+  title: Standardized Strength, Betweenness, and Closeness Centrality in the Observed-Score Network.
+  note: <i>Note.</i> <i>N</i> = 723. Centrality indices are computed from the EBICglasso edge-weight
+    matrix and standardized separately across nodes. Strength sums absolute incident edge weights;
+    betweenness counts shortest paths passing through a node; closeness is the reciprocal of the
+    sum of shortest-path distances to other reachable nodes. Strength equals one-step expected influence
+    (EI) because all retained edges are positive (Robinaugh et al., 2016). Closeness is undefined
+    for the isolated DHJD node and is omitted. TC = task crafting; CC = cognitive crafting; RC =
+    relational crafting; ISJR = increasing structural job resources; DHJD = decreasing hindering
+    job demands; ISOJR = increasing social job resources; ICJD = increasing challenging job demands;
+    WAMI = Work and Meaning Inventory; UWES-3 = three-item Utrecht Work Engagement Scale.
+F10:
+  title: Nonparametric Bootstrap Accuracy of Regularized Partial-Correlation Edge Weights.
+  note: <i>Note.</i> <i>N</i> = 723; 2,000 nonparametric bootstrap replicates. The plot displays
+    all 36 possible edges of the nine-node network, including those estimated as zero. Red points
+    and lines show the original sample estimates; black points and lines show bootstrap means; the
+    gray area spans the 2.5th and 97.5th percentiles of the bootstrap distributions. The intervals
+    describe sampling variability under the estimation procedure (Epskamp et al., 2018). TC = task
+    crafting; CC = cognitive crafting; RC = relational crafting; ISJR = increasing structural job
+    resources; DHJD = decreasing hindering job demands; ISOJR = increasing social job resources;
+    ICJD = increasing challenging job demands; WAMI = Work and Meaning Inventory; UWES-3 = three-item
+    Utrecht Work Engagement Scale. The prefixes JCQ and JCS identify the two job crafting instruments.
+    WAMI_total and UWES3_total denote the respective summed scores.
+F11:
+  title: Exploratory Nonparametric Bootstrap Difference Tests Between Retained Network Edges.
+  note: <i>Note.</i> <i>N</i> = 723; 2,000 nonparametric bootstrap replicates. The axes list the
+    11 retained edges in sample-estimate order (55 unique pairwise comparisons). Blue diagonal cells
+    encode original edge weights by color intensity. Black off-diagonal cells indicate that the 95%
+    bootstrap interval for the paired difference excludes zero; gray cells indicate that it includes
+    zero. Tests are two-sided (α = .05) (Epskamp et al., 2018). TC = task crafting; CC = cognitive
+    crafting; RC = relational crafting; ISJR = increasing structural job resources; DHJD = decreasing
+    hindering job demands; ISOJR = increasing social job resources; ICJD = increasing challenging
+    job demands; WAMI = Work and Meaning Inventory (meaningful work); UWES-3 = three-item Utrecht
+    Work Engagement Scale (work engagement). The prefixes JCQ and JCS identify the two job crafting
+    instruments. WAMI_total and UWES3_total denote the respective summed scores.
+F12:
+  title: Case-Dropping Bootstrap Stability of One-Step Expected Influence.
+  note: '<i>Note.</i> <i>N</i> = 723; 2,000 case-dropping bootstrap replicates. EI = one-step expected
+    influence, the signed sum of incident edge weights (Robinaugh et al., 2016). The horizontal axis
+    shows the percentage of cases retained; the red line shows the mean correlation between EI estimates
+    from reduced samples and the full-sample estimates. The shaded area represents the central 95%
+    of the bootstrap correlations. The correlation-stability (CS) coefficient = .75, reaching the
+    upper limit of the evaluated case-dropping grid; CS estimates the largest proportion of cases
+    that can be removed while maintaining a correlation of at least .70 with 95% probability (Epskamp
+    et al., 2018). '
+F13:
+  title: Exploratory Nonparametric Bootstrap Difference Tests of One-Step Expected Influence.
+  note: <i>Note.</i> <i>N</i> = 723; 2,000 nonparametric bootstrap replicates. EI = one-step expected
+    influence, the signed sum of incident edge weights (Robinaugh et al., 2016). The axes order the
+    nine nodes by their original EI estimates; white diagonal cells display the raw (unstandardized)
+    estimates. Black off-diagonal cells indicate that the 95% bootstrap interval of the paired difference
+    excludes zero; gray cells indicate that it includes zero (two-sided α = .05, unadjusted for multiplicity)
+    (Epskamp et al., 2018). TC = task crafting; CC = cognitive crafting; RC = relational crafting;
+    ISJR = increasing structural job resources; DHJD = decreasing hindering job demands; ISOJR =
+    increasing social job resources; ICJD = increasing challenging job demands; WAMI = Work and Meaning
+    Inventory; UWES-3 = three-item Utrecht Work Engagement Scale. The prefixes JCQ and JCS identify
+    the two job crafting instruments. WAMI_total and UWES3_total denote the respective summed scores.
+F14:
+  title: Observed-Score Partial-Correlation Network With Highlighted Bridge Nodes and Node Predictability.
+  note: <i>Note.</i> <i>N</i> = 723. Nodes represent the seven job crafting dimensions (yellow) and
+    two work-related correlates (turquoise). Edges are EBICglasso-regularized partial correlations
+    (γ = .50) (Epskamp and Fried, 2018); thicker and darker blue edges indicate stronger positive
+    conditional associations. Red outlines identify CC and WAMI, which have the largest signed raw
+    one-step bridge expected influence (BEI) in their respective prespecified communities (Jones
+    et al., 2021). BEI sums signed cross-community edge weights. Rings represent in-sample node predictability
+    (<i>R</i>²) from a separate Gaussian mixed graphical model fitted to nonparanormally transformed
+    scores (Haslbeck and Waldorp, 2018, 2020). The edge weights are unchanged from Figure 4. TC =
+    task crafting; CC = cognitive crafting; RC = relational crafting; ISJR = increasing structural
+    job resources; DHJD = decreasing hindering job demands; ISOJR = increasing social job resources;
+    ICJD = increasing challenging job demands; WAMI = Work and Meaning Inventory (meaningful work);
+    UWES-3 = three-item Utrecht Work Engagement Scale (work engagement).
+F15:
+  title: Case-Dropping Bootstrap Stability of Normalized One-Step Bridge Expected Influence.
+  note: '<i>Note.</i> <i>N</i> = 723. We requested 2,000 case-dropping bootstrap replicates. One-step
+    bridge expected influence (BEI) sums signed edges linking a node to the other community (Jones
+    et al., 2021). Normalized BEI divides this sum by the number of possible cross-community connections
+    (two for crafting nodes; seven for correlates). The horizontal axis shows the percentage of cases
+    retained; the red line is the mean correlation between reduced-sample and full-sample estimates;
+    shading represents the central 95% of bootstrap correlations. The correlation-stability (CS)
+    coefficient = .75, the upper limit of the evaluated grid (correlation threshold = .70, probability
+    = .95) (Epskamp et al., 2018). '
+F16:
+  title: Nonparametric Bootstrap Accuracy of Normalized One-Step Bridge Expected Influence.
+  note: <i>Note.</i> <i>N</i> = 723. We requested 2,000 nonparametric bootstrap replicates. Normalized
+    one-step bridge expected influence (BEI) is the signed sum of cross-community edge weights divided
+    by the number of possible cross-community connections (Jones et al., 2021). The nine nodes are
+    ordered by their original estimates. Red points and lines show sample estimates; black points
+    and lines show bootstrap means; the gray area spans the 2.5th and 97.5th percentiles of the bootstrap
+    distributions (Epskamp et al., 2018). TC = task crafting; CC = cognitive crafting; RC = relational
+    crafting; ISJR = increasing structural job resources; DHJD = decreasing hindering job demands;
+    ISOJR = increasing social job resources; ICJD = increasing challenging job demands; WAMI = Work
+    and Meaning Inventory (meaningful work); UWES-3 = three-item Utrecht Work Engagement Scale (work
+    engagement). The prefixes JCQ and JCS identify the two job crafting instruments. WAMI_total and
+    UWES3_total denote the respective summed scores.
+F17:
+  title: Exploratory Nonparametric Bootstrap Difference Tests of Normalized One-Step Bridge Expected
+    Influence.
+  note: <i>Note.</i> <i>N</i> = 723. We requested 2,000 nonparametric bootstrap replicates. Normalized
+    one-step bridge expected influence (BEI) is the signed sum of cross-community edge weights divided
+    by the number of possible cross-community connections (Jones et al., 2021). White diagonal cells
+    show the original normalized BEI estimates. Black off-diagonal cells indicate that the 95% bootstrap
+    interval of the paired difference excludes zero; gray cells indicate that it includes zero (two-sided
+    α = .05, unadjusted for multiplicity) (Epskamp et al., 2018); within-community comparisons are
+    emphasized in the manuscript. TC = task crafting; CC = cognitive crafting; RC = relational crafting;
+    ISJR = increasing structural job resources; DHJD = decreasing hindering job demands; ISOJR =
+    increasing social job resources; ICJD = increasing challenging job demands; WAMI = Work and Meaning
+    Inventory (meaningful work); UWES-3 = three-item Utrecht Work Engagement Scale (work engagement).
+    The prefixes JCQ and JCS identify the two job crafting instruments. WAMI_total and UWES3_total
+    denote the respective summed scores.

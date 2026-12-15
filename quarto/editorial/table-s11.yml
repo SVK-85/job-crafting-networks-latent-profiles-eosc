@@ -1,0 +1,10 @@
+title: "Additional Model Enumeration Indices for the Latent Profile Solutions"
+columns: ["Profiles", "LL", "FP", "AWE", "CAIC", "CLC", "KIC", "ICL", "BLRT"]
+retained_profiles: 5
+note: >-
+  *Note.* *N* = {n}. All latent profile solutions were estimated using tidyLPA Model 1 (mclust EEI), specifying equal indicator variances across profiles and zero within-profile covariances.
+  LL = log-likelihood; FP = number of free parameters; AWE = approximate weight of evidence; CAIC = consistent Akaike information criterion; CLC = classification likelihood criterion; KIC = Kullback information criterion; ICL = integrated completed likelihood; BLRT = bootstrap likelihood ratio test statistic comparing each solution with the solution containing one fewer profile.
+  Lower AWE, CAIC, CLC, and KIC values and higher ICL values indicate preferable solutions according to the respective criteria.
+  ICL values follow the mclust sign convention.
+  AIC, BIC, SABIC, entropy, BLRT *p*-values, and classification indices are reported in Table 3.
+  Bold values indicate the retained five-profile solution. A dash indicates not applicable.

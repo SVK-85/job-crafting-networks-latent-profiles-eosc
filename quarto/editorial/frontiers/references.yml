@@ -1,0 +1,63 @@
+# Order is editorial, independent of OS locale and of the .bib file order.
+order:
+  - bakk2013
+  - bakk2016
+  - bakker2018
+  - bolck2004
+  - bringmann2019
+  - cameron2022
+  - carrasco2026
+  - dominguezsalas2022
+  - dutoit2022
+  - dziak2016
+  - epskamp2020
+  - epskamp2018
+  - epskamp2018fried
+  - epskamp2017
+  - haslbeck2018
+  - haslbeck2020
+  - holm1979
+  - jones2021
+  - kuijpers2013
+  - letonaibanez2019
+  - liu2009
+  - putter2024
+  - robinaugh2016
+  - schaufeli2006
+  - schaufeli2019
+  - sijtsma2017
+  - slemp2013
+  - sora2018
+  - steger2012
+  - tims2012
+  - vermunt2010
+  - wald1943
+
+# Journal titles as displayed in the approved supplement.
+journals:
+  "Behavior Research Methods": "Behav. Res. Methods"
+  "Behavioral Sciences": "Behav. Sci."
+  "British Journal of Mathematical and Statistical Psychology": "Br. J. Math. Stat. Psychol."
+  "Discover Psychology": "Discov. Psychol."
+  "Educational and Psychological Measurement": "Educ. Psychol. Meas."
+  "European Journal of Psychological Assessment": "Eur. J. Psychol. Assess."
+  "International Journal of Wellbeing": "Int. J. Wellbeing"
+  "Journal of Abnormal Psychology": "J. Abnorm. Psychol."
+  "Journal of Career Assessment": "J. Career Assess."
+  "Journal of Machine Learning Research": "J. Mach. Learn. Res."
+  "Journal of Statistical Software": "J. Stat. Softw."
+  "Journal of Vocational Behavior": "J. Vocat. Behav."
+  "Methodology": "Methodology"
+  "Multivariate Behavioral Research": "Multivar. Behav. Res."
+  "PLOS ONE": "PLoS One"
+  "Political Analysis": "Polit. Anal."
+  "Psicothema": "Psicothema"
+  "Psychological Methods": "Psychol. Methods"
+  "Psychology Research and Behavior Management": "Psychol. Res. Behav. Manag."
+  "Psychometrika": "Psychometrika"
+  "SA Journal of Industrial Psychology": "SA J. Ind. Psychol."
+  "Scandinavian Journal of Statistics": "Scand. J. Stat."
+  "Sociological Methodology": "Sociol. Methodol."
+  "Structural Equation Modeling: A Multidisciplinary Journal": "Struct. Equ. Model."
+  "The Spanish Journal of Psychology": "Span. J. Psychol."
+  "Transactions of the American Mathematical Society": "Trans. Am. Math. Soc."

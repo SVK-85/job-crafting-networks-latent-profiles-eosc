@@ -1,0 +1,12 @@
+title: "Classification-Error-Adjusted Demographic Characteristics Across Profiles"
+columns: ["Characteristic", "Wald χ²", "*df*", "Holm *p*"]
+note: >-
+  *Note.* Age means were estimated using the Bolck–Croon–Hagenaars (BCH) method (Bakk & Vermunt, 2016; Bolck et al., 2004; *n* = {Age}).
+  Gender and education percentages were estimated using classification-error-adjusted maximum-likelihood three-step models (Bakk et al., 2013; Vermunt, 2010; *n* = {Gender} and {Education}, respectively).
+  The participant outside the male/female categories was excluded from gender inference.
+  Wald χ² tests refer to overall differences across profiles for each demographic variable; *p* values were adjusted across the three omnibus tests using Holm's (1979) procedure.
+  All three auxiliary models converged, were admissible, and showed no class shift in the saved diagnostics.
+citations:
+  "(Bakk & Vermunt, 2016; Bolck et al., 2004; *n* = {Age})": '[@bakk2016; @bolck2004\; *n* = {Age}]'
+  "(Bakk et al., 2013; Vermunt, 2010; *n* = {Gender} and {Education}, respectively)": '[@bakk2013; @vermunt2010\; *n* = {Gender} and {Education}, respectively]'
+  "Holm's (1979)": "Holm's [-@holm1979]"

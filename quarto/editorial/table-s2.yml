@@ -1,0 +1,19 @@
+title: "Loevinger's Scalability Coefficients for the UWES-3"
+columns: ["Level", "Indicator(s)", "Coefficient", "*SE*"]
+levels:
+  scale: "**Scale (*H*)**"
+  item: "**Item (*H*~*i*~)**"
+  pair: "**Item pair (*H*~*ij*~)**"
+items:
+  uwes_01: "Item 1 (vigor)"
+  uwes_03: "Item 3 (dedication)"
+  uwes_08: "Item 8 (absorption)"
+pair_label: "Items %d–%d"
+note: >-
+  *Note.* *N* = {n_analyzed} complete cases from the original sample of {n_source} participants.
+  UWES-3 = three-item Utrecht Work Engagement Scale [@schaufeli2019].
+  Item numbers refer to the UWES-9 [@schaufeli2006].
+  *H* = scale-level scalability coefficient, indicating the overall scalability of the item set;
+  *H*~*i*~ = item-level scalability coefficient, indicating the scalability of an item relative to the remaining items;
+  *H*~*ij*~ = item-pair scalability coefficient, indicating the scalability of two items considered jointly
+  [@sijtsma2017]. *SE* = standard error [@kuijpers2013].

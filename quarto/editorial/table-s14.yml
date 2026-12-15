@@ -1,0 +1,23 @@
+title: "Pairwise BCH-Adjusted Comparisons of Meaningful Work and Work Engagement Across Latent Profiles"
+columns: ["Outcome", "Contrast", "Δ*M*", "*SE*", "95% CI", "Wald *z*", "*p*", "Holm-adjusted *p*"]
+outcomes:
+  WAMI_total: WAMI
+  UWES3_total: UWES-3
+profiles:
+  A: Approach-oriented crafters
+  B: Low cognitive crafters
+  C: High all-round crafters
+  D: Low behavioral crafters
+  E: Minimal crafters
+note: >-
+  *Note.* WAMI = Work and Meaning Inventory (*n* = {WAMI_total}); UWES-3 = three-item Utrecht Work Engagement Scale (*n* = {UWES3_total}).
+  BCH = Bolck–Croon–Hagenaars method for correcting profile classification error (Bakk & Vermunt, 2016; Bolck et al., 2004).
+  Δ*M* = difference between BCH-adjusted profile means on the original summed-score metric (first profile minus second profile); *SE* = standard error; CI = confidence interval.
+  Mean differences, standard errors, and confidence limits were back-transformed from the standardized outcome metric by multiplying them by the corresponding outcome-specific reference standard deviation, following the properties of linear transformations (Cameron, 2022).
+  Wald *z* statistics and their associated *p*-values remain unchanged under this positive linear rescaling.
+  Two-sided *p*-values were adjusted for multiple comparisons using Holm's (1979) procedure separately for the 10 pairwise contrasts within each outcome.
+  The 95% confidence intervals are pointwise and were not adjusted for multiple comparisons.
+citations:
+  "(Bakk & Vermunt, 2016; Bolck et al., 2004)": "[@bakk2016; @bolck2004]"
+  "(Cameron, 2022)": "[@cameron2022]"
+  "Holm's (1979)": "Holm's [-@holm1979]"

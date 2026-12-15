@@ -1,0 +1,20 @@
+title: "Descriptive Statistics and Internal Consistency Estimates for the Summed Scores of the JCQ-9, JCS-12, WAMI, and UWES-3"
+columns: ["Score", "Items", "Valid *n*", "Missing *n*", "Missing %", "*M*", "*SD*", "Observed range", "Skew.", "Kurt.", "α", "ω"]
+scores:
+  JCQ_TC: TC
+  JCQ_CC: CC
+  JCQ_RC: RC
+  JCS_ISJR: ISJR
+  JCS_DHJD: DHJD
+  JCS_ISOJR: ISOJR
+  JCS_ICJD: ICJD
+  WAMI_total: WAMI
+  UWES3_total: UWES-3
+note: >-
+  *Note.* *N* = {n}. Summed scores and internal consistency estimates were calculated using complete item responses separately for each scale or subscale.
+  WAMI Item 3 was reverse-scored before score computation and reliability estimation.
+  Skew. = skewness; Kurt. = excess kurtosis; α = raw Cronbach's alpha; ω = McDonald's omega total.
+  Omega was estimated from item covariance matrices using maximum likelihood factor extraction, specifying one factor for each job crafting dimension and the UWES-3, and three factors for the WAMI.
+  TC = task crafting; CC = cognitive crafting; RC = relational crafting; ISJR = increasing structural job resources;
+  DHJD = decreasing hindering job demands; ISOJR = increasing social job resources; ICJD = increasing challenging job demands;
+  WAMI = Work and Meaning Inventory; UWES-3 = three-item Utrecht Work Engagement Scale.

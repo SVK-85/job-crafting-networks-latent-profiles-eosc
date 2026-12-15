@@ -1,0 +1,18 @@
+title: "Standardized Factor Loadings of the Six Tested Job Crafting Measurement Models"
+columns: ["Dimension", "Indicator", "M1", "M2", "M3", "M4", "M5", "M6 (G)", "M6 (S)"]
+dimensions: [TC, CC, RC, ISJR, DHJD, ISOJR, ICJD]
+second_order: "Second-order loadings (M5)"
+note: >-
+  *Note.* *N* = {n}. Values represent fully standardized factor loadings (λ).
+  TC = task crafting; CC = cognitive crafting; RC = relational crafting;
+  ISJR = increasing structural job resources; DHJD = decreasing hindering job demands;
+  ISOJR = increasing social job resources; ICJD = increasing challenging job demands.
+  M1 = seven-factor correlated model; M2 = one-factor model;
+  M3 = six-factor correlated model combining ISOJR and RC into a single factor;
+  M4 = six-factor correlated model combining ICJD and TC into a single factor;
+  M5 = higher-order model with one second-order factor; M6 = bifactor model.
+  G = general factor; S = specific factor.
+  The dimension column identifies the original domain of each item.
+  For M5, item loadings refer to the first-order factors, and second-order factor loadings are reported separately.
+  M6 converged but was inadmissible due to a negative residual variance for JCQ Item 3 (Heywood case); its estimates are reported for transparency only.
+  Dashes indicate not applicable.

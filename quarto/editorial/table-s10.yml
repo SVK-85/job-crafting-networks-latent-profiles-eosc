@@ -1,0 +1,20 @@
+title: "Zero-Order Pearson Correlations Among the Summed Scores of the JCQ-9, JCS-12, WAMI, and UWES-3"
+columns: ["Variable 1", "Variable 2", "*n*", "*r*", "95% CI", "*p*"]
+scores:
+  JCQ_TC: TC
+  JCQ_CC: CC
+  JCQ_RC: RC
+  JCS_ISJR: ISJR
+  JCS_DHJD: DHJD
+  JCS_ISOJR: ISOJR
+  JCS_ICJD: ICJD
+  WAMI_total: WAMI
+  UWES3_total: UWES-3
+note: >-
+  *Note.* *N* = {N}. Pearson correlations were estimated using pairwise complete observations.
+  Sample sizes (*n*) represent the number of participants with available scores for both variables in each pair and ranged from {n_min} to {n_max}.
+  CI = confidence interval. The 95% confidence intervals were computed using Fisher's *z* transformation.
+  All statistical tests were two-tailed. Neither *p*-values nor confidence intervals were adjusted for multiple comparisons.
+  TC = task crafting; CC = cognitive crafting; RC = relational crafting; ISJR = increasing structural job resources;
+  DHJD = decreasing hindering job demands; ISOJR = increasing social job resources; ICJD = increasing challenging job demands;
+  WAMI = Work and Meaning Inventory; UWES-3 = three-item Utrecht Work Engagement Scale.
