@@ -28,7 +28,15 @@ were installed before this run. The guide includes the initial inventory of
 
 ## Verify the published files
 
-Run this block from the root of a clean Ubuntu checkout containing `Results/`.
+For a quick run with the current launcher, use the
+[single-file instructions](../README.md#run-the-analyses-from-one-file).
+
+For **historical checksum verification**, use a clean copy of the
+[results commit](https://github.com/SVK-85/job-crafting-networks-latent-profiles-eosc/tree/9ed9518de9a75c1dd6152800b1d47fc0a4313bc1)
+([download ZIP](https://github.com/SVK-85/job-crafting-networks-latent-profiles-eosc/archive/9ed9518de9a75c1dd6152800b1d47fc0a4313bc1.zip)).
+The code manifest includes the original `LauncheR.R`. The maintained launcher
+on `main` adds automatic retrieval of the same 16 scripts and has a different
+checksum. Run this block on Ubuntu from the root of the historical copy.
 It checks the execution records, the 17 R files and all 181 files listed in
 the [output manifest](../Results/OUTPUT_SHA256SUMS.txt). The last line appears
 only if all checks pass.

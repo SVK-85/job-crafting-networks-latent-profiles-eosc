@@ -20,13 +20,15 @@
 ################################################################################
 # GitHub: https://github.com/SVK-85/job-crafting-networks-latent-profiles-eosc #
 # Study workflow: https://www.flexyflow.org                                    #
-# START means executing the whole saved file, including the driver definition. #
+# Download just this file and use Source in a fresh R session with internet.   #
+# Standalone runs fetch verified scripts into a new ~/Job_Crafting_EOSC/ run.  #
+# Step 00 can install missing packages. Step 01 retrieves data from Figshare.  #
 # Positron: use Source R File. In RStudio, use Source.                         #
 # R console: source("LauncheR.R")                                              #
 # Terminal: Rscript LauncheR.R (use --check to validate without execution)     #
-# Automation: python3 supervise.py [run options] verifies full completion.     #
+# Use --local to require a local project without fetching scripts.             #
 # For an R-session check, set this option before sourcing the file:            #
-# For example, use options("job-crafting-eosc.launcher.args" = "--check").     # 
+# For example, use options("job-crafting-eosc.launcher.args" = "--check").     #
 jc_eosc_launcher_main <- local({                                               #
   #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
   ## 1. Configure the launcher
@@ -36,7 +38,7 @@ jc_eosc_launcher_main <- local({                                               #
     if (!is.character(args) || anyNA(args)) {
       stop("Launcher arguments must be nonmissing strings.", call. = FALSE)
     }
-    flags <- c("--help", "--list", "--check", "--pause", "--github")
+    flags <- c("--help", "--list", "--check", "--pause", "--github", "--local")
     options <- c("--through", "--repo", "--ref")
     keys <- sub("=.*$", "", args)
     valued <- keys %in% options & grepl("=.+$", args)
@@ -60,6 +62,9 @@ jc_eosc_launcher_main <- local({                                               #
     last <- as.integer(last)
     # 1.3 Require an explicit remote source before accepting a GitHub ref
     github <- "--github" %in% args || "--repo" %in% keys
+    if (github && "--local" %in% args) {
+      stop("Use --local or --github, not both.", call. = FALSE)
+    }
     if (!github && "--ref" %in% keys) {
       stop("--ref requires --github or --repo.", call. = FALSE)
     }
@@ -78,6 +83,7 @@ jc_eosc_launcher_main <- local({                                               #
     }
     list(
       mode = mode,
+      local_only = "--local" %in% args,
       pause = "--pause" %in% args,
       github = github,
       repository = repo,
@@ -94,18 +100,20 @@ jc_eosc_launcher_main <- local({                                               #
       "  --check       Check selected scripts without running them\n",
       "  --through=NN  Select steps 00 through NN (00-15, default 15)\n",
       "  --pause       Wait between steps; q or quit stops the run\n",
+      "  --local       Require local step scripts, including edits\n",
       "  --github      Fetch or reuse a verified GitHub snapshot\n",
       "  --repo=...    Select GitHub OWNER/REPOSITORY or its URL\n",
       "  --ref=...     Select a branch, tag or commit (default main)\n",
       "  --help        Show usage\n\n",
-      "Local mode never switches to GitHub.\n",
+      "By default, use matching study scripts beside the launcher or\n",
+      "download the published steps into a fresh ~/Job_Crafting_EOSC/ run.\n",
+      "An explicit local root or --local disables automatic downloads.\n",
       "Set JC_EOSC_PROJECT_ROOT to choose the local or GitHub project root.\n",
       "GitHub otherwise uses the working directory. For private access,\n",
       "set GH_TOKEN or GITHUB_TOKEN. Source the whole file in an R session.\n",
-      "For unattended runs, python3 supervise.py [run options] verifies\n",
-      "run_outcome.csv and the selected steps. A pause cancellation stops\n",
-      "the run without a COMPLETED outcome. Inspect abandoned locks and\n",
-      "partial outputs before retrying.\n",
+      "For unattended runs, check run_outcome.csv and step_status.csv.\n",
+      "A pause cancellation stops the run without a COMPLETED outcome.\n",
+      "Inspect abandoned locks and partial outputs before retrying.\n",
       "Examples: Rscript LauncheR.R --check\n",
       "          Rscript LauncheR.R --github --through=02 --check\n",
       sep = ""
@@ -113,8 +121,94 @@ jc_eosc_launcher_main <- local({                                               #
   }
 
   #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
-  ## 2. Locate local scripts or select an explicit GitHub source
+  ## 2. Locate local scripts or retrieve the published study
   #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
+  # 2.0 Match the analysis scripts to Results/provenance/CODE_SHA256SUMS.txt.
+  # The historical launcher remains available at this same analysis commit.
+  study_commit <- "1bbc58bfb360a3cdb815aabeb029365cab4ff2ef"
+  study_files <- sprintf("%02d_Step.R", 0:15)
+  study_hashes <- stats::setNames(c(
+    "3a5c3de05cf85eb057ea0dd13c91e073f253b54f7ad973963aa821045984a095",
+    "72e921255dac431c34dec3a25b4b84dd5f2609c3e8e9925a1717eaf311e6179e",
+    "633a9925fa2cf8022b89d34afd8b47c1eb5a0c127e5c223f2b51f93ea76aa5f6",
+    "5c4b0881fa70cd09b87ea0870e889f1666be57e07f0af0313a3230825ee85bfa",
+    "0fd8dcbe481bf9e56a4343f62aaf1bbc8b642eef2b49cfa776cec6f1cdb03fc8",
+    "530dffd801dce4ab73adcc07e6993f6cb1f4eb675f8e98c77c5e0ab872959ebd",
+    "fcc8e23ab104da10d26dc4f21f1843618a3a44953501471793f72408b87f4e3e",
+    "aa618da6ba560ac63e8894294150c3475e0f587f107bd43a31f2bb0046e72bf4",
+    "74601c32af3b3025d82c856bad6aaade1822310ece25e612057d92ee3b693332",
+    "7f493be2caca26e9408b09958200245791d4e339c77a230c3f7163174100bdc3",
+    "9b4606a7e7b22b000e119421b55f85555cd850613cae54a0a39d89325c7ead19",
+    "c0ff19effa1ebdc129e3060452359b30844786dc57a642a65e973364341011d6",
+    "ece7ac10f140a8c68a2e37f04e9e0dd6e175f538f7a679f5a98a77582a296f4a",
+    "8a710de1cbbbc5f31bf3c38952492dd80da7b4e21f7e0a1440a024b37973ebcd",
+    "cfc7e37c58d9cd64a9d876d4782bce5c72158e6fa2cae60f80653a4953520d46",
+    "8700c60edcea371326209e76fbdaf75c0cdf3c17eeb29d1ae7aecf99f6be44fa"
+  ), study_files)
+
+  # Use an isolated directory even when Downloads contains unrelated scripts.
+  # Never copy a partial local set into the new run or replace earlier results.
+  study_source <- function(config) {
+    parent <- path.expand("~/Job_Crafting_EOSC")
+    dir.create(parent, mode = "0700", recursive = TRUE, showWarnings = FALSE)
+    root <- tempfile(
+      paste0("run_", format(Sys.time(), "%Y%m%d_%H%M%S"), "_"),
+      tmpdir = parent
+    )
+    if (!dir.create(root, mode = "0700", showWarnings = FALSE)) {
+      stop("Cannot create a new run under ", parent, call. = FALSE)
+    }
+    root <- normalizePath(root, winslash = "/", mustWork = TRUE)
+    repo <- config$repository
+    paths <- file.path(root, config$required)
+    urls <- paste("https://raw.githubusercontent.com", repo, study_commit,
+                  config$required, sep = "/")
+    cat("Job Crafting | Downloading the published R scripts from GitHub\n",
+        "Repository: ", repo, "\nAnalysis commit: ", study_commit,
+        "\nProject directory: ", root, "\n", sep = "")
+    # Vectorized libcurl transfers use a public, commit-specific URL per file.
+    # Check every byte against the reference before parsing or running code.
+    fetch <- function(i) {
+      tryCatch(
+        suppressWarnings(utils::download.file(
+          urls[i], paths[i], method = "libcurl", mode = "wb", quiet = TRUE
+        )),
+        error = function(e) NULL
+      )
+    }
+    match_study <- function() {
+      ok <- file.exists(paths) & !dir.exists(paths)
+      if (any(ok)) {
+        actual <- hash_files(paths[ok], "sha256")
+        ok[ok] <- !is.na(actual) & actual == study_hashes[config$required[ok]]
+      }
+      ok
+    }
+    fetch(seq_along(paths))
+    for (i in which(!match_study())) fetch(i)
+    bad <- which(!match_study())
+    if (length(bad)) {
+      stop(
+        "Download or SHA-256 verification failed for ",
+        paste(config$required[bad], collapse = ", "),
+        ". No analysis started. Check access to raw.githubusercontent.com.",
+        call. = FALSE
+      )
+    }
+    cat("Verified ", length(paths), " scripts (SHA-256).\n", sep = "")
+    if (config$mode == "run") {
+      cat("Local results: ", file.path(root, "Results_Job_Crafting"),
+          "\n", sep = "")
+    }
+    list(
+      project_root = root, directory = root, files = paths,
+      repository = paste0("https://github.com/", repo),
+      ref = study_commit, commit = study_commit, github = TRUE,
+      parsed = FALSE, algorithm = "sha256",
+      verified_digests = study_hashes[config$required]
+    )
+  }
+
   resolve_source <- function(config, launcher_file) {
     # 2.1 An explicit project root limits discovery and owns GitHub outputs
     configured <- getOption(
@@ -136,9 +230,14 @@ jc_eosc_launcher_main <- local({                                               #
       roots <- c(roots, dirname(launcher_file))
     }
     roots <- unique(normalizePath(roots, winslash = "/", mustWork = TRUE))
-    # 2.2 Only an explicit GitHub request can contact the remote repository
+    # 2.2 An explicit GitHub request retains the original snapshot behaviour.
     if (config$github) {
       return(github_source(config, roots[[1L]]))
+    }
+    automatic <- !config$local_only && !nzchar(configured) &&
+      config$mode != "list"
+    if (automatic && length(launcher_file)) {
+      roots <- normalizePath(dirname(launcher_file), winslash = "/")
     }
     # 2.3 Scan each physical directory once, including overlapping roots
     candidates <- do.call(
@@ -160,6 +259,31 @@ jc_eosc_launcher_main <- local({                                               #
       full.names = TRUE
     )
     active <- which(lengths(scripts) > 0L)
+    if (automatic) {
+      for (i in active) {
+        local_files <- scripts[[i]]
+        if (!setequal(basename(local_files), study_files)) next
+        selected <- local_files[match(study_files, basename(local_files))]
+        if (any(dir.exists(selected)) || any(file.access(selected, 4L) != 0L)) {
+          next
+        }
+        if (identical(hash_files(selected, "sha256"), unname(study_hashes))) {
+          return(list(
+            project_root = candidates$root[[i]],
+            directory = candidates$path[[i]], files = selected,
+            repository = "local files", ref = study_commit,
+            commit = study_commit, github = FALSE, parsed = FALSE,
+            algorithm = "sha256", verified_digests = study_hashes
+          ))
+        }
+      }
+      if (length(active)) {
+        cat("Local scripts do not match the complete published set.\n",
+            "They will not be used or changed. Use --local for edits.\n",
+            sep = "")
+      }
+      return(study_source(config))
+    }
     # 2.4 Reject competing directories even when only one set is complete
     if (length(active) > 1L) {
       stop(
@@ -449,7 +573,7 @@ jc_eosc_launcher_main <- local({                                               #
       }
       # 4.2 Record selected script digests for verification before execution
       if (config$mode == "run") {
-        if (source$github) {
+        if (!is.null(source$verified_digests)) {
           algorithm <- source$algorithm
           digests <- source$verified_digests[config$required]
         } else {
